@@ -86,10 +86,21 @@
 
     /* Same green fill as the landing page cards */
     .fill-card{position:relative;isolation:isolate;overflow:hidden;transition:transform var(--dur) var(--ease-out),box-shadow var(--dur) ease}
+    .fill-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(165deg,var(--forest),var(--deep));clip-path:inset(100% 0 0 0);transition:clip-path 480ms var(--ease-out)}
     .fill-card .fill-ink,.fill-card .fill-muted,.fill-card .fill-chip{transition:color 280ms ease,background-color 280ms ease}
+    .fill-card:has(:focus-visible):before{clip-path:inset(0)}
+    .fill-card:has(:focus-visible) .fill-ink{color:var(--ivory)!important}
+    .fill-card:has(:focus-visible) .fill-muted{color:var(--mist)!important}
+    .fill-card:has(:focus-visible) .fill-chip{background:rgba(255,250,241,.14)!important;color:var(--ivory)!important}
+    .fill-card:has(:focus-visible) .button-primary{background:var(--ivory);color:var(--forest)}
     .fill-card .focus-ring:focus-visible{outline-color:var(--blush)}
     @media(hover:hover){
       .fill-card:hover{transform:translateY(-3px);box-shadow:0 18px 35px rgba(39,72,61,.12)}
+      .fill-card:hover:before{clip-path:inset(0)}
+      .fill-card:hover .fill-ink{color:var(--ivory)!important}
+      .fill-card:hover .fill-muted{color:var(--mist)!important}
+      .fill-card:hover .fill-chip{background:rgba(255,250,241,.14)!important;color:var(--ivory)!important}
+      .fill-card:hover .button-primary{background:var(--ivory);color:var(--forest)}
     }
 
     .impact{max-width:72rem;margin:0 auto;padding:1.5rem 1.25rem 5rem}
@@ -117,8 +128,6 @@
     .notes-pill:hover{background:var(--mist);border-color:var(--forest)}
     .notes-pill:active{transform:scale(.97)}
     @media print{.notes-pill{display:none}}
-      @media(hover:hover){.fill-card:hover{border-color:#9daf9f}}
-    .fill-card:has(:focus-visible){border-color:var(--plum)}
   </style>
 </head>
 <body>
@@ -140,12 +149,12 @@
         <input id="header-search" type="search" name="search" placeholder="Search services or doctors" autocomplete="off">
         <button type="submit" aria-label="Search"><i data-lucide="search" class="h-4 w-4" aria-hidden="true"></i></button>
       </form>
-      <a class="header-cta focus-ring" href="book.html">Book appointment</a>
+      <a class="header-cta focus-ring" href="index.html#contact">Request support</a>
     </div>
     <nav class="site-nav" aria-label="Primary navigation">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="book.html">Book an appointment</a></li>
+        <li><a href="emergency-care.html">Emergency care</a></li>
         <li><a href="primary-care.html">Primary care</a></li>
         <li><a href="specialties.html">Specialty care</a></li>
         <li><a href="imaging.html">Diagnostic imaging</a></li>
@@ -272,7 +281,7 @@
 
   <a class="notes-pill" href="sources.html"><i data-lucide="notebook-text" class="h-4 w-4" aria-hidden="true"></i>Sources and notes</a>
   <footer>
-    <p>Magnolia Regional Medical Center concept site · <a href="index.html">Back to the landing page</a> · <a href="doctors.html">Find a doctor</a> · <a href="specialties.html">Specialty care</a> · <a href="primary-care.html">Primary care</a> · <a href="imaging.html">Diagnostic imaging</a> · <a href="patient-portal.html">Patient portal</a> · <a href="sources.html">Sources and notes</a></p>
+    <p>Magnolia Regional Medical Center concept site · <a href="index.html">Back to the landing page</a> · <a href="emergency-care.html">Emergency care</a> · <a href="doctors.html">Find a doctor</a> · <a href="specialties.html">Specialty care</a> · <a href="primary-care.html">Primary care</a> · <a href="imaging.html">Diagnostic imaging</a> · <a href="patient-portal.html">Patient portal</a> · <a href="sources.html">Sources and notes</a></p>
   </footer>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -281,8 +290,7 @@
       function initHeaderSearch() {
         var DOCTOR_WORDS = ["doctor", "doctors", "dr", "physician", "physicians", "clinician", "clinicians", "provider", "providers"];
         var DOCTOR_NAMES = ["okafor", "halim", "reyes", "haddad", "owusu", "mehta", "marin", "marín", "delgado", "silva",
-          "amara", "grace", "daniel", "leila", "samuel", "arjun", "sofia", "rosa", "mateo",
-          "brooks", "ethan", "tran", "linh", "vargas", "ernesto", "ríos", "rios", "gabriela", "harper", "danielle", "hale", "richard", "siddiqui", "omar", "chen", "mei", "nwosu", "adaeze", "santos", "ryan", "asante", "kwame", "herrera", "lucía", "lucia", "mokoena", "thandiwe", "wallace", "andre", "mansour", "youssef", "carter", "imani", "cruz", "natalia", "lim", "hannah", "kim", "hana", "webb", "marcus", "clarke", "naomi"];
+          "amara", "grace", "daniel", "leila", "samuel", "arjun", "sofia", "rosa", "mateo"];
         var FILLER_WORDS = ["a", "an", "the", "find", "search", "show", "see", "me", "my", "for", "all", "near", "best", "good", "who", "speaks"];
         function doctorSearchUrl(query) {
           var words = query.trim().toLowerCase().replace(/\./g, "").split(/\s+/).filter(Boolean);
@@ -299,7 +307,7 @@
           event.preventDefault();
           var query = input.value;
           var doctorsUrl = doctorSearchUrl(query);
-          window.location.href = doctorsUrl || "index.html?search=" + encodeURIComponent(query) + "#find-care";
+          window.location.href = doctorsUrl || "index.html?reason=" + encodeURIComponent("Finding care or a service") + "&service=" + encodeURIComponent(query) + "#contact";
         });
       }
     });

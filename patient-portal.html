@@ -118,10 +118,14 @@
     .sidebar-head .brand-caption{margin-top:.2rem;color:var(--muted);font-size:.75rem}
     .portal-nav{display:flex;flex-wrap:wrap;gap:.5rem}
     @media(min-width:800px){.portal-nav{flex-direction:column;flex-wrap:nowrap;gap:.25rem}}
-    .portal-nav button{display:flex;align-items:center;gap:.5rem;padding:.6rem .9rem;text-align:left;border:1px solid var(--line);border-radius:999px;color:var(--forest);font-weight:600;background:#fff;font-size:.875rem;min-height:44px}
+    .portal-nav button{position:relative;display:flex;align-items:center;gap:.5rem;padding:.6rem .9rem;text-align:left;border:1px solid var(--line);border-radius:999px;color:var(--forest);font-weight:600;background:#fff;font-size:.875rem;min-height:44px}
     @media(min-width:800px){.portal-nav button{width:100%;padding:.8rem .9rem;border:0;border-radius:10px;font-size:.9375rem;background:transparent}}
     .portal-nav button:hover,.portal-nav button.is-active{background:var(--mist);border-color:var(--forest)}
     @media(min-width:800px){.portal-nav button:hover,.portal-nav button.is-active{border-color:transparent}}
+    /* The active nav item gets the same left accent stripe already used for
+       an unread message card, so "this is the highlighted one" reads the
+       same way in both places. */
+    @media(min-width:800px){.portal-nav button.is-active::before{content:"";position:absolute;left:-1.25rem;top:.5rem;bottom:.5rem;width:3px;border-radius:0 3px 3px 0;background:var(--forest)}}
     .portal-nav svg{width:18px;height:18px;flex:none}
     .nav-badge{display:inline-flex;align-items:center;justify-content:center;min-width:1.25rem;height:1.25rem;padding:0 .35rem;margin-left:auto;border-radius:999px;background:var(--danger);color:#fff;font-size:.6875rem;font-weight:800;line-height:1}
     .portal-main{min-width:0;flex:1}
@@ -132,20 +136,66 @@
     .topbar-identity .status-sub{margin:0;color:var(--muted);font-size:.78125rem}
     .portal-body{padding:1.25rem 1.25rem 1.75rem}
     @media(min-width:500px){.portal-body{padding:1.75rem}}
+
+    /* Full-screen portal mode: once a demo account is signed in, the
+       marketing header, emergency bar and intro step aside so the
+       dashboard reads as its own app that has taken over the window,
+       the way a real patient portal does, rather than a bordered card
+       sitting inside the hospital's marketing page. */
+    body.portal-active .emergency-bar,
+    body.portal-active .site-bar,
+    body.portal-active .intro,
+    body.portal-active #account-picker,
+    body.portal-active #signin,
+    body.portal-active footer,
+    body.portal-active .notes-pill{display:none}
+    body.portal-active #main-content{padding:0}
+    body.portal-active .preview-section{max-width:none;margin:0;padding:0}
+    body.portal-active .preview-head{margin-bottom:0}
+    body.portal-active .preview-head p{display:none}
+    body.portal-active #preview-heading{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    body.portal-active .portal-frame{border:0;border-radius:0;box-shadow:none}
+    @media(min-width:800px){
+      body.portal-active .portal-frame-inner{min-height:100vh}
+      body.portal-active .portal-sidebar{position:sticky;top:0;height:100vh;overflow-y:auto}
+      body.portal-active .portal-main{height:100vh;overflow-y:auto}
+      body.portal-active .portal-topbar{position:sticky;top:0;z-index:4;background:#fff}
+    }
+    .sidebar-exit{color:var(--muted);background:transparent}
+    @media(min-width:800px){.sidebar-exit{margin-top:.75rem}}
+    .sidebar-exit:hover{color:var(--forest);background:var(--mist)}
+
     .persona-eyebrow{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--forest);margin:0}
     .persona-greeting{font-family:var(--font-display);font-weight:400;color:var(--forest);font-size:1.3rem;margin:.5rem 0 0}
     .persona-intro{margin:.5rem 0 0;color:var(--muted);line-height:1.6}
 
+    /* The persona's own masthead (eyebrow, greeting and intro line) gets a
+       tinted panel so the dashboard opens with a bit of presence, instead
+       of plain text sitting directly under the top bar. Shown above every
+       view, not only the dashboard, since it is the patient's own identity
+       strip for the whole visit. */
+    .dashboard-hero{background:var(--cream);border:1px solid var(--line);border-radius:17px;padding:1.25rem 1.25rem 1.5rem;margin-bottom:1.5rem}
+    @media(min-width:500px){.dashboard-hero{padding:1.5rem 1.75rem 1.75rem}}
+    .dashboard-hero .persona-eyebrow,
+    .dashboard-hero .persona-greeting,
+    .dashboard-hero .persona-intro{margin:0}
+    .dashboard-hero .persona-greeting{margin-top:.5rem}
+    .dashboard-hero .persona-intro{margin-top:.5rem;max-width:40rem}
+
     /* Dashboard overview grid */
-    .card-grid{display:grid;gap:1rem;margin-top:1.5rem}
+    .card-grid{display:grid;gap:1rem}
     @media(min-width:650px){.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .portal-card{border:1px solid var(--line);border-radius:17px;padding:1.25rem;background:#fff;min-width:0}
     .portal-card.span-2{grid-column:1 / -1}
     .portal-card:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
     .card-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--mist);color:var(--forest);flex:none}
     .card-icon svg{width:19px;height:19px}
+    /* Tone variants give each card category its own identity, reusing the
+       site's two established accent colors rather than inventing new ones. */
+    .card-icon.tone-plum{background:var(--plum);color:#fff}
+    .card-icon.tone-forest{background:var(--forest);color:#fff}
     .card-head{display:flex;align-items:flex-start;gap:.75rem}
-    .portal-card h3{font-weight:700;color:var(--forest);font-size:1rem;margin:.6rem 0 0}
+    .portal-card h3{font-family:var(--font-display);font-weight:400;color:var(--forest);font-size:1.0625rem;margin:.6rem 0 0}
     .portal-card p{margin:.5rem 0 0;color:var(--muted);font-size:.9375rem;line-height:1.55}
     .portal-card .soft-action{margin-top:.9rem}
     .findcare-links{list-style:none;margin:.75rem 0 0;padding:0;display:grid;gap:.4rem}
@@ -162,45 +212,166 @@
     .row-main{display:flex;flex-direction:column;gap:.15rem}
     .row-title{font-weight:700;color:var(--forest);font-size:.9375rem;margin:0}
     .row-meta{color:var(--muted);font-size:.8125rem;margin:0}
-    .row-value{font-weight:700;color:var(--forest);font-size:.9375rem;white-space:nowrap}
+    .row-value{display:inline-block;background:var(--mist);color:var(--forest);font-weight:700;font-size:.8125rem;white-space:nowrap;padding:.3rem .65rem;border-radius:999px}
     .view-footer-action{margin-top:1.5rem}
 
     .restricted{display:flex;gap:.6rem;align-items:flex-start;margin-top:.9rem;padding:.9rem 1rem;border-radius:.9rem;background:var(--blush)}
     .restricted p{margin:0!important;color:var(--ink)!important}
     .restricted i{color:var(--danger);flex:none;margin-top:.1rem}
 
+    /* Secure-message composer + inline reply threads */
+    .compose-card{border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;background:var(--mist);margin-top:1.25rem}
+    .compose-card h3{margin:0;display:flex;align-items:center;gap:.4rem;font-weight:700;color:var(--forest);font-size:.9375rem}
+    .compose-card h3 i{width:1rem;height:1rem;color:var(--plum)}
+    .compose-note{margin:.3rem 0 .6rem;color:var(--muted);font-size:.75rem;line-height:1.4}
+    .compose-form .field{margin-bottom:.5rem}
+    .compose-form label{display:block;font-weight:700;font-size:.78125rem;color:var(--forest);margin-bottom:.3rem;padding:0}
+    .compose-form input[type=text],.compose-form textarea{width:100%;padding:.45rem .65rem;border:1px solid var(--sage);border-radius:9px;font:inherit;font-size:.875rem;background:#fff;color:var(--ink)}
+    .compose-form textarea{resize:vertical;min-height:2.6rem}
+    .compose-form input[type=text]:focus-visible,.compose-form textarea:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+    .compose-status{margin:.6rem 0 0;font-weight:700;color:var(--forest);font-size:.875rem}
 
-    /* Care team, appointment actions and replies */
-    .team-list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.75rem}
-    @media(min-width:900px){.team-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    .team-member{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;padding:.85rem;border:1px solid var(--line);border-radius:14px;background:var(--ivory)}
-    .team-member img{width:3.5rem;height:3.5rem;border-radius:14px 14px 14px 4px;object-fit:cover;flex:none;background:var(--cream)}
-    .team-who{flex:1;min-width:10rem}
-    .team-name{font-weight:700;color:var(--forest);text-decoration:none}
-    .team-name:hover{text-decoration:underline}
-    .portal-card p.team-role{margin:.1rem 0 0;font-size:.8125rem}
-    .team-actions{display:flex;flex-wrap:wrap;gap:.4rem}
-    .team-actions .soft-action{min-height:2.5rem;padding:.45rem .8rem;font-size:.875rem;margin:0}
-    .team-more{display:inline-flex;align-items:center;gap:.35rem;margin-top:1rem;font-weight:700;font-size:.9375rem;color:var(--plum)}
-    .appt-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-    .portal-card .appt-actions .soft-action{margin-top:0}
-    .soft-action--danger{color:var(--danger);border-color:#e4cbce}
-    .soft-action--danger:hover{background:var(--blush);border-color:var(--danger)}
-    .action--danger{background:var(--danger);border-color:var(--danger)}
-    .action--danger:hover{background:#7f2234;border-color:#7f2234}
-    .appt-confirm{margin-top:1rem;padding:1rem;border-radius:14px;background:var(--blush)}
-    .portal-card .appt-confirm p{margin:0;color:var(--ink)}
-    .appt-confirm .appt-actions{margin-top:.75rem}
-    .portal-card p.appt-cancelled{display:flex;align-items:center;gap:.45rem;margin-top:1rem;padding:.75rem 1rem;border-radius:12px;background:var(--mist);color:var(--forest);font-weight:600}
-    .portal-card.is-cancelled h3,.portal-card.is-cancelled > p:not(.appt-cancelled){text-decoration:line-through;text-decoration-color:rgba(48,61,55,.45);opacity:.65}
-    .reply-box{margin-top:.9rem;display:grid;gap:.6rem}
-    .reply-box label{font-weight:700;font-size:.875rem;color:var(--forest)}
-    .reply-box textarea{width:100%;min-height:5.5rem;padding:.7rem .9rem;border:1px solid #9daf9f;border-radius:12px;font:inherit;font-size:.9375rem;resize:vertical}
-    .reply-box textarea:focus-visible{outline:none;border-color:var(--plum);box-shadow:0 0 0 3px rgba(131,71,174,.3)}
-    .reply-box small{color:var(--muted)}
-    .reply-sent{margin-top:.9rem;padding:.8rem 1rem;border-radius:14px 14px 4px 14px;background:var(--lav);margin-left:auto;max-width:90%}
-    .portal-card .reply-sent p{margin:0;color:var(--ink)}
-    .portal-card .reply-sent .row-meta{margin-top:.25rem}
+    /* MyChart-style recipient picker: compact provider photo chips instead of a plain dropdown */
+    .recipient-picker{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem}
+    .recipient-picker__label{font-weight:700;font-size:.78125rem;color:var(--forest);margin-right:.1rem}
+    .recipient-chip{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .65rem .25rem .25rem;border:1.5px solid var(--sage);border-radius:10px;background:#fff;cursor:pointer;font-size:.78125rem;line-height:1.2;color:var(--ink);white-space:nowrap}
+    .recipient-chip__photo{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 2px var(--line)}
+    .recipient-chip__icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--mist);color:var(--forest);flex:none}
+    .recipient-chip__icon i{width:12px;height:12px}
+    .recipient-chip strong{font-weight:700;color:var(--forest)}
+    .recipient-chip__role{color:var(--muted);font-weight:400}
+    .recipient-radio:checked+.recipient-chip{border-color:var(--plum);background:var(--lav)}
+    .recipient-radio:focus-visible+.recipient-chip{outline:3px solid var(--plum);outline-offset:2px}
+    .recipient-chip{transition:border-color 160ms ease,background-color 160ms ease,transform 160ms var(--ease-out)}
+    .recipient-chip:hover{transform:translateY(-1px)}
+
+    /* Sidebar nav: grouped section labels + a subtle hover/press feel, MyChart's own menu groups things the same way */
+    .nav-group-label{display:none}
+    @media(min-width:800px){.nav-group-label{display:block;margin:.9rem 0 .25rem;padding:0 .9rem;font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}}
+    .portal-nav button{transition:background-color 160ms ease,border-color 160ms ease,transform 160ms var(--ease-out)}
+    @media(min-width:800px){.portal-nav button:hover{transform:translateX(2px)}}
+    .portal-nav button:active{transform:scale(.98)}
+
+    /* MyChart-style quick-access tiles on the dashboard */
+    .quick-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5rem,1fr));gap:.6rem;margin-bottom:1.5rem}
+    .quick-tile{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1rem .5rem;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--forest);font-weight:700;font-size:.8125rem;text-align:center;transition:transform 160ms var(--ease-out),box-shadow 160ms ease,border-color 160ms ease}
+    .quick-tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(24,53,45,.12);border-color:var(--forest)}
+    .quick-tile:active{transform:translateY(-1px) scale(.98)}
+    .quick-tile__icon{position:relative;display:flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--mist);color:var(--forest)}
+    .quick-tile__icon.tone-plum{background:var(--plum);color:#fff}
+    .quick-tile__icon.tone-forest{background:var(--forest);color:#fff}
+    .quick-tile__icon i{width:20px;height:20px}
+    .quick-tile__icon .nav-badge{position:absolute;top:-.3rem;right:-.3rem;min-width:1.1rem;height:1.1rem;font-size:.625rem;margin-left:0}
+
+    /* Tabbed message center: Inbox/Sent tabs, a search box, and a "New
+       message" toggle that opens the composer in its own roomy panel
+       instead of it always sitting open and cramped. */
+    .messages-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1rem}
+    .msg-tabs{display:flex;gap:.3rem;border-bottom:1px solid var(--line)}
+    .msg-tab{position:relative;padding:.6rem .3rem;border:0;background:none;color:var(--muted);font-weight:700;font-size:.9375rem;display:flex;align-items:center;gap:.4rem;transition:color 160ms ease}
+    .msg-tab+.msg-tab{margin-left:.9rem}
+    .msg-tab:hover{color:var(--forest)}
+    .msg-tab.is-active{color:var(--forest)}
+    .msg-tab.is-active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--forest);border-radius:2px}
+    .msg-tab .nav-badge{margin-left:0}
+    .msg-toolbar-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+    .msg-search{display:flex;align-items:center;gap:.4rem;padding:.45rem .75rem;border:1px solid var(--sage);border-radius:999px;background:#fff;min-width:11rem}
+    .msg-search i{width:16px;height:16px;color:var(--muted);flex:none}
+    .msg-search input{border:0;outline:0;font:inherit;font-size:.875rem;background:none;width:100%;color:var(--ink)}
+    .msg-search:focus-within{border-color:var(--plum);box-shadow:0 0 0 3px rgba(131,71,174,.18)}
+    .empty-state{margin:1rem 0;padding:1.5rem 1rem;border:1px dashed var(--sage);border-radius:14px;text-align:center;color:var(--muted);font-size:.9375rem}
+
+    /* The composer itself opens roomier now that it is a deliberate,
+       briefly-shown panel rather than a permanently-squeezed widget. */
+    .compose-card[data-compose-panel]{padding:1.1rem 1.25rem;margin:0 0 1.25rem}
+    .compose-card[data-compose-panel] .field{margin-bottom:.85rem}
+    .compose-card[data-compose-panel] textarea{min-height:4.5rem}
+    .compose-cancel-row{margin-top:.6rem}
+
+    /* Collapsible history sections (Past visits, Past medications,
+       Statements): native <details>, so expand/collapse needs no script
+       and stays accessible for free. */
+    .stack-section[open] summary .chevron{transform:rotate(90deg)}
+    .stack-section summary{display:flex;align-items:center;gap:.4rem;cursor:pointer;list-style:none;font-family:var(--font-display);font-weight:400;color:var(--forest);font-size:1.0625rem;margin:0 0 .75rem;padding:.3rem 0}
+    .stack-section summary::-webkit-details-marker{display:none}
+    .stack-section summary .chevron{width:16px;height:16px;flex:none;color:var(--muted);transition:transform 160ms var(--ease-out)}
+
+    /* Appointment scheduling wizard */
+    .schedule-card{border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.25rem;background:var(--mist);margin:1.25rem 0}
+    .schedule-card h3{margin:0 0 .9rem;display:flex;align-items:center;gap:.4rem;font-weight:700;color:var(--forest);font-size:1rem}
+    .schedule-card h3 i{width:1.125rem;height:1.125rem;color:var(--plum)}
+    .wizard-steps{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-bottom:1rem;font-size:.78125rem;font-weight:700;color:var(--sage)}
+    .wizard-step.is-active{color:var(--forest)}
+    .wizard-step.is-done{color:var(--muted)}
+    .wizard-label{margin:0 0 .6rem;font-weight:700;color:var(--forest);font-size:.875rem}
+    .choice-grid{display:flex;flex-wrap:wrap;gap:.5rem}
+    .choice-chip{display:inline-flex;align-items:center;padding:.5rem .9rem;border:1.5px solid var(--sage);border-radius:10px;background:#fff;cursor:pointer;font-size:.84375rem;font-weight:600;color:var(--ink);transition:border-color 160ms ease,background-color 160ms ease,transform 160ms var(--ease-out)}
+    .choice-chip:hover{transform:translateY(-1px)}
+    .choice-radio:checked+.choice-chip{border-color:var(--plum);background:var(--lav);color:var(--deep)}
+    .choice-radio:focus-visible+.choice-chip{outline:3px solid var(--plum);outline-offset:2px}
+    .wizard-summary{margin:0 0 .6rem;padding:.9rem 1rem;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:.9375rem;line-height:1.6}
+    .wizard-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+    .reply-box{margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--line)}
+    .reply-box textarea{width:100%;padding:.6rem .8rem;border:1px solid var(--sage);border-radius:10px;font:inherit;background:var(--ivory);resize:vertical;min-height:3.5rem}
+    .reply-box textarea:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+    .reply-box-actions{display:flex;gap:.6rem;margin-top:.6rem;flex-wrap:wrap}
+    .sent-message{background:var(--cream)}
+    .msg-avatar{width:38px;height:38px;border-radius:999px;object-fit:cover;flex:none;background:var(--mist)}
+
+    /* Real patient and doctor photos in place of initials/icons */
+    .avatar-photo{width:2.25rem;height:2.25rem;border-radius:999px;object-fit:cover;flex:none;background:var(--mist)}
+    .account-card__head{display:flex;align-items:center;gap:.65rem}
+    .account-card__names{display:flex;flex-direction:column;gap:.15rem}
+    .account-card__avatar{width:2.75rem;height:2.75rem;border-radius:999px;object-fit:cover;flex:none}
+    /* A thin ring (white, then a hairline) around every photo avatar so it
+       reads as a deliberate UI element rather than a clipped photo cutout. */
+    .msg-avatar,.avatar-photo,.account-card__avatar{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line)}
+
+    /* Account menu + notifications bell (topbar chrome) */
+    .topbar-identity{position:relative}
+    .identity-button{display:flex;align-items:center;gap:.65rem;border:0;background:none;padding:.3rem .6rem .3rem .3rem;border-radius:999px}
+    .identity-button:hover{background:var(--mist)}
+    .identity-button .chevron{color:var(--muted);flex:none}
+    .menu-panel{position:absolute;top:calc(100% + .5rem);z-index:20;min-width:14rem;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 20px 45px rgba(24,53,45,.18);padding:.4rem}
+    .menu-panel[hidden]{display:none}
+    .account-menu-panel{left:0}
+    .notif-panel{right:0;min-width:17rem;padding:0}
+    .menu-item{display:flex;align-items:center;gap:.6rem;width:100%;padding:.65rem .7rem;border:0;background:none;border-radius:9px;color:var(--ink);font-weight:600;font-size:.875rem;text-align:left}
+    .menu-item:hover{background:var(--mist)}
+    .menu-item.is-danger{color:var(--danger)}
+    .notif-bell-wrap{position:relative}
+    .notif-bell{position:relative;display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border:1px solid var(--sage);border-radius:999px;background:#fff;color:var(--forest)}
+    .notif-bell:hover{background:var(--mist)}
+    .notif-dot{position:absolute;top:.3rem;right:.4rem;width:.55rem;height:.55rem;border-radius:999px;background:var(--danger);border:2px solid #fff}
+    .notif-panel-head{padding:.9rem 1rem .6rem;border-bottom:1px solid var(--line)}
+    .notif-panel-head h4{margin:0;font-size:.875rem;font-weight:800;color:var(--forest)}
+    .notif-list{list-style:none;margin:0;padding:.4rem;max-height:18rem;overflow-y:auto}
+    .notif-item{display:flex;gap:.6rem;align-items:flex-start;padding:.65rem .6rem;border-radius:10px}
+    .notif-item:hover{background:var(--mist)}
+    .notif-item i{color:var(--plum);flex:none;margin-top:.1rem}
+    .notif-item p{margin:0;font-size:.84375rem;color:var(--ink);line-height:1.45}
+    .notif-item .notif-time{display:block;margin-top:.15rem;color:var(--muted);font-size:.75rem}
+
+    /* Toasts, replacing plain inline status text */
+    .toast-region{position:fixed;right:1rem;bottom:1rem;z-index:40;display:flex;flex-direction:column;gap:.6rem;max-width:min(22rem,calc(100vw - 2rem))}
+    .toast{display:flex;align-items:flex-start;gap:.6rem;padding:.8rem .95rem;border-radius:12px;background:var(--deep);color:var(--ivory);box-shadow:0 14px 30px rgba(24,53,45,.28);font-size:.875rem;line-height:1.45;animation:toast-in 220ms var(--ease-out)}
+    .toast p{margin:0}
+    .toast i{flex:none;margin-top:.1rem;color:var(--mist)}
+    @keyframes toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+    /* Unread message state, tied to the sidebar's message-count badge */
+    .portal-card.is-unread{border-left:3px solid var(--plum);background:var(--lav)}
+    .portal-card.is-unread .persona-eyebrow{font-weight:800}
+    .unread-dot{display:inline-block;width:.5rem;height:.5rem;border-radius:999px;background:var(--plum);margin-left:.4rem;vertical-align:middle}
+
+    /* Skeleton loading, shown briefly right after signing in */
+    .skeleton-grid{display:grid;gap:1rem;margin-bottom:1.5rem}
+    @media(min-width:650px){.skeleton-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .skeleton-block{border-radius:17px;min-height:120px;background:linear-gradient(100deg,var(--mist) 30%,var(--line) 50%,var(--mist) 70%);background-size:200% 100%;animation:skeleton-sweep 1.3s ease-in-out infinite}
+    .skeleton-grid .skeleton-block:first-child{grid-column:1 / -1;min-height:150px}
+    @keyframes skeleton-sweep{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    @media(prefers-reduced-motion:reduce){.skeleton-block{animation:none;background:var(--mist)}.toast{animation:none}}
+
     footer{background:var(--deep);color:var(--mist);padding:2rem 1.25rem}
     footer p{max-width:72rem;margin:0 auto;font-size:.9rem}
     footer a{color:var(--ivory)}
@@ -231,12 +402,12 @@
         <input id="header-search" type="search" name="search" placeholder="Search services or doctors" autocomplete="off">
         <button type="submit" aria-label="Search"><i data-lucide="search" class="h-4 w-4" aria-hidden="true"></i></button>
       </form>
-      <a class="header-cta focus-ring" href="book.html">Book appointment</a>
+      <a class="header-cta focus-ring" href="index.html#contact">Request support</a>
     </div>
     <nav class="site-nav" aria-label="Primary navigation">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="book.html">Book an appointment</a></li>
+        <li><a href="emergency-care.html">Emergency care</a></li>
         <li><a href="primary-care.html">Primary care</a></li>
         <li><a href="specialties.html">Specialty care</a></li>
         <li><a href="imaging.html">Diagnostic imaging</a></li>
@@ -260,18 +431,33 @@
       <p>This preview uses three separate sample accounts, each with its own sign-in, so you can see what the portal looks like for a caregiver, a teen and an adult patient. Signing in shows that one account only, the same as a real patient portal.</p>
       <div class="account-cards">
         <button type="button" class="account-card focus-ring" data-persona="parent">
-          <span class="account-card__role">Parent &amp; caregiver account</span>
-          <span class="account-card__name">Danielle Price</span>
+          <div class="account-card__head">
+            <img class="account-card__avatar" src="https://images.unsplash.com/photo-1710777932534-2a58edf3603d?auto=format&amp;fit=crop&amp;crop=faces&amp;w=160&amp;h=160&amp;q=75" alt="" loading="lazy">
+            <div class="account-card__names">
+              <span class="account-card__role">Parent &amp; caregiver account</span>
+              <span class="account-card__name">Danielle Price</span>
+            </div>
+          </div>
           <span class="account-card__desc">Manages care for her son, Noah.</span>
         </button>
         <button type="button" class="account-card focus-ring" data-persona="teen">
-          <span class="account-card__role">Teen account</span>
-          <span class="account-card__name">Jordan Reyes</span>
+          <div class="account-card__head">
+            <img class="account-card__avatar" src="https://images.unsplash.com/photo-1748028313767-67d97c23a0d0?auto=format&amp;fit=crop&amp;crop=faces&amp;w=160&amp;h=160&amp;q=75" alt="" loading="lazy">
+            <div class="account-card__names">
+              <span class="account-card__role">Teen account</span>
+              <span class="account-card__name">Jordan Reyes</span>
+            </div>
+          </div>
           <span class="account-card__desc">Own sign-in, with guardian oversight on some records until 18.</span>
         </button>
         <button type="button" class="account-card focus-ring" data-persona="adult">
-          <span class="account-card__role">Adult account</span>
-          <span class="account-card__name">Morgan Ellis</span>
+          <div class="account-card__head">
+            <img class="account-card__avatar" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&amp;fit=crop&amp;crop=faces&amp;w=160&amp;h=160&amp;q=75" alt="" loading="lazy">
+            <div class="account-card__names">
+              <span class="account-card__role">Adult account</span>
+              <span class="account-card__name">Morgan Ellis</span>
+            </div>
+          </div>
           <span class="account-card__desc">Full access to their own records.</span>
         </button>
       </div>
@@ -317,76 +503,104 @@
               </div>
               <nav class="portal-nav">
                 <button type="button" class="is-active" data-view="dashboard"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Dashboard</button>
+                <p class="nav-group-label">Care</p>
                 <button type="button" data-view="appointments"><i data-lucide="calendar-days" aria-hidden="true"></i>Appointments</button>
                 <button type="button" data-view="messages"><i data-lucide="message-circle" aria-hidden="true"></i>Secure messages<span class="nav-badge" aria-label="1 new message">1</span></button>
                 <button type="button" data-view="medications"><i data-lucide="pill" aria-hidden="true"></i>Medications</button>
                 <button type="button" data-view="results"><i data-lucide="file-text" aria-hidden="true"></i>Test results</button>
+                <p class="nav-group-label">Account</p>
                 <button type="button" data-view="billing"><i data-lucide="wallet" aria-hidden="true"></i>Billing &amp; insurance</button>
                 <button type="button" data-view="support"><i data-lucide="circle-help" aria-hidden="true"></i>Find care &amp; support</button>
+                <button type="button" class="sidebar-exit" id="exit-portal"><i data-lucide="arrow-left" aria-hidden="true"></i>Exit to main site</button>
               </nav>
             </aside>
             <div class="portal-main">
               <div class="portal-topbar">
                 <div class="topbar-identity">
-                  <span class="avatar" id="status-avatar" aria-hidden="true">DP</span>
-                  <div>
-                    <p class="status-note" id="status-note">Danielle Price</p>
-                    <p class="status-sub" id="status-sub">Last signed in yesterday at 6:48 PM</p>
+                  <button type="button" class="identity-button focus-ring" id="account-menu-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="account-menu-panel">
+                    <img class="avatar-photo" id="status-avatar" alt="">
+                    <div>
+                      <p class="status-note" id="status-note">Danielle Price</p>
+                      <p class="status-sub" id="status-sub">Last signed in yesterday at 6:48 PM</p>
+                    </div>
+                    <i data-lucide="chevron-down" class="h-4 w-4 chevron" aria-hidden="true"></i>
+                  </button>
+                  <div class="menu-panel account-menu-panel" id="account-menu-panel" role="menu" aria-label="Account menu" hidden>
+                    <button type="button" class="menu-item" role="menuitem" data-stub="Profile settings"><i data-lucide="user" class="h-4 w-4" aria-hidden="true"></i>Profile settings</button>
+                    <button type="button" class="menu-item" role="menuitem" data-stub="Notification settings"><i data-lucide="sliders-horizontal" class="h-4 w-4" aria-hidden="true"></i>Notification settings</button>
+                    <button type="button" class="menu-item is-danger" role="menuitem" id="signout-button"><i data-lucide="log-out" class="h-4 w-4" aria-hidden="true"></i>Sign out</button>
                   </div>
                 </div>
                 <div class="topbar-actions">
-                  <button type="button" class="soft-action focus-ring" id="signout-button"><i data-lucide="log-out" class="h-4 w-4" aria-hidden="true"></i>Sign out</button>
+                  <div class="notif-bell-wrap">
+                    <button type="button" class="notif-bell focus-ring" id="notif-bell-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="notif-panel" aria-label="Notifications">
+                      <i data-lucide="bell" class="h-4 w-4" aria-hidden="true"></i>
+                      <span class="notif-dot" id="notif-dot" aria-hidden="true"></span>
+                    </button>
+                    <div class="menu-panel notif-panel" id="notif-panel" hidden>
+                      <div class="notif-panel-head"><h4>Notifications</h4></div>
+                      <ul class="notif-list" id="notif-list"></ul>
+                    </div>
+                  </div>
                 </div>
               </div>
               <div class="portal-body">
+                <div class="skeleton-grid" id="dashboard-skeleton" hidden aria-hidden="true">
+                  <div class="skeleton-block"></div>
+                  <div class="skeleton-block"></div>
+                  <div class="skeleton-block"></div>
+                  <div class="skeleton-block"></div>
+                  <div class="skeleton-block"></div>
+                </div>
 
                 <!-- ============ PARENT / CAREGIVER ============ -->
                 <section id="panel-parent" hidden class="persona-panel" data-persona-panel="parent">
-                  <p class="persona-eyebrow">Caregiver dashboard</p>
-                  <h3 class="persona-greeting">Danielle, here is Noah's care.</h3>
-                  <p class="persona-intro">A simple overview for your family.</p>
+                  <div class="dashboard-hero">
+                    <p class="persona-eyebrow">Caregiver dashboard</p>
+                    <h3 class="persona-greeting">Danielle, here is Noah's care.</h3>
+                    <p class="persona-intro">A simple overview for your family.</p>
+                  </div>
 
                   <div class="portal-view" data-view="dashboard">
+                    <div class="quick-tiles">
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="appointments"><span class="quick-tile__icon"><i data-lucide="calendar-days" aria-hidden="true"></i></span>Appointments</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="messages"><span class="quick-tile__icon tone-plum"><i data-lucide="message-circle" aria-hidden="true"></i><span class="nav-badge" aria-label="1 new message">1</span></span>Messages</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="medications"><span class="quick-tile__icon tone-forest"><i data-lucide="pill" aria-hidden="true"></i></span>Medications</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="results"><span class="quick-tile__icon"><i data-lucide="file-text" aria-hidden="true"></i></span>Test results</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="billing"><span class="quick-tile__icon"><i data-lucide="wallet" aria-hidden="true"></i></span>Billing</button>
+                    </div>
                     <div class="card-grid">
                       <article class="portal-card span-2">
                         <div class="card-head"><span class="card-icon"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming care</p></div></div>
                         <h3>Well-child visit &amp; flu shot</h3>
-                        <p><time data-rel="3" data-at="3:30 PM">Thu, Nov 5 · 3:30 PM</time> with <a href="doctors.html#delgado">Dr. Rosa Delgado</a>, pediatrics. A flu shot is booked right after, at 3:45 PM.</p>
+                        <p>Thu, Oct 29 · 3:30 PM with <a href="doctors.html#delgado">Dr. Rosa Delgado</a>, pediatrics. A flu shot is booked right after, at 3:45 PM.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="appointments"><i data-lucide="calendar-days" class="h-4 w-4" aria-hidden="true"></i>View all appointments</button>
                       </article>
-                      <article class="portal-card span-2 team-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="users-round" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Noah's care team</p></div></div>
-                        <ul class="team-list">
-                          <li class="team-member"><img src="https://images.unsplash.com/photo-1623854767648-e7bb8009f0db?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=70" alt="" width="56" height="56" loading="lazy"><div class="team-who"><a class="team-name" href="doctors.html#delgado">Dr. Rosa Delgado</a><p class="team-role">Pediatrics · Lead clinician</p></div><div class="team-actions"><a class="soft-action focus-ring" href="book.html?doctor=delgado"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book<span class="sr-only"> with Dr. Rosa Delgado</span></a><button type="button" class="soft-action focus-ring" data-goto-view="messages"><i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>Message<span class="sr-only"> Dr. Rosa Delgado</span></button></div></li>
-                          <li class="team-member"><img src="https://images.unsplash.com/photo-1657551856874-d492ef8ecba0?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=70" alt="" width="56" height="56" loading="lazy"><div class="team-who"><a class="team-name" href="doctors.html#mansour">Dr. Youssef Mansour</a><p class="team-role">Pediatrics · Kids' asthma &amp; allergy clinic</p></div><div class="team-actions"><a class="soft-action focus-ring" href="book.html?doctor=mansour"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book<span class="sr-only"> with Dr. Youssef Mansour</span></a><button type="button" class="soft-action focus-ring" data-goto-view="messages"><i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>Message<span class="sr-only"> Dr. Youssef Mansour</span></button></div></li>
-                        </ul>
-                        <a class="team-more focus-ring" href="doctors.html">See all 30 doctors <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
-                      </article>
                       <article class="portal-card" style="background:var(--blush)">
-                        <p class="persona-eyebrow">Reminders</p>
+                        <div class="card-head"><span class="card-icon tone-forest"><i data-lucide="bell" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Reminders</p></div>
                         <h3>Vaccinations &amp; school forms</h3>
-                        <p>Noah's immunization record is up to date through age 8, with the next round due at the <span data-rel-short="3">Nov 5</span> visit. A school-form checklist is also ready to review.</p>
+                        <p>Noah's immunization record is up to date through age 8, with the next round due at the Oct 29 visit. A school-form checklist is also ready to review.</p>
                       </article>
                       <article class="portal-card" style="background:var(--cream)">
-                        <p class="persona-eyebrow">Secure messages</p>
+                        <div class="card-head"><span class="card-icon tone-plum"><i data-lucide="message-circle" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Secure messages</p></div>
                         <h3>Dr. Rosa Delgado</h3>
-                        <p>"Noah is due for his next round of vaccines at the <span data-rel-short="3">Nov 5</span> visit. Let me know if you have any questions before then."</p>
+                        <p>"Noah is due for his next round of vaccines at the Oct 29 visit. Let me know if you have any questions before then."</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="messages"><i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>View all messages</button>
                       </article>
                       <article class="portal-card" style="background:var(--mist)">
-                        <p class="persona-eyebrow">Medications</p>
+                        <div class="card-head"><span class="card-icon tone-forest"><i data-lucide="pill" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Medications</p></div>
                         <h3>Cetirizine (children's allergy medicine)</h3>
                         <p>Seasonal, as needed. Last noted Apr 2026 by Dr. Delgado.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="medications"><i data-lucide="pill" class="h-4 w-4" aria-hidden="true"></i>View all medications</button>
                       </article>
                       <article class="portal-card">
-                        <p class="persona-eyebrow">Test results</p>
+                        <div class="card-head"><span class="card-icon"><i data-lucide="file-text" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Test results</p></div>
                         <h3>Immunization record &amp; growth chart</h3>
                         <p>Immunizations up to date through age 8. Height and weight have tracked steadily along the 60th percentile.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="results"><i data-lucide="file-text" class="h-4 w-4" aria-hidden="true"></i>View all results</button>
                       </article>
                       <article class="portal-card">
-                        <p class="persona-eyebrow">Billing &amp; insurance</p>
+                        <div class="card-head"><span class="card-icon"><i data-lucide="wallet" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Billing &amp; insurance</p></div>
                         <h3>No balance due</h3>
                         <p>Family plan on file, covering Noah and Danielle. Last statement Sep 2, 2026.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="billing"><i data-lucide="wallet" class="h-4 w-4" aria-hidden="true"></i>View billing &amp; insurance</button>
@@ -415,54 +629,134 @@
                       <article class="portal-card span-2">
                         <div class="card-head"><span class="card-icon"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming</p></div></div>
                         <h3>Well-child visit &amp; flu shot</h3>
-                        <p><time data-rel="3" data-at="3:30 PM">Thu, Nov 5 · 3:30 PM</time> with <a href="doctors.html#delgado">Dr. Rosa Delgado</a>, pediatrics, Magnolia Regional Outpatient Center. A flu shot is booked right after, at 3:45 PM.</p>
-                      
-                        <div class="appt-actions" data-appt-title="Well-child visit and flu shot" data-appt-doctor="Dr. Rosa Delgado" data-appt-rel="3" data-appt-at="3:30 PM" data-appt-mins="30">
-                          <button type="button" class="soft-action focus-ring" data-appt="calendar"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Add to calendar</button>
-                          <a class="soft-action focus-ring" href="book.html?doctor=delgado"><i data-lucide="calendar-clock" class="h-4 w-4" aria-hidden="true"></i>Reschedule</a>
-                          <button type="button" class="soft-action soft-action--danger focus-ring" data-appt="cancel"><i data-lucide="calendar-x" class="h-4 w-4" aria-hidden="true"></i>Cancel visit</button>
-                        </div>
-                        <div class="appt-confirm" role="alertdialog" aria-label="Cancel this visit?" hidden>
-                          <p><strong>Cancel this visit?</strong> The time will be offered to someone on the waitlist.</p>
-                          <div class="appt-actions"><button type="button" class="action action--danger focus-ring" data-appt="confirm-cancel">Yes, cancel it</button><button type="button" class="soft-action focus-ring" data-appt="keep">Keep my visit</button></div>
-                        </div>
-                        <p class="appt-cancelled" role="status" hidden><i data-lucide="circle-check" class="h-4 w-4" aria-hidden="true"></i>Cancelled. <a href="book.html?doctor=delgado">Book a new time with Dr. Rosa Delgado</a>.</p>
+                        <p>Thu, Oct 29 · 3:30 PM with <a href="doctors.html#delgado">Dr. Rosa Delgado</a>, pediatrics, Magnolia Regional Outpatient Center. A flu shot is booked right after, at 3:45 PM.</p>
                       </article>
                     </div>
-                    <div class="stack-section">
-                      <h4>Past visits</h4>
+                    <details class="stack-section" open>
+                      <summary><i data-lucide="chevron-right" class="chevron" aria-hidden="true"></i>Past visits</summary>
                       <div class="stack">
                         <div class="row-item"><div class="row-main"><p class="row-title">Annual well-child visit</p><p class="row-meta">Apr 14, 2026 · Dr. Rosa Delgado, pediatrics</p></div><span class="row-value">Completed</span></div>
                         <div class="row-item"><div class="row-main"><p class="row-title">Vaccine catch-up visit</p><p class="row-meta">Jan 9, 2026 · Dr. Rosa Delgado, pediatrics</p></div><span class="row-value">Completed</span></div>
                       </div>
+                    </details>
+                    <button type="button" class="action focus-ring" data-schedule-toggle="parent"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Schedule a visit</button>
+                    <div class="schedule-card" data-schedule-panel="parent" hidden>
+                      <h3><i data-lucide="calendar-plus" aria-hidden="true"></i>Schedule a visit for Noah</h3>
+                      <p class="compose-note">This preview does not book a real appointment. A scheduler will confirm by phone or message.</p>
+                      <div class="wizard-steps" data-wizard-steps="parent">
+                        <span class="wizard-step is-active" data-step-label="1">1. Reason</span>
+                        <span class="wizard-step" data-step-label="2">2. Doctor</span>
+                        <span class="wizard-step" data-step-label="3">3. Time</span>
+                        <span class="wizard-step" data-step-label="4">4. Confirm</span>
+                      </div>
+                      <form data-wizard-form="parent">
+                        <div class="wizard-panel" data-wizard-step="1">
+                          <p class="wizard-label">What's this visit for?</p>
+                          <div class="choice-grid" role="radiogroup" aria-label="Reason for visit">
+                            <input type="radio" class="sr-only choice-radio" id="reason-parent-0" name="reason-parent" value="Well-child checkup" checked>
+                            <label for="reason-parent-0" class="choice-chip">Well-child checkup</label>
+                            <input type="radio" class="sr-only choice-radio" id="reason-parent-1" name="reason-parent" value="Sick visit">
+                            <label for="reason-parent-1" class="choice-chip">Sick visit</label>
+                            <input type="radio" class="sr-only choice-radio" id="reason-parent-2" name="reason-parent" value="Vaccine or immunization">
+                            <label for="reason-parent-2" class="choice-chip">Vaccine or immunization</label>
+                            <input type="radio" class="sr-only choice-radio" id="reason-parent-3" name="reason-parent" value="Follow-up visit">
+                            <label for="reason-parent-3" class="choice-chip">Follow-up visit</label>
+                          </div>
+                        </div>
+                        <div class="wizard-panel" data-wizard-step="2" hidden>
+                          <p class="wizard-label">Which doctor?</p>
+                          <div class="choice-grid" role="radiogroup" aria-label="Doctor">
+                            <input type="radio" class="sr-only choice-radio" id="doc-parent-0" name="doc-parent" value="Dr. Rosa Delgado, pediatrics" checked>
+                            <label for="doc-parent-0" class="choice-chip">Dr. Rosa Delgado · Pediatrics</label>
+                          </div>
+                        </div>
+                        <div class="wizard-panel" data-wizard-step="3" hidden>
+                          <p class="wizard-label"><i data-lucide="clock" class="h-4 w-4" aria-hidden="true" style="vertical-align:-2px;margin-right:.25rem"></i>Pick a time</p>
+                          <div class="choice-grid" role="radiogroup" aria-label="Appointment time">
+                            <input type="radio" class="sr-only choice-radio" id="time-parent-0" name="time-parent" value="Mon, Dec 1 · 9:00 AM" checked>
+                            <label for="time-parent-0" class="choice-chip">Mon, Dec 1 · 9:00 AM</label>
+                            <input type="radio" class="sr-only choice-radio" id="time-parent-1" name="time-parent" value="Wed, Dec 3 · 1:30 PM">
+                            <label for="time-parent-1" class="choice-chip">Wed, Dec 3 · 1:30 PM</label>
+                            <input type="radio" class="sr-only choice-radio" id="time-parent-2" name="time-parent" value="Fri, Dec 5 · 10:15 AM">
+                            <label for="time-parent-2" class="choice-chip">Fri, Dec 5 · 10:15 AM</label>
+                          </div>
+                        </div>
+                        <div class="wizard-panel" data-wizard-step="4" hidden>
+                          <p class="wizard-label">Review and request</p>
+                          <p class="wizard-summary" data-wizard-summary="parent"></p>
+                        </div>
+                        <div class="wizard-actions">
+                          <button type="button" class="soft-action focus-ring" data-wizard-back hidden>Back</button>
+                          <button type="button" class="action focus-ring" data-wizard-next>Next</button>
+                          <button type="submit" class="action focus-ring" data-wizard-submit hidden><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Request appointment</button>
+                          <button type="button" class="soft-action focus-ring" data-schedule-cancel="parent">Cancel</button>
+                        </div>
+                      </form>
                     </div>
-                    <a class="action focus-ring view-footer-action" href="book.html"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book an appointment</a>
                   </div>
 
                   <div class="portal-view" data-view="messages" hidden>
                     <div class="view-head">
                       <button type="button" class="view-back focus-ring" data-goto-view="dashboard"><i data-lucide="arrow-left" class="h-4 w-4" aria-hidden="true"></i>Back to dashboard</button>
                       <h2>Secure messages</h2>
-                      <p>Conversations with Noah's care team.</p>
+                      <p>Conversations with Noah's care team. Message a doctor directly below, or reply inside a thread.</p>
                     </div>
-                    <div class="stack">
-                      <article class="portal-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="baby" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Dr. Youssef Mansour · pediatrics</p><p class="row-meta">Oct 27, 2026</p></div></div>
-                        <p>"Dr. Delgado asked me to see Noah at our kids' asthma and allergy clinic about his seasonal allergies. Book a time with me online whenever it suits you, no rush."</p>
-                        <div class="appt-actions"><button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button><a class="soft-action focus-ring" href="book.html?doctor=mansour"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book with Dr. Youssef Mansour</a></div>
-                      </article>
-                      <article class="portal-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="stethoscope" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Dr. Rosa Delgado · pediatrics</p><p class="row-meta">Oct 12, 2026</p></div></div>
-                        <p>"Noah is due for his next round of vaccines at the <span data-rel-short="3">Nov 5</span> visit. Let me know if you have any questions before then."</p>
-                        <button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button>
-                      </article>
-                      <article class="portal-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="clipboard-list" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Front desk team</p><p class="row-meta">Sep 30, 2026</p></div></div>
-                        <p>"Your school-form request is ready. You can pick it up at the front desk, or we can mail a copy, whichever is easier."</p>
-                        <button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button>
-                      </article>
+                    <div class="messages-toolbar">
+                      <div class="msg-tabs" role="tablist" aria-label="Secure messages">
+                        <button type="button" class="msg-tab is-active" role="tab" aria-selected="true" id="tab-inbox-parent" aria-controls="tabpanel-inbox-parent" data-msg-tab="inbox">Inbox<span class="nav-badge" aria-label="1 new message">1</span></button>
+                        <button type="button" class="msg-tab" role="tab" aria-selected="false" id="tab-sent-parent" aria-controls="tabpanel-sent-parent" data-msg-tab="sent">Sent</button>
+                      </div>
+                      <div class="msg-toolbar-actions">
+                        <div class="msg-search"><i data-lucide="search" aria-hidden="true"></i><label for="msg-search-parent" class="sr-only">Search messages</label><input type="search" id="msg-search-parent" data-msg-search placeholder="Search messages"></div>
+                        <button type="button" class="action focus-ring" data-compose-toggle><i data-lucide="square-pen" class="h-4 w-4" aria-hidden="true"></i>New message</button>
+                      </div>
                     </div>
-                    <a class="action focus-ring view-footer-action" href="index.html?reason=Patient%20portal%20or%20records#contact"><i data-lucide="pencil-line" class="h-4 w-4" aria-hidden="true"></i>Send a new message</a>
+                    <div class="compose-card" data-compose-panel hidden>
+                      <h3><i data-lucide="mail" aria-hidden="true"></i>New message</h3>
+                      <p class="compose-note">Stays in this preview and is not sent to a real care team. Replies usually arrive within one business day.</p>
+                      <form class="compose-form" data-compose-form>
+                        <div class="field">
+                          <div class="recipient-picker" role="radiogroup" aria-label="To">
+                            <span class="recipient-picker__label">To</span>
+                            <input type="radio" class="sr-only recipient-radio" id="to-parent-0" name="to-parent" value="Dr. Rosa Delgado · pediatrics" checked>
+                            <label for="to-parent-0" class="recipient-chip"><img class="recipient-chip__photo" src="https://images.unsplash.com/photo-1623854767648-e7bb8009f0db?auto=format&amp;fit=crop&amp;crop=faces&amp;w=100&amp;h=100&amp;q=75" alt=""><span><strong>Dr. Rosa Delgado</strong> <span class="recipient-chip__role">· Pediatrics</span></span></label>
+                            <input type="radio" class="sr-only recipient-radio" id="to-parent-1" name="to-parent" value="Front desk team">
+                            <label for="to-parent-1" class="recipient-chip"><span class="recipient-chip__icon"><i data-lucide="clipboard-list" aria-hidden="true"></i></span><span><strong>Front desk team</strong></span></label>
+                          </div>
+                        </div>
+                        <div class="field">
+                          <label for="compose-subject-parent" class="sr-only">Subject</label>
+                          <input type="text" id="compose-subject-parent" data-compose-subject placeholder="Subject">
+                        </div>
+                        <div class="field">
+                          <label for="compose-body-parent" class="sr-only">Message</label>
+                          <textarea id="compose-body-parent" data-compose-textarea rows="2" placeholder="Type your message here"></textarea>
+                        </div>
+                        <div class="field compose-cancel-row" style="display:flex;gap:.6rem">
+                          <button type="submit" class="action focus-ring"><i data-lucide="send" class="h-4 w-4" aria-hidden="true"></i>Send message</button>
+                          <button type="button" class="soft-action focus-ring" data-compose-cancel>Cancel</button>
+                        </div>
+                      </form>
+                    </div>
+                    <div id="tabpanel-inbox-parent" role="tabpanel" aria-labelledby="tab-inbox-parent" data-msg-panel="inbox">
+                      <div class="stack" data-message-stack>
+                        <article class="portal-card is-unread" data-sender="Dr. Rosa Delgado · pediatrics">
+                          <div class="card-head"><img class="msg-avatar" src="https://images.unsplash.com/photo-1623854767648-e7bb8009f0db?auto=format&amp;fit=crop&amp;crop=faces&amp;w=150&amp;h=150&amp;q=75" alt="" loading="lazy"><div><p class="persona-eyebrow" style="margin:0">Dr. Rosa Delgado · pediatrics<span class="unread-dot" aria-hidden="true"></span><span class="sr-only unread-sr"> (unread)</span></p><p class="row-meta">Oct 12, 2026</p></div></div>
+                          <p>"Noah is due for his next round of vaccines at the Oct 29 visit. Let me know if you have any questions before then."</p>
+                          <button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button>
+                        </article>
+                        <article class="portal-card" data-sender="Front desk team">
+                          <div class="card-head"><span class="card-icon"><i data-lucide="clipboard-list" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Front desk team</p><p class="row-meta">Sep 30, 2026</p></div></div>
+                          <p>"Your school-form request is ready. You can pick it up at the front desk, or we can mail a copy, whichever is easier."</p>
+                          <button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button>
+                        </article>
+                      </div>
+                    </div>
+                    <div id="tabpanel-sent-parent" role="tabpanel" aria-labelledby="tab-sent-parent" data-msg-panel="sent" hidden>
+                      <div class="stack" data-sent-stack>
+                        <p class="empty-state" data-sent-empty>Messages you send will show up here.</p>
+                      </div>
+                    </div>
                   </div>
 
                   <div class="portal-view" data-view="medications" hidden>
@@ -478,12 +772,12 @@
                         <button type="button" class="soft-action focus-ring"><i data-lucide="rotate-ccw" class="h-4 w-4" aria-hidden="true"></i>Request a refill</button>
                       </article>
                     </div>
-                    <div class="stack-section">
-                      <h4>Past medications</h4>
+                    <details class="stack-section" open>
+                      <summary><i data-lucide="chevron-right" class="chevron" aria-hidden="true"></i>Past medications</summary>
                       <div class="stack">
                         <div class="row-item"><div class="row-main"><p class="row-title">Amoxicillin</p><p class="row-meta">Course completed Feb 2026 · Dr. Delgado</p></div><span class="row-value">Inactive</span></div>
                       </div>
-                    </div>
+                    </details>
                   </div>
 
                   <div class="portal-view" data-view="results" hidden>
@@ -516,13 +810,13 @@
                         <p>Family PPO plan on file. Last statement Sep 2, 2026. <a href="index.html#billing">View billing and insurance</a>.</p>
                       </article>
                     </div>
-                    <div class="stack-section">
-                      <h4>Statements</h4>
+                    <details class="stack-section" open>
+                      <summary><i data-lucide="chevron-right" class="chevron" aria-hidden="true"></i>Statements</summary>
                       <div class="stack">
                         <div class="row-item"><div class="row-main"><p class="row-title">September 2026 statement</p><p class="row-meta">Paid in full</p></div><span class="row-value">$0.00</span></div>
                         <div class="row-item"><div class="row-main"><p class="row-title">June 2026 statement</p><p class="row-meta">Well-child visit co-pay</p></div><span class="row-value">$25.00</span></div>
                       </div>
-                    </div>
+                    </details>
                   </div>
 
                   <div class="portal-view" data-view="support" hidden>
@@ -545,51 +839,52 @@
 
                 <!-- ============ TEEN ============ -->
                 <section id="panel-teen" hidden class="persona-panel" data-persona-panel="teen">
-                  <p class="persona-eyebrow">Teen dashboard</p>
-                  <h3 class="persona-greeting">Hi, Jordan.</h3>
-                  <p class="persona-intro">A full visit history, billing and lab results are shared with a guardian's account until age 18.</p>
+                  <div class="dashboard-hero">
+                    <p class="persona-eyebrow">Teen dashboard</p>
+                    <h3 class="persona-greeting">Hi, Jordan.</h3>
+                    <p class="persona-intro">A full visit history, billing and lab results are shared with a guardian's account until age 18.</p>
+                  </div>
 
                   <div class="portal-view" data-view="dashboard">
+                    <div class="quick-tiles">
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="appointments"><span class="quick-tile__icon"><i data-lucide="calendar-days" aria-hidden="true"></i></span>Appointments</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="messages"><span class="quick-tile__icon tone-plum"><i data-lucide="message-circle" aria-hidden="true"></i><span class="nav-badge" aria-label="1 new message">1</span></span>Messages</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="medications"><span class="quick-tile__icon tone-forest"><i data-lucide="pill" aria-hidden="true"></i></span>Medications</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="results"><span class="quick-tile__icon"><i data-lucide="file-text" aria-hidden="true"></i></span>Test results</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="billing"><span class="quick-tile__icon"><i data-lucide="wallet" aria-hidden="true"></i></span>Billing</button>
+                    </div>
                     <div class="card-grid">
                       <article class="portal-card span-2">
                         <div class="card-head"><span class="card-icon"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming care</p></div></div>
                         <h3>Migraine follow-up</h3>
-                        <p><time data-rel="4" data-at="1:00 PM">Fri, Nov 6 · 1:00 PM</time> with <a href="doctors.html#haddad">Dr. Leila Haddad</a>, neurology.</p>
+                        <p>Fri, Oct 30 · 1:00 PM with <a href="doctors.html#haddad">Dr. Leila Haddad</a>, neurology.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="appointments"><i data-lucide="calendar-days" class="h-4 w-4" aria-hidden="true"></i>View all appointments</button>
                       </article>
-                      <article class="portal-card span-2 team-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="users-round" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Your care team</p></div></div>
-                        <ul class="team-list">
-                          <li class="team-member"><img src="https://images.unsplash.com/photo-1706565029539-d09af5896340?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=70" alt="" width="56" height="56" loading="lazy"><div class="team-who"><a class="team-name" href="doctors.html#haddad">Dr. Leila Haddad</a><p class="team-role">Neurology · Lead for your migraine care</p></div><div class="team-actions"><a class="soft-action focus-ring" href="book.html?doctor=haddad"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book<span class="sr-only"> with Dr. Leila Haddad</span></a><button type="button" class="soft-action focus-ring" data-goto-view="messages"><i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>Message<span class="sr-only"> Dr. Leila Haddad</span></button></div></li>
-                          <li class="team-member"><img src="https://images.unsplash.com/photo-1678695972687-033fa0bdbac9?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=70" alt="" width="56" height="56" loading="lazy"><div class="team-who"><a class="team-name" href="doctors.html#okafor">Dr. Amara Okafor</a><p class="team-role">Family medicine · Primary care</p></div><div class="team-actions"><a class="soft-action focus-ring" href="book.html?doctor=okafor"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book<span class="sr-only"> with Dr. Amara Okafor</span></a><button type="button" class="soft-action focus-ring" data-goto-view="messages"><i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>Message<span class="sr-only"> Dr. Amara Okafor</span></button></div></li>
-                        </ul>
-                        <a class="team-more focus-ring" href="doctors.html">See all 30 doctors <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
-                      </article>
                       <article class="portal-card" style="background:var(--cream)">
-                        <p class="persona-eyebrow">Secure messages</p>
+                        <div class="card-head"><span class="card-icon tone-plum"><i data-lucide="message-circle" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Secure messages</p></div>
                         <h3>Dr. Leila Haddad</h3>
-                        <p>"Keep tracking your sleep and water intake before the <span data-rel-short="4">Nov 6</span> visit. It will help us spot what is triggering the migraines."</p>
+                        <p>"Keep tracking your sleep and water intake before the Oct 30 visit. It will help us spot what is triggering the migraines."</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="messages"><i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>View all messages</button>
                       </article>
                       <article class="portal-card" style="background:var(--blush)">
-                        <p class="persona-eyebrow">Account</p>
+                        <div class="card-head"><span class="card-icon tone-forest"><i data-lucide="shield" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Account</p></div>
                         <h3>Guardian oversight is on</h3>
                         <p>Some records, billing and lab results are shared with a parent's account until you turn 18.</p>
                       </article>
                       <article class="portal-card" style="background:var(--mist)">
-                        <p class="persona-eyebrow">Medications</p>
+                        <div class="card-head"><span class="card-icon tone-forest"><i data-lucide="pill" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Medications</p></div>
                         <h3>Sumatriptan 50mg</h3>
                         <p>As needed, for migraine. Shared with your guardian's account.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="medications"><i data-lucide="pill" class="h-4 w-4" aria-hidden="true"></i>View all medications</button>
                       </article>
                       <article class="portal-card">
-                        <p class="persona-eyebrow">Test results</p>
+                        <div class="card-head"><span class="card-icon"><i data-lucide="file-text" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Test results</p></div>
                         <h3>Brain <a href="imaging.html#mri">MRI</a> &amp; immunizations</h3>
                         <p>Jul 14, 2026 · reviewed by Dr. Haddad: no acute findings. Immunizations are up to date as of your last physical.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="results"><i data-lucide="file-text" class="h-4 w-4" aria-hidden="true"></i>View all results</button>
                       </article>
                       <article class="portal-card">
-                        <p class="persona-eyebrow">Billing &amp; insurance</p>
+                        <div class="card-head"><span class="card-icon"><i data-lucide="wallet" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Billing &amp; insurance</p></div>
                         <h3>Managed by your guardian</h3>
                         <div class="restricted"><i data-lucide="lock" class="h-5 w-5" aria-hidden="true"></i><p>Billing and insurance details are not shown here until you turn 18.</p></div>
                       </article>
@@ -617,52 +912,135 @@
                       <article class="portal-card span-2">
                         <div class="card-head"><span class="card-icon"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming</p></div></div>
                         <h3>Migraine follow-up</h3>
-                        <p><time data-rel="4" data-at="1:00 PM">Fri, Nov 6 · 1:00 PM</time> with <a href="doctors.html#haddad">Dr. Leila Haddad</a>, neurology, Magnolia Regional Outpatient Center.</p>
-                      
-                        <div class="appt-actions" data-appt-title="Migraine follow-up" data-appt-doctor="Dr. Leila Haddad" data-appt-rel="4" data-appt-at="1:00 PM" data-appt-mins="30">
-                          <button type="button" class="soft-action focus-ring" data-appt="calendar"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Add to calendar</button>
-                          <a class="soft-action focus-ring" href="book.html?doctor=haddad"><i data-lucide="calendar-clock" class="h-4 w-4" aria-hidden="true"></i>Reschedule</a>
-                          <button type="button" class="soft-action soft-action--danger focus-ring" data-appt="cancel"><i data-lucide="calendar-x" class="h-4 w-4" aria-hidden="true"></i>Cancel visit</button>
-                        </div>
-                        <div class="appt-confirm" role="alertdialog" aria-label="Cancel this visit?" hidden>
-                          <p><strong>Cancel this visit?</strong> The time will be offered to someone on the waitlist.</p>
-                          <div class="appt-actions"><button type="button" class="action action--danger focus-ring" data-appt="confirm-cancel">Yes, cancel it</button><button type="button" class="soft-action focus-ring" data-appt="keep">Keep my visit</button></div>
-                        </div>
-                        <p class="appt-cancelled" role="status" hidden><i data-lucide="circle-check" class="h-4 w-4" aria-hidden="true"></i>Cancelled. <a href="book.html?doctor=haddad">Book a new time with Dr. Leila Haddad</a>.</p>
+                        <p>Fri, Oct 30 · 1:00 PM with <a href="doctors.html#haddad">Dr. Leila Haddad</a>, neurology, Magnolia Regional Outpatient Center.</p>
                       </article>
                     </div>
-                    <div class="stack-section">
-                      <h4>Past visits</h4>
+                    <details class="stack-section" open>
+                      <summary><i data-lucide="chevron-right" class="chevron" aria-hidden="true"></i>Past visits</summary>
                       <div class="stack">
                         <div class="row-item"><div class="row-main"><p class="row-title">Annual physical</p><p class="row-meta">Mar 3, 2026 · Dr. Amara Okafor, primary care</p></div><span class="row-value">Completed</span></div>
                         <div class="row-item"><div class="row-main"><p class="row-title">Initial neurology consult</p><p class="row-meta">Jun 2, 2026 · Dr. Leila Haddad, neurology</p></div><span class="row-value">Completed</span></div>
                       </div>
+                    </details>
+                    <button type="button" class="action focus-ring" data-schedule-toggle="teen"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Schedule a visit</button>
+                    <div class="schedule-card" data-schedule-panel="teen" hidden>
+                      <h3><i data-lucide="calendar-plus" aria-hidden="true"></i>Schedule a visit</h3>
+                      <p class="compose-note">This preview does not book a real appointment. A scheduler will confirm by phone or message.</p>
+                      <div class="wizard-steps" data-wizard-steps="teen">
+                        <span class="wizard-step is-active" data-step-label="1">1. Reason</span>
+                        <span class="wizard-step" data-step-label="2">2. Doctor</span>
+                        <span class="wizard-step" data-step-label="3">3. Time</span>
+                        <span class="wizard-step" data-step-label="4">4. Confirm</span>
+                      </div>
+                      <form data-wizard-form="teen">
+                        <div class="wizard-panel" data-wizard-step="1">
+                          <p class="wizard-label">What's this visit for?</p>
+                          <div class="choice-grid" role="radiogroup" aria-label="Reason for visit">
+                            <input type="radio" class="sr-only choice-radio" id="reason-teen-0" name="reason-teen" value="Annual physical" checked>
+                            <label for="reason-teen-0" class="choice-chip">Annual physical</label>
+                            <input type="radio" class="sr-only choice-radio" id="reason-teen-1" name="reason-teen" value="Follow-up visit">
+                            <label for="reason-teen-1" class="choice-chip">Follow-up visit</label>
+                            <input type="radio" class="sr-only choice-radio" id="reason-teen-2" name="reason-teen" value="New symptom">
+                            <label for="reason-teen-2" class="choice-chip">New symptom</label>
+                            <input type="radio" class="sr-only choice-radio" id="reason-teen-3" name="reason-teen" value="Prescription renewal">
+                            <label for="reason-teen-3" class="choice-chip">Prescription renewal</label>
+                          </div>
+                        </div>
+                        <div class="wizard-panel" data-wizard-step="2" hidden>
+                          <p class="wizard-label">Which doctor?</p>
+                          <div class="choice-grid" role="radiogroup" aria-label="Doctor">
+                            <input type="radio" class="sr-only choice-radio" id="doc-teen-0" name="doc-teen" value="Dr. Leila Haddad, neurology" checked>
+                            <label for="doc-teen-0" class="choice-chip">Dr. Leila Haddad · Neurology</label>
+                            <input type="radio" class="sr-only choice-radio" id="doc-teen-1" name="doc-teen" value="Dr. Amara Okafor, primary care">
+                            <label for="doc-teen-1" class="choice-chip">Dr. Amara Okafor · Primary care</label>
+                          </div>
+                        </div>
+                        <div class="wizard-panel" data-wizard-step="3" hidden>
+                          <p class="wizard-label"><i data-lucide="clock" class="h-4 w-4" aria-hidden="true" style="vertical-align:-2px;margin-right:.25rem"></i>Pick a time</p>
+                          <div class="choice-grid" role="radiogroup" aria-label="Appointment time">
+                            <input type="radio" class="sr-only choice-radio" id="time-teen-0" name="time-teen" value="Tue, Dec 2 · 3:15 PM" checked>
+                            <label for="time-teen-0" class="choice-chip">Tue, Dec 2 · 3:15 PM</label>
+                            <input type="radio" class="sr-only choice-radio" id="time-teen-1" name="time-teen" value="Thu, Dec 4 · 11:00 AM">
+                            <label for="time-teen-1" class="choice-chip">Thu, Dec 4 · 11:00 AM</label>
+                            <input type="radio" class="sr-only choice-radio" id="time-teen-2" name="time-teen" value="Mon, Dec 8 · 4:30 PM">
+                            <label for="time-teen-2" class="choice-chip">Mon, Dec 8 · 4:30 PM</label>
+                          </div>
+                        </div>
+                        <div class="wizard-panel" data-wizard-step="4" hidden>
+                          <p class="wizard-label">Review and request</p>
+                          <p class="wizard-summary" data-wizard-summary="teen"></p>
+                        </div>
+                        <div class="wizard-actions">
+                          <button type="button" class="soft-action focus-ring" data-wizard-back hidden>Back</button>
+                          <button type="button" class="action focus-ring" data-wizard-next>Next</button>
+                          <button type="submit" class="action focus-ring" data-wizard-submit hidden><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Request appointment</button>
+                          <button type="button" class="soft-action focus-ring" data-schedule-cancel="teen">Cancel</button>
+                        </div>
+                      </form>
                     </div>
-                    <a class="action focus-ring view-footer-action" href="book.html"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book an appointment</a>
                   </div>
 
                   <div class="portal-view" data-view="messages" hidden>
                     <div class="view-head">
                       <button type="button" class="view-back focus-ring" data-goto-view="dashboard"><i data-lucide="arrow-left" class="h-4 w-4" aria-hidden="true"></i>Back to dashboard</button>
                       <h2>Secure messages</h2>
-                      <p>Conversations with your care team.</p>
+                      <p>Conversations with your care team. Message a doctor directly below, or reply inside a thread.</p>
                     </div>
-                    <div class="stack">
-                      <article class="portal-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="stethoscope" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Dr. Amara Okafor · primary care</p><p class="row-meta">Oct 26, 2026</p></div></div>
-                        <p>"I've shared your migraine plan from Dr. Haddad with your primary care chart, so we're all on the same page. Your yearly physical is due in March."</p>
-                        <div class="appt-actions"><button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button><a class="soft-action focus-ring" href="book.html?doctor=okafor"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book with Dr. Amara Okafor</a></div>
-                      </article>
-                      <article class="portal-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="brain" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Dr. Leila Haddad · neurology</p><p class="row-meta">Oct 15, 2026</p></div></div>
-                        <p>"Keep tracking your sleep and water intake before the <span data-rel-short="4">Nov 6</span> visit. It will help us spot what is triggering the migraines."</p>
-                        <button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button>
-                      </article>
-                      <article class="portal-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="stethoscope" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Dr. Amara Okafor · primary care</p><p class="row-meta">Mar 4, 2026</p></div></div>
-                        <p>"Your last physical looked good. Keep up the water intake, and let us know if the headaches change before your next visit."</p>
-                        <button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button>
-                      </article>
+                    <div class="messages-toolbar">
+                      <div class="msg-tabs" role="tablist" aria-label="Secure messages">
+                        <button type="button" class="msg-tab is-active" role="tab" aria-selected="true" id="tab-inbox-teen" aria-controls="tabpanel-inbox-teen" data-msg-tab="inbox">Inbox<span class="nav-badge" aria-label="1 new message">1</span></button>
+                        <button type="button" class="msg-tab" role="tab" aria-selected="false" id="tab-sent-teen" aria-controls="tabpanel-sent-teen" data-msg-tab="sent">Sent</button>
+                      </div>
+                      <div class="msg-toolbar-actions">
+                        <div class="msg-search"><i data-lucide="search" aria-hidden="true"></i><label for="msg-search-teen" class="sr-only">Search messages</label><input type="search" id="msg-search-teen" data-msg-search placeholder="Search messages"></div>
+                        <button type="button" class="action focus-ring" data-compose-toggle><i data-lucide="square-pen" class="h-4 w-4" aria-hidden="true"></i>New message</button>
+                      </div>
+                    </div>
+                    <div class="compose-card" data-compose-panel hidden>
+                      <h3><i data-lucide="mail" aria-hidden="true"></i>New message</h3>
+                      <p class="compose-note">Stays in this preview and is not sent to a real care team. Replies usually arrive within one business day.</p>
+                      <form class="compose-form" data-compose-form>
+                        <div class="field">
+                          <div class="recipient-picker" role="radiogroup" aria-label="To">
+                            <span class="recipient-picker__label">To</span>
+                            <input type="radio" class="sr-only recipient-radio" id="to-teen-0" name="to-teen" value="Dr. Leila Haddad · neurology" checked>
+                            <label for="to-teen-0" class="recipient-chip"><img class="recipient-chip__photo" src="https://images.unsplash.com/photo-1706565029539-d09af5896340?auto=format&amp;fit=crop&amp;crop=faces&amp;w=100&amp;h=100&amp;q=75" alt=""><span><strong>Dr. Leila Haddad</strong> <span class="recipient-chip__role">· Neurology</span></span></label>
+                            <input type="radio" class="sr-only recipient-radio" id="to-teen-1" name="to-teen" value="Dr. Amara Okafor · primary care">
+                            <label for="to-teen-1" class="recipient-chip"><img class="recipient-chip__photo" src="https://images.unsplash.com/photo-1678695972687-033fa0bdbac9?auto=format&amp;fit=crop&amp;crop=faces&amp;w=100&amp;h=100&amp;q=75" alt=""><span><strong>Dr. Amara Okafor</strong> <span class="recipient-chip__role">· Primary care</span></span></label>
+                          </div>
+                        </div>
+                        <div class="field">
+                          <label for="compose-subject-teen" class="sr-only">Subject</label>
+                          <input type="text" id="compose-subject-teen" data-compose-subject placeholder="Subject">
+                        </div>
+                        <div class="field">
+                          <label for="compose-body-teen" class="sr-only">Message</label>
+                          <textarea id="compose-body-teen" data-compose-textarea rows="2" placeholder="Type your message here"></textarea>
+                        </div>
+                        <div class="field compose-cancel-row" style="display:flex;gap:.6rem">
+                          <button type="submit" class="action focus-ring"><i data-lucide="send" class="h-4 w-4" aria-hidden="true"></i>Send message</button>
+                          <button type="button" class="soft-action focus-ring" data-compose-cancel>Cancel</button>
+                        </div>
+                      </form>
+                    </div>
+                    <div id="tabpanel-inbox-teen" role="tabpanel" aria-labelledby="tab-inbox-teen" data-msg-panel="inbox">
+                      <div class="stack" data-message-stack>
+                        <article class="portal-card is-unread" data-sender="Dr. Leila Haddad · neurology">
+                          <div class="card-head"><img class="msg-avatar" src="https://images.unsplash.com/photo-1706565029539-d09af5896340?auto=format&amp;fit=crop&amp;crop=faces&amp;w=150&amp;h=150&amp;q=75" alt="" loading="lazy"><div><p class="persona-eyebrow" style="margin:0">Dr. Leila Haddad · neurology<span class="unread-dot" aria-hidden="true"></span><span class="sr-only unread-sr"> (unread)</span></p><p class="row-meta">Oct 15, 2026</p></div></div>
+                          <p>"Keep tracking your sleep and water intake before the Oct 30 visit. It will help us spot what is triggering the migraines."</p>
+                          <button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button>
+                        </article>
+                        <article class="portal-card" data-sender="Dr. Amara Okafor · primary care">
+                          <div class="card-head"><img class="msg-avatar" src="https://images.unsplash.com/photo-1678695972687-033fa0bdbac9?auto=format&amp;fit=crop&amp;crop=faces&amp;w=150&amp;h=150&amp;q=75" alt="" loading="lazy"><div><p class="persona-eyebrow" style="margin:0">Dr. Amara Okafor · primary care</p><p class="row-meta">Mar 4, 2026</p></div></div>
+                          <p>"Your last physical looked good. Keep up the water intake, and let us know if the headaches change before your next visit."</p>
+                          <button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button>
+                        </article>
+                      </div>
+                    </div>
+                    <div id="tabpanel-sent-teen" role="tabpanel" aria-labelledby="tab-sent-teen" data-msg-panel="sent" hidden>
+                      <div class="stack" data-sent-stack>
+                        <p class="empty-state" data-sent-empty>Messages you send will show up here.</p>
+                      </div>
                     </div>
                   </div>
 
@@ -683,12 +1061,12 @@
                         <p>As needed, for headache. Over the counter.</p>
                       </article>
                     </div>
-                    <div class="stack-section">
-                      <h4>Past medications</h4>
+                    <details class="stack-section" open>
+                      <summary><i data-lucide="chevron-right" class="chevron" aria-hidden="true"></i>Past medications</summary>
                       <div class="stack">
                         <div class="row-item"><div class="row-main"><p class="row-title">Loratadine</p><p class="row-meta">Seasonal allergies · discontinued Jun 2026</p></div><span class="row-value">Inactive</span></div>
                       </div>
-                    </div>
+                    </details>
                   </div>
 
                   <div class="portal-view" data-view="results" hidden>
@@ -738,46 +1116,47 @@
 
                 <!-- ============ ADULT ============ -->
                 <section id="panel-adult" hidden class="persona-panel" data-persona-panel="adult">
-                  <p class="persona-eyebrow">Adult dashboard</p>
-                  <h3 class="persona-greeting">Welcome back, Morgan.</h3>
-                  <p class="persona-intro">Your appointments, records, prescriptions and bills, all in one place.</p>
+                  <div class="dashboard-hero">
+                    <p class="persona-eyebrow">Adult dashboard</p>
+                    <h3 class="persona-greeting">Welcome back, Morgan.</h3>
+                    <p class="persona-intro">Your appointments, records, prescriptions and bills, all in one place.</p>
+                  </div>
 
                   <div class="portal-view" data-view="dashboard">
+                    <div class="quick-tiles">
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="appointments"><span class="quick-tile__icon"><i data-lucide="calendar-days" aria-hidden="true"></i></span>Appointments</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="messages"><span class="quick-tile__icon tone-plum"><i data-lucide="message-circle" aria-hidden="true"></i><span class="nav-badge" aria-label="1 new message">1</span></span>Messages</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="medications"><span class="quick-tile__icon tone-forest"><i data-lucide="pill" aria-hidden="true"></i></span>Medications</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="results"><span class="quick-tile__icon"><i data-lucide="file-text" aria-hidden="true"></i></span>Test results</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="billing"><span class="quick-tile__icon"><i data-lucide="wallet" aria-hidden="true"></i></span>Billing</button>
+                    </div>
                     <div class="card-grid">
                       <article class="portal-card span-2">
                         <div class="card-head"><span class="card-icon"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming care</p></div></div>
                         <h3>Annual physical &amp; flu shot</h3>
-                        <p><time data-rel="2" data-at="9:00 AM">Wed, Nov 4 · 9:00 AM</time> with <a href="doctors.html#okafor">Dr. Amara Okafor</a>, primary care. A flu shot is also booked for <span data-rel-day="5">Mon, Nov 9</span>.</p>
+                        <p>Mon, Nov 2 · 9:00 AM with <a href="doctors.html#okafor">Dr. Amara Okafor</a>, primary care. A flu shot is also booked for Thu, Nov 5.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="appointments"><i data-lucide="calendar-days" class="h-4 w-4" aria-hidden="true"></i>View all appointments</button>
                       </article>
-                      <article class="portal-card span-2 team-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="users-round" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Your care team</p></div></div>
-                        <ul class="team-list">
-                          <li class="team-member"><img src="https://images.unsplash.com/photo-1678695972687-033fa0bdbac9?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=70" alt="" width="56" height="56" loading="lazy"><div class="team-who"><a class="team-name" href="doctors.html#okafor">Dr. Amara Okafor</a><p class="team-role">Family medicine · Lead clinician</p></div><div class="team-actions"><a class="soft-action focus-ring" href="book.html?doctor=okafor"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book<span class="sr-only"> with Dr. Amara Okafor</span></a><button type="button" class="soft-action focus-ring" data-goto-view="messages"><i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>Message<span class="sr-only"> Dr. Amara Okafor</span></button></div></li>
-                          <li class="team-member"><img src="https://images.unsplash.com/photo-1699106674693-589465a2aa62?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=70" alt="" width="56" height="56" loading="lazy"><div class="team-who"><a class="team-name" href="doctors.html#harper">Dr. Danielle Harper</a><p class="team-role">Cardiology · Heart health check</p></div><div class="team-actions"><a class="soft-action focus-ring" href="book.html?doctor=harper"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book<span class="sr-only"> with Dr. Danielle Harper</span></a><button type="button" class="soft-action focus-ring" data-goto-view="messages"><i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>Message<span class="sr-only"> Dr. Danielle Harper</span></button></div></li>
-                        </ul>
-                        <a class="team-more focus-ring" href="doctors.html">See all 30 doctors <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
-                      </article>
                       <article class="portal-card">
-                        <p class="persona-eyebrow">Test results</p>
+                        <div class="card-head"><span class="card-icon"><i data-lucide="file-text" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Test results</p></div>
                         <h3>Comprehensive metabolic &amp; lipid panel</h3>
                         <p>Oct 2, 2026 · reviewed by Dr. Okafor. Within normal range.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="results"><i data-lucide="file-text" class="h-4 w-4" aria-hidden="true"></i>View all results</button>
                       </article>
                       <article class="portal-card" style="background:var(--mist)">
-                        <p class="persona-eyebrow">Medications</p>
+                        <div class="card-head"><span class="card-icon tone-forest"><i data-lucide="pill" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Medications</p></div>
                         <h3>Atorvastatin 10mg</h3>
                         <p>Once daily, for cholesterol management. Last filled Sep 12, 2026, 2 refills remaining.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="medications"><i data-lucide="pill" class="h-4 w-4" aria-hidden="true"></i>View all medications</button>
                       </article>
                       <article class="portal-card">
-                        <p class="persona-eyebrow">Billing &amp; insurance</p>
+                        <div class="card-head"><span class="card-icon"><i data-lucide="wallet" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Billing &amp; insurance</p></div>
                         <h3>No balance due</h3>
                         <p>PPO plan on file. Last statement Sep 18, 2026.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="billing"><i data-lucide="wallet" class="h-4 w-4" aria-hidden="true"></i>View billing &amp; insurance</button>
                       </article>
                       <article class="portal-card" style="background:var(--cream)">
-                        <p class="persona-eyebrow">Secure messages</p>
+                        <div class="card-head"><span class="card-icon tone-plum"><i data-lucide="message-circle" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Secure messages</p></div>
                         <h3>Dr. Amara Okafor</h3>
                         <p>"Your cholesterol levels are within normal range. Keep up the good work with your diet and exercise, and we will recheck at your annual physical."</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="messages"><i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>View all messages</button>
@@ -806,54 +1185,134 @@
                       <article class="portal-card span-2">
                         <div class="card-head"><span class="card-icon"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming</p></div></div>
                         <h3>Annual physical &amp; flu shot</h3>
-                        <p><time data-rel="2" data-at="9:00 AM">Wed, Nov 4 · 9:00 AM</time> with <a href="doctors.html#okafor">Dr. Amara Okafor</a>, primary care, Magnolia Regional Outpatient Center. A flu shot is also booked for <span data-rel-day="5">Mon, Nov 9</span>.</p>
-                      
-                        <div class="appt-actions" data-appt-title="Annual physical" data-appt-doctor="Dr. Amara Okafor" data-appt-rel="2" data-appt-at="9:00 AM" data-appt-mins="45">
-                          <button type="button" class="soft-action focus-ring" data-appt="calendar"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Add to calendar</button>
-                          <a class="soft-action focus-ring" href="book.html?doctor=okafor"><i data-lucide="calendar-clock" class="h-4 w-4" aria-hidden="true"></i>Reschedule</a>
-                          <button type="button" class="soft-action soft-action--danger focus-ring" data-appt="cancel"><i data-lucide="calendar-x" class="h-4 w-4" aria-hidden="true"></i>Cancel visit</button>
-                        </div>
-                        <div class="appt-confirm" role="alertdialog" aria-label="Cancel this visit?" hidden>
-                          <p><strong>Cancel this visit?</strong> The time will be offered to someone on the waitlist.</p>
-                          <div class="appt-actions"><button type="button" class="action action--danger focus-ring" data-appt="confirm-cancel">Yes, cancel it</button><button type="button" class="soft-action focus-ring" data-appt="keep">Keep my visit</button></div>
-                        </div>
-                        <p class="appt-cancelled" role="status" hidden><i data-lucide="circle-check" class="h-4 w-4" aria-hidden="true"></i>Cancelled. <a href="book.html?doctor=okafor">Book a new time with Dr. Amara Okafor</a>.</p>
+                        <p>Mon, Nov 2 · 9:00 AM with <a href="doctors.html#okafor">Dr. Amara Okafor</a>, primary care, Magnolia Regional Outpatient Center. A flu shot is also booked for Thu, Nov 5.</p>
                       </article>
                     </div>
-                    <div class="stack-section">
-                      <h4>Past visits</h4>
+                    <details class="stack-section" open>
+                      <summary><i data-lucide="chevron-right" class="chevron" aria-hidden="true"></i>Past visits</summary>
                       <div class="stack">
                         <div class="row-item"><div class="row-main"><p class="row-title">Cholesterol recheck</p><p class="row-meta">Jul 8, 2026 · Dr. Amara Okafor, primary care</p></div><span class="row-value">Completed</span></div>
                         <div class="row-item"><div class="row-main"><p class="row-title">Annual physical</p><p class="row-meta">Oct 21, 2025 · Dr. Amara Okafor, primary care</p></div><span class="row-value">Completed</span></div>
                       </div>
+                    </details>
+                    <button type="button" class="action focus-ring" data-schedule-toggle="adult"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Schedule a visit</button>
+                    <div class="schedule-card" data-schedule-panel="adult" hidden>
+                      <h3><i data-lucide="calendar-plus" aria-hidden="true"></i>Schedule a visit</h3>
+                      <p class="compose-note">This preview does not book a real appointment. A scheduler will confirm by phone or message.</p>
+                      <div class="wizard-steps" data-wizard-steps="adult">
+                        <span class="wizard-step is-active" data-step-label="1">1. Reason</span>
+                        <span class="wizard-step" data-step-label="2">2. Doctor</span>
+                        <span class="wizard-step" data-step-label="3">3. Time</span>
+                        <span class="wizard-step" data-step-label="4">4. Confirm</span>
+                      </div>
+                      <form data-wizard-form="adult">
+                        <div class="wizard-panel" data-wizard-step="1">
+                          <p class="wizard-label">What's this visit for?</p>
+                          <div class="choice-grid" role="radiogroup" aria-label="Reason for visit">
+                            <input type="radio" class="sr-only choice-radio" id="reason-adult-0" name="reason-adult" value="Annual physical" checked>
+                            <label for="reason-adult-0" class="choice-chip">Annual physical</label>
+                            <input type="radio" class="sr-only choice-radio" id="reason-adult-1" name="reason-adult" value="Follow-up visit">
+                            <label for="reason-adult-1" class="choice-chip">Follow-up visit</label>
+                            <input type="radio" class="sr-only choice-radio" id="reason-adult-2" name="reason-adult" value="New symptom">
+                            <label for="reason-adult-2" class="choice-chip">New symptom</label>
+                            <input type="radio" class="sr-only choice-radio" id="reason-adult-3" name="reason-adult" value="Prescription renewal">
+                            <label for="reason-adult-3" class="choice-chip">Prescription renewal</label>
+                          </div>
+                        </div>
+                        <div class="wizard-panel" data-wizard-step="2" hidden>
+                          <p class="wizard-label">Which doctor?</p>
+                          <div class="choice-grid" role="radiogroup" aria-label="Doctor">
+                            <input type="radio" class="sr-only choice-radio" id="doc-adult-0" name="doc-adult" value="Dr. Amara Okafor, primary care" checked>
+                            <label for="doc-adult-0" class="choice-chip">Dr. Amara Okafor · Primary care</label>
+                          </div>
+                        </div>
+                        <div class="wizard-panel" data-wizard-step="3" hidden>
+                          <p class="wizard-label"><i data-lucide="clock" class="h-4 w-4" aria-hidden="true" style="vertical-align:-2px;margin-right:.25rem"></i>Pick a time</p>
+                          <div class="choice-grid" role="radiogroup" aria-label="Appointment time">
+                            <input type="radio" class="sr-only choice-radio" id="time-adult-0" name="time-adult" value="Mon, Dec 1 · 8:30 AM" checked>
+                            <label for="time-adult-0" class="choice-chip">Mon, Dec 1 · 8:30 AM</label>
+                            <input type="radio" class="sr-only choice-radio" id="time-adult-1" name="time-adult" value="Wed, Dec 3 · 2:45 PM">
+                            <label for="time-adult-1" class="choice-chip">Wed, Dec 3 · 2:45 PM</label>
+                            <input type="radio" class="sr-only choice-radio" id="time-adult-2" name="time-adult" value="Fri, Dec 5 · 12:00 PM">
+                            <label for="time-adult-2" class="choice-chip">Fri, Dec 5 · 12:00 PM</label>
+                          </div>
+                        </div>
+                        <div class="wizard-panel" data-wizard-step="4" hidden>
+                          <p class="wizard-label">Review and request</p>
+                          <p class="wizard-summary" data-wizard-summary="adult"></p>
+                        </div>
+                        <div class="wizard-actions">
+                          <button type="button" class="soft-action focus-ring" data-wizard-back hidden>Back</button>
+                          <button type="button" class="action focus-ring" data-wizard-next>Next</button>
+                          <button type="submit" class="action focus-ring" data-wizard-submit hidden><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Request appointment</button>
+                          <button type="button" class="soft-action focus-ring" data-schedule-cancel="adult">Cancel</button>
+                        </div>
+                      </form>
                     </div>
-                    <a class="action focus-ring view-footer-action" href="book.html"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book an appointment</a>
                   </div>
 
                   <div class="portal-view" data-view="messages" hidden>
                     <div class="view-head">
                       <button type="button" class="view-back focus-ring" data-goto-view="dashboard"><i data-lucide="arrow-left" class="h-4 w-4" aria-hidden="true"></i>Back to dashboard</button>
                       <h2>Secure messages</h2>
-                      <p>Conversations with your care team.</p>
+                      <p>Conversations with your care team. Message a doctor directly below, or reply inside a thread.</p>
                     </div>
-                    <div class="stack">
-                      <article class="portal-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="heart-pulse" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Dr. Danielle Harper · cardiology</p><p class="row-meta">Oct 22, 2026</p></div></div>
-                        <p>"Dr. Okafor shared your cholesterol results with me. Your numbers look good on atorvastatin. Let's do a heart health check in the next few months; you can book it online."</p>
-                        <div class="appt-actions"><button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button><a class="soft-action focus-ring" href="book.html?doctor=harper"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book with Dr. Danielle Harper</a></div>
-                      </article>
-                      <article class="portal-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="stethoscope" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Dr. Amara Okafor · primary care</p><p class="row-meta">Oct 5, 2026</p></div></div>
-                        <p>"Your cholesterol levels are within normal range. Keep up the good work with your diet and exercise, and we will recheck at your annual physical."</p>
-                        <button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button>
-                      </article>
-                      <article class="portal-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="receipt" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Patient billing</p><p class="row-meta">Sep 18, 2026</p></div></div>
-                        <p>"Your September statement is ready to view online. No balance is due."</p>
-                        <button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button>
-                      </article>
+                    <div class="messages-toolbar">
+                      <div class="msg-tabs" role="tablist" aria-label="Secure messages">
+                        <button type="button" class="msg-tab is-active" role="tab" aria-selected="true" id="tab-inbox-adult" aria-controls="tabpanel-inbox-adult" data-msg-tab="inbox">Inbox<span class="nav-badge" aria-label="1 new message">1</span></button>
+                        <button type="button" class="msg-tab" role="tab" aria-selected="false" id="tab-sent-adult" aria-controls="tabpanel-sent-adult" data-msg-tab="sent">Sent</button>
+                      </div>
+                      <div class="msg-toolbar-actions">
+                        <div class="msg-search"><i data-lucide="search" aria-hidden="true"></i><label for="msg-search-adult" class="sr-only">Search messages</label><input type="search" id="msg-search-adult" data-msg-search placeholder="Search messages"></div>
+                        <button type="button" class="action focus-ring" data-compose-toggle><i data-lucide="square-pen" class="h-4 w-4" aria-hidden="true"></i>New message</button>
+                      </div>
                     </div>
-                    <a class="action focus-ring view-footer-action" href="index.html?reason=Patient%20portal%20or%20records#contact"><i data-lucide="pencil-line" class="h-4 w-4" aria-hidden="true"></i>Send a new message</a>
+                    <div class="compose-card" data-compose-panel hidden>
+                      <h3><i data-lucide="mail" aria-hidden="true"></i>New message</h3>
+                      <p class="compose-note">Stays in this preview and is not sent to a real care team. Replies usually arrive within one business day.</p>
+                      <form class="compose-form" data-compose-form>
+                        <div class="field">
+                          <div class="recipient-picker" role="radiogroup" aria-label="To">
+                            <span class="recipient-picker__label">To</span>
+                            <input type="radio" class="sr-only recipient-radio" id="to-adult-0" name="to-adult" value="Dr. Amara Okafor · primary care" checked>
+                            <label for="to-adult-0" class="recipient-chip"><img class="recipient-chip__photo" src="https://images.unsplash.com/photo-1678695972687-033fa0bdbac9?auto=format&amp;fit=crop&amp;crop=faces&amp;w=100&amp;h=100&amp;q=75" alt=""><span><strong>Dr. Amara Okafor</strong> <span class="recipient-chip__role">· Primary care</span></span></label>
+                            <input type="radio" class="sr-only recipient-radio" id="to-adult-1" name="to-adult" value="Patient billing">
+                            <label for="to-adult-1" class="recipient-chip"><span class="recipient-chip__icon"><i data-lucide="receipt" aria-hidden="true"></i></span><span><strong>Patient billing</strong></span></label>
+                          </div>
+                        </div>
+                        <div class="field">
+                          <label for="compose-subject-adult" class="sr-only">Subject</label>
+                          <input type="text" id="compose-subject-adult" data-compose-subject placeholder="Subject">
+                        </div>
+                        <div class="field">
+                          <label for="compose-body-adult" class="sr-only">Message</label>
+                          <textarea id="compose-body-adult" data-compose-textarea rows="2" placeholder="Type your message here"></textarea>
+                        </div>
+                        <div class="field compose-cancel-row" style="display:flex;gap:.6rem">
+                          <button type="submit" class="action focus-ring"><i data-lucide="send" class="h-4 w-4" aria-hidden="true"></i>Send message</button>
+                          <button type="button" class="soft-action focus-ring" data-compose-cancel>Cancel</button>
+                        </div>
+                      </form>
+                    </div>
+                    <div id="tabpanel-inbox-adult" role="tabpanel" aria-labelledby="tab-inbox-adult" data-msg-panel="inbox">
+                      <div class="stack" data-message-stack>
+                        <article class="portal-card is-unread" data-sender="Dr. Amara Okafor · primary care">
+                          <div class="card-head"><img class="msg-avatar" src="https://images.unsplash.com/photo-1678695972687-033fa0bdbac9?auto=format&amp;fit=crop&amp;crop=faces&amp;w=150&amp;h=150&amp;q=75" alt="" loading="lazy"><div><p class="persona-eyebrow" style="margin:0">Dr. Amara Okafor · primary care<span class="unread-dot" aria-hidden="true"></span><span class="sr-only unread-sr"> (unread)</span></p><p class="row-meta">Oct 5, 2026</p></div></div>
+                          <p>"Your cholesterol levels are within normal range. Keep up the good work with your diet and exercise, and we will recheck at your annual physical."</p>
+                          <button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button>
+                        </article>
+                        <article class="portal-card" data-sender="Patient billing">
+                          <div class="card-head"><span class="card-icon"><i data-lucide="receipt" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Patient billing</p><p class="row-meta">Sep 18, 2026</p></div></div>
+                          <p>"Your September statement is ready to view online. No balance is due."</p>
+                          <button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button>
+                        </article>
+                      </div>
+                    </div>
+                    <div id="tabpanel-sent-adult" role="tabpanel" aria-labelledby="tab-sent-adult" data-msg-panel="sent" hidden>
+                      <div class="stack" data-sent-stack>
+                        <p class="empty-state" data-sent-empty>Messages you send will show up here.</p>
+                      </div>
+                    </div>
                   </div>
 
                   <div class="portal-view" data-view="medications" hidden>
@@ -873,12 +1332,12 @@
                         <p>Once daily, supplement.</p>
                       </article>
                     </div>
-                    <div class="stack-section">
-                      <h4>Past medications</h4>
+                    <details class="stack-section" open>
+                      <summary><i data-lucide="chevron-right" class="chevron" aria-hidden="true"></i>Past medications</summary>
                       <div class="stack">
                         <div class="row-item"><div class="row-main"><p class="row-title">Lisinopril 5mg</p><p class="row-meta">Discontinued Jun 2026 · Dr. Okafor</p></div><span class="row-value">Inactive</span></div>
                       </div>
-                    </div>
+                    </details>
                   </div>
 
                   <div class="portal-view" data-view="results" hidden>
@@ -911,13 +1370,13 @@
                         <p>PPO plan on file. Last statement Sep 18, 2026. <a href="index.html#billing">View billing and insurance</a>.</p>
                       </article>
                     </div>
-                    <div class="stack-section">
-                      <h4>Statements</h4>
+                    <details class="stack-section" open>
+                      <summary><i data-lucide="chevron-right" class="chevron" aria-hidden="true"></i>Statements</summary>
                       <div class="stack">
                         <div class="row-item"><div class="row-main"><p class="row-title">September 2026 statement</p><p class="row-meta">Paid in full</p></div><span class="row-value">$0.00</span></div>
                         <div class="row-item"><div class="row-main"><p class="row-title">July 2026 statement</p><p class="row-meta">Office visit co-pay</p></div><span class="row-value">$40.00</span></div>
                       </div>
-                    </div>
+                    </details>
                   </div>
 
                   <div class="portal-view" data-view="support" hidden>
@@ -949,8 +1408,9 @@
   </main>
 
   <a class="notes-pill" href="sources.html"><i data-lucide="notebook-text" class="h-4 w-4" aria-hidden="true"></i>Sources and notes</a>
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
   <footer>
-    <p>Magnolia Regional Medical Center concept site · <a href="index.html">Back to the landing page</a> · <a href="doctors.html">Find a doctor</a> · <a href="specialties.html">Specialty care</a> · <a href="primary-care.html">Primary care</a> · <a href="imaging.html">Diagnostic imaging</a> · <a href="sources.html">Sources and notes</a> · <a href="donate.html">Donate</a></p>
+    <p>Magnolia Regional Medical Center concept site · <a href="index.html">Back to the landing page</a> · <a href="emergency-care.html">Emergency care</a> · <a href="doctors.html">Find a doctor</a> · <a href="specialties.html">Specialty care</a> · <a href="primary-care.html">Primary care</a> · <a href="imaging.html">Diagnostic imaging</a> · <a href="sources.html">Sources and notes</a> · <a href="donate.html">Donate</a></p>
   </footer>
 
   <script>
@@ -960,8 +1420,7 @@
       function initHeaderSearch() {
         var DOCTOR_WORDS = ["doctor", "doctors", "dr", "physician", "physicians", "clinician", "clinicians", "provider", "providers"];
         var DOCTOR_NAMES = ["okafor", "halim", "reyes", "haddad", "owusu", "mehta", "marin", "mar\u00edn", "delgado", "silva",
-          "amara", "grace", "daniel", "leila", "samuel", "arjun", "sofia", "rosa", "mateo",
-          "brooks", "ethan", "tran", "linh", "vargas", "ernesto", "ríos", "rios", "gabriela", "harper", "danielle", "hale", "richard", "siddiqui", "omar", "chen", "mei", "nwosu", "adaeze", "santos", "ryan", "asante", "kwame", "herrera", "lucía", "lucia", "mokoena", "thandiwe", "wallace", "andre", "mansour", "youssef", "carter", "imani", "cruz", "natalia", "lim", "hannah", "kim", "hana", "webb", "marcus", "clarke", "naomi"];
+          "amara", "grace", "daniel", "leila", "samuel", "arjun", "sofia", "rosa", "mateo"];
         var FILLER_WORDS = ["a", "an", "the", "find", "search", "show", "see", "me", "my", "for", "all", "near", "best", "good", "who", "speaks"];
         function doctorSearchUrl(query) {
           var words = query.trim().toLowerCase().replace(/\./g, "").split(/\s+/).filter(Boolean);
@@ -978,8 +1437,12 @@
           event.preventDefault();
           var query = input.value;
           var doctorsUrl = doctorSearchUrl(query);
-          window.location.href = doctorsUrl || "index.html?search=" + encodeURIComponent(query) + "#find-care";
+          window.location.href = doctorsUrl || "index.html?reason=" + encodeURIComponent("Finding care or a service") + "&service=" + encodeURIComponent(query) + "#contact";
         });
+      }
+
+      function prefersReducedMotion() {
+        return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       }
 
       const statusNote = document.getElementById("status-note");
@@ -991,11 +1454,31 @@
         teen: "Jordan Reyes",
         adult: "Morgan Ellis"
       };
-      const avatarByPersona = { parent: "DP", teen: "JR", adult: "ME" };
-      const lastSignInByPersona = {
-        parent: "Last signed in yesterday at 6:48 PM",
-        teen: "Last signed in 3 days ago",
-        adult: "Last signed in today at 8:15 AM"
+      // Real headshot photos (Unsplash, credited on the sources page) stand
+      // in for each sample patient, the same way doctor portraits already do.
+      const photoByPersona = {
+        parent: "https://images.unsplash.com/photo-1710777932534-2a58edf3603d?auto=format&fit=crop&crop=faces&w=200&h=200&q=75",
+        teen: "https://images.unsplash.com/photo-1748028313767-67d97c23a0d0?auto=format&fit=crop&crop=faces&w=200&h=200&q=75",
+        adult: "https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&crop=faces&w=200&h=200&q=75"
+      };
+      // A short, varied set of notifications per account, shown from the
+      // bell in the topbar. Kept separate from the Secure messages thread
+      // itself, the way a real portal's notification feed usually is.
+      const notificationsByPersona = {
+        parent: [
+          { icon: "message-circle", text: "Dr. Rosa Delgado sent a message about Noah's upcoming visit.", time: "2 hours ago" },
+          { icon: "calendar-days", text: "Reminder: well-child visit and flu shot, Thu, Oct 29 at 3:30 PM.", time: "Yesterday" },
+          { icon: "clipboard-list", text: "Noah's school-form request is ready to pick up.", time: "3 days ago" }
+        ],
+        teen: [
+          { icon: "message-circle", text: "Dr. Leila Haddad sent a message about your migraine follow-up.", time: "3 hours ago" },
+          { icon: "pill", text: "Your Sumatriptan refill request was approved.", time: "2 days ago" }
+        ],
+        adult: [
+          { icon: "message-circle", text: "Dr. Amara Okafor sent a message about your recent labs.", time: "5 hours ago" },
+          { icon: "receipt", text: "Your September statement is ready to view.", time: "4 days ago" },
+          { icon: "calendar-days", text: "Reminder: annual physical and flu shot, Mon, Nov 2 at 9:00 AM.", time: "6 days ago" }
+        ]
       };
       // Each sample account is its own sign-in, with its own email and
       // password, the same as three different real patients would have.
@@ -1019,15 +1502,71 @@
         });
       }
 
+      // The sidebar's "Secure messages" badge reflects how many unread
+      // messages the SIGNED-IN account actually has right now, not a fixed
+      // number, so reading a message (or switching accounts) updates it.
+      function updateUnreadBadge() {
+        const panel = document.getElementById("panel-" + persona);
+        const count = panel ? panel.querySelectorAll(".portal-card.is-unread").length : 0;
+        document.querySelectorAll(".nav-badge").forEach((badge) => {
+          if (count > 0) {
+            badge.hidden = false;
+            badge.textContent = String(count);
+            badge.setAttribute("aria-label", count + " new message" + (count === 1 ? "" : "s"));
+          } else {
+            badge.hidden = true;
+          }
+        });
+      }
+
+      function renderNotifications(value) {
+        const list = document.getElementById("notif-list");
+        const dot = document.getElementById("notif-dot");
+        if (!list) return;
+        list.innerHTML = "";
+        const items = notificationsByPersona[value] || [];
+        if (!items.length) {
+          const empty = document.createElement("li");
+          empty.className = "notif-empty";
+          empty.textContent = "No notifications right now.";
+          list.appendChild(empty);
+        } else {
+          items.forEach((item) => {
+            const li = document.createElement("li");
+            li.className = "notif-item";
+            const icon = document.createElement("i");
+            icon.setAttribute("data-lucide", item.icon);
+            icon.className = "h-4 w-4";
+            icon.setAttribute("aria-hidden", "true");
+            const body = document.createElement("p");
+            body.textContent = item.text;
+            const time = document.createElement("span");
+            time.className = "notif-time";
+            time.textContent = item.time;
+            body.appendChild(time);
+            li.appendChild(icon);
+            li.appendChild(body);
+            list.appendChild(li);
+          });
+        }
+        if (dot) dot.hidden = false;
+        if (window.lucide) lucide.createIcons();
+      }
+
       function setPersona(value) {
         persona = value;
         document.querySelectorAll("[data-persona-panel]").forEach((panel) => {
           panel.hidden = panel.dataset.personaPanel !== value;
         });
         if (statusNote) statusNote.textContent = greetingByPersona[value];
-        if (statusAvatar) statusAvatar.textContent = avatarByPersona[value];
-        if (statusSub) statusSub.textContent = lastSignInByPersona[value];
+        if (statusAvatar) {
+          statusAvatar.src = photoByPersona[value] || "";
+          statusAvatar.alt = greetingByPersona[value] || "";
+        }
+        if (statusSub) statusSub.textContent = "Signed in just now";
+        renderNotifications(value);
         applyView();
+        updateUnreadBadge();
       }
 
       function setView(value) {
@@ -1044,6 +1583,336 @@
         button.addEventListener("click", () => setView(button.dataset.gotoView));
       });
 
+      // Secure messages: an inline "Reply" box under each message, and a
+      // "Message your care team" composer at the top of each thread list.
+      // Everything here stays client-side (nothing is actually sent), the
+      // same honest demo approach already used by sign-in and forgot-password.
+      // Toasts replace the old plain inline status line: a brief, dismissible
+      // confirmation that stacks in the corner, the way a real app would show one.
+      function showToast(text, icon) {
+        const region = document.getElementById("toast-region");
+        if (!region) return;
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        if (icon) {
+          const i = document.createElement("i");
+          i.setAttribute("data-lucide", icon);
+          i.setAttribute("aria-hidden", "true");
+          toast.appendChild(i);
+        }
+        const p = document.createElement("p");
+        p.textContent = text;
+        toast.appendChild(p);
+        region.appendChild(toast);
+        if (window.lucide) lucide.createIcons();
+        window.setTimeout(() => {
+          if (prefersReducedMotion()) {
+            toast.remove();
+            return;
+          }
+          toast.style.transition = "opacity 200ms ease, transform 200ms ease";
+          toast.style.opacity = "0";
+          toast.style.transform = "translateY(6px)";
+          window.setTimeout(() => toast.remove(), 220);
+        }, 4000);
+      }
+
+      // Opening a message's reply box (or sending from the composer) counts
+      // as having read it, so the unread marker and sidebar badge clear.
+      function markCardRead(card) {
+        if (!card || !card.classList.contains("is-unread")) return;
+        card.classList.remove("is-unread");
+        const dot = card.querySelector(".unread-dot");
+        if (dot) dot.remove();
+        const sr = card.querySelector(".unread-sr");
+        if (sr) sr.remove();
+        updateUnreadBadge();
+      }
+
+      function buildSentCard(recipientOrSender, text, subject) {
+        const card = document.createElement("article");
+        card.className = "portal-card sent-message";
+        const head = document.createElement("div");
+        head.className = "card-head";
+        const avatar = document.createElement("img");
+        avatar.className = "msg-avatar";
+        avatar.src = photoByPersona[persona] || "";
+        avatar.alt = "";
+        const metaWrap = document.createElement("div");
+        const eyebrow = document.createElement("p");
+        eyebrow.className = "persona-eyebrow";
+        eyebrow.style.margin = "0";
+        eyebrow.textContent = "You · to " + recipientOrSender;
+        const dateP = document.createElement("p");
+        dateP.className = "row-meta";
+        dateP.textContent = "Just now";
+        metaWrap.appendChild(eyebrow);
+        metaWrap.appendChild(dateP);
+        head.appendChild(avatar);
+        head.appendChild(metaWrap);
+        card.appendChild(head);
+        if (subject) {
+          const subjectP = document.createElement("p");
+          subjectP.className = "row-title";
+          subjectP.style.margin = ".5rem 0 .25rem";
+          subjectP.textContent = subject;
+          card.appendChild(subjectP);
+        }
+        const body = document.createElement("p");
+        body.textContent = "“" + text + "”";
+        card.appendChild(body);
+        return card;
+      }
+
+      function toggleReplyBox(button) {
+        const card = button.closest(".portal-card");
+        if (!card) return;
+        markCardRead(card);
+        let box = card.querySelector(".reply-box");
+        if (box) {
+          box.hidden = !box.hidden;
+          if (!box.hidden) box.querySelector("textarea").focus();
+          return;
+        }
+        box = document.createElement("div");
+        box.className = "reply-box";
+        const label = document.createElement("label");
+        label.className = "sr-only";
+        label.textContent = "Reply to " + (card.dataset.sender || "this message");
+        const textarea = document.createElement("textarea");
+        textarea.rows = 2;
+        textarea.placeholder = "Write a reply";
+        box.appendChild(label);
+        box.appendChild(textarea);
+        const actions = document.createElement("div");
+        actions.className = "reply-box-actions";
+        const sendButton = document.createElement("button");
+        sendButton.type = "button";
+        sendButton.className = "action focus-ring";
+        sendButton.innerHTML = '<i data-lucide="send" class="h-4 w-4" aria-hidden="true"></i>Send reply';
+        const cancelButton = document.createElement("button");
+        cancelButton.type = "button";
+        cancelButton.className = "soft-action focus-ring";
+        cancelButton.textContent = "Cancel";
+        actions.appendChild(sendButton);
+        actions.appendChild(cancelButton);
+        box.appendChild(actions);
+        card.appendChild(box);
+        if (window.lucide) lucide.createIcons();
+        textarea.focus();
+
+        cancelButton.addEventListener("click", () => {
+          box.hidden = true;
+        });
+        sendButton.addEventListener("click", () => {
+          const text = textarea.value.trim();
+          if (!text) {
+            textarea.focus();
+            return;
+          }
+          const sender = card.dataset.sender || "your care team";
+          const sentCard = buildSentCard(sender, text);
+          card.insertAdjacentElement("afterend", sentCard);
+          if (window.lucide) lucide.createIcons();
+          box.hidden = true;
+          textarea.value = "";
+          showToast("Reply sent to " + sender + ".", "send");
+        });
+      }
+
+      document.querySelectorAll("[data-reply]").forEach((button) => {
+        button.addEventListener("click", () => toggleReplyBox(button));
+      });
+
+      document.querySelectorAll("[data-compose-form]").forEach((form) => {
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const checkedRecipient = form.querySelector(".recipient-radio:checked");
+          const subjectField = form.querySelector("[data-compose-subject]");
+          const textarea = form.querySelector("[data-compose-textarea]");
+          const text = textarea.value.trim();
+          if (!text) {
+            textarea.focus();
+            return;
+          }
+          const recipient = checkedRecipient ? checkedRecipient.value : "your care team";
+          const subject = subjectField ? subjectField.value.trim() : "";
+          const view = form.closest(".portal-view");
+          const sentStack = view ? view.querySelector("[data-sent-stack]") : null;
+          if (sentStack) {
+            const emptyNote = sentStack.querySelector("[data-sent-empty]");
+            if (emptyNote) emptyNote.remove();
+            const sentCard = buildSentCard(recipient, text, subject);
+            sentStack.insertBefore(sentCard, sentStack.firstChild);
+            if (window.lucide) lucide.createIcons();
+          }
+          textarea.value = "";
+          if (subjectField) subjectField.value = "";
+          const composePanel = form.closest("[data-compose-panel]");
+          if (composePanel) composePanel.hidden = true;
+          if (view) {
+            const sentTabButton = view.querySelector('.msg-tab[data-msg-tab="sent"]');
+            if (sentTabButton) activateMsgTab(sentTabButton);
+          }
+          showToast("Message sent to " + recipient + ". Replies usually arrive within one business day.", "send");
+        });
+      });
+
+      // Secure messages: a tabbed Inbox/Sent message center. Clicking a tab
+      // swaps which [data-msg-panel] is visible within that persona's
+      // messages view; sending a message (above) jumps to Sent automatically.
+      function activateMsgTab(tabButton) {
+        const toolbar = tabButton.closest(".msg-tabs");
+        const view = tabButton.closest(".portal-view");
+        if (!toolbar || !view) return;
+        toolbar.querySelectorAll(".msg-tab").forEach((tab) => {
+          const active = tab === tabButton;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        const target = tabButton.dataset.msgTab;
+        view.querySelectorAll("[data-msg-panel]").forEach((panel) => {
+          panel.hidden = panel.dataset.msgPanel !== target;
+        });
+      }
+
+      document.querySelectorAll(".msg-tab").forEach((tab) => {
+        tab.addEventListener("click", () => activateMsgTab(tab));
+      });
+
+      // "New message" now opens a roomier compose panel instead of always
+      // showing it; Cancel hides it again and clears what was typed.
+      document.querySelectorAll("[data-compose-toggle]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const view = button.closest(".portal-view");
+          const panel = view ? view.querySelector("[data-compose-panel]") : null;
+          if (!panel) return;
+          panel.hidden = false;
+          const firstField = panel.querySelector(".recipient-radio");
+          if (firstField) firstField.focus();
+          panel.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "nearest" });
+        });
+      });
+
+      document.querySelectorAll("[data-compose-cancel]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const panel = button.closest("[data-compose-panel]");
+          if (!panel) return;
+          panel.hidden = true;
+          const form = panel.querySelector("form");
+          if (form) {
+            const textarea = form.querySelector("[data-compose-textarea]");
+            const subjectField = form.querySelector("[data-compose-subject]");
+            if (textarea) textarea.value = "";
+            if (subjectField) subjectField.value = "";
+          }
+        });
+      });
+
+      // A simple client-side search box over both message stacks: matches
+      // are judged on each card's visible text, case-insensitively.
+      document.querySelectorAll("[data-msg-search]").forEach((input) => {
+        input.addEventListener("input", () => {
+          const view = input.closest(".portal-view");
+          if (!view) return;
+          const query = input.value.trim().toLowerCase();
+          view.querySelectorAll("[data-msg-panel] .portal-card").forEach((card) => {
+            card.hidden = Boolean(query) && !card.textContent.toLowerCase().includes(query);
+          });
+        });
+      });
+
+      // Appointment scheduling wizard: a 4-step Reason -> Doctor -> Time ->
+      // Confirm flow. Each persona has its own panel and its own uniquely
+      // named radio groups, so one set of handlers covers all three.
+      function goToWizardStep(panel, step) {
+        panel.querySelectorAll(".wizard-panel").forEach((p) => {
+          p.hidden = Number(p.dataset.wizardStep) !== step;
+        });
+        const stepsBar = panel.querySelector("[data-wizard-steps]");
+        if (stepsBar) {
+          stepsBar.querySelectorAll(".wizard-step").forEach((el) => {
+            const n = Number(el.dataset.stepLabel);
+            el.classList.toggle("is-active", n === step);
+            el.classList.toggle("is-done", n < step);
+          });
+        }
+        const backBtn = panel.querySelector("[data-wizard-back]");
+        const nextBtn = panel.querySelector("[data-wizard-next]");
+        const submitBtn = panel.querySelector("[data-wizard-submit]");
+        if (backBtn) backBtn.hidden = step === 1;
+        if (nextBtn) nextBtn.hidden = step === 4;
+        if (submitBtn) submitBtn.hidden = step !== 4;
+        panel.dataset.wizardCurrentStep = String(step);
+        if (step === 4) {
+          const form = panel.querySelector("form[data-wizard-form]");
+          const summary = panel.querySelector("[data-wizard-summary]");
+          if (form && summary) {
+            const picked = getWizardSelections(form);
+            summary.textContent = (picked.reason || "A visit") + " with " + (picked.doctor || "an available doctor") + " on " + (picked.time || "a time to be confirmed") + ".";
+          }
+        }
+      }
+
+      function getWizardSelections(form) {
+        const picked = {};
+        form.querySelectorAll(".choice-radio:checked").forEach((input) => {
+          if (input.name.indexOf("reason-") === 0) picked.reason = input.value;
+          else if (input.name.indexOf("doc-") === 0) picked.doctor = input.value;
+          else if (input.name.indexOf("time-") === 0) picked.time = input.value;
+        });
+        return picked;
+      }
+
+      document.querySelectorAll("[data-schedule-toggle]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const panel = document.querySelector('[data-schedule-panel="' + button.dataset.scheduleToggle + '"]');
+          if (!panel) return;
+          panel.hidden = false;
+          panel.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "nearest" });
+        });
+      });
+
+      document.querySelectorAll("[data-schedule-cancel]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const panel = button.closest("[data-schedule-panel]");
+          if (!panel) return;
+          panel.hidden = true;
+          goToWizardStep(panel, 1);
+        });
+      });
+
+      document.querySelectorAll("[data-schedule-panel]").forEach((panel) => {
+        goToWizardStep(panel, 1);
+        const nextBtn = panel.querySelector("[data-wizard-next]");
+        const backBtn = panel.querySelector("[data-wizard-back]");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", () => {
+            const step = Number(panel.dataset.wizardCurrentStep || "1");
+            if (step < 4) goToWizardStep(panel, step + 1);
+          });
+        }
+        if (backBtn) {
+          backBtn.addEventListener("click", () => {
+            const step = Number(panel.dataset.wizardCurrentStep || "1");
+            if (step > 1) goToWizardStep(panel, step - 1);
+          });
+        }
+        const form = panel.querySelector("form[data-wizard-form]");
+        if (form) {
+          form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const picked = getWizardSelections(form);
+            const reasonText = picked.reason || "A visit";
+            const doctorText = picked.doctor || "an available doctor";
+            const timeText = picked.time || "a time to be confirmed";
+            showToast(reasonText + " requested with " + doctorText + " on " + timeText + ". This preview does not book a real appointment.", "calendar-check");
+            panel.hidden = true;
+            goToWizardStep(panel, 1);
+          });
+        }
+      });
+
       const accountPickerSection = document.getElementById("account-picker");
       const signinSection = document.getElementById("signin");
       const previewSection = document.getElementById("preview");
@@ -1054,6 +1923,62 @@
       const signinPasswordField = document.getElementById("signin-password");
       const signinAccountName = document.getElementById("signin-account-name");
       const changeAccountButton = document.getElementById("change-account");
+      const dashboardSkeleton = document.getElementById("dashboard-skeleton");
+
+      // A small, generic open/close controller for the account menu and the
+      // notifications panel: click the trigger to toggle, click outside or
+      // press Escape to close, and keep aria-expanded/hidden in sync.
+      function setupDropdown(triggerId, panelId) {
+        const trigger = document.getElementById(triggerId);
+        const panel = document.getElementById(panelId);
+        if (!trigger || !panel) return { open: () => {}, close: () => {} };
+        function open() {
+          panel.hidden = false;
+          trigger.setAttribute("aria-expanded", "true");
+        }
+        function close() {
+          panel.hidden = true;
+          trigger.setAttribute("aria-expanded", "false");
+        }
+        trigger.addEventListener("click", (event) => {
+          event.stopPropagation();
+          if (panel.hidden) {
+            open();
+          } else {
+            close();
+          }
+        });
+        document.addEventListener("click", (event) => {
+          if (!panel.hidden && !panel.contains(event.target) && event.target !== trigger && !trigger.contains(event.target)) {
+            close();
+          }
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && !panel.hidden) {
+            close();
+            trigger.focus();
+          }
+        });
+        return { open, close };
+      }
+
+      const accountMenu = setupDropdown("account-menu-trigger", "account-menu-panel");
+      const notifMenu = setupDropdown("notif-bell-trigger", "notif-panel");
+
+      const notifBellTrigger = document.getElementById("notif-bell-trigger");
+      const notifDot = document.getElementById("notif-dot");
+      if (notifBellTrigger) {
+        notifBellTrigger.addEventListener("click", () => {
+          if (notifDot) notifDot.hidden = true;
+        });
+      }
+
+      document.querySelectorAll("[data-stub]").forEach((button) => {
+        button.addEventListener("click", () => {
+          accountMenu.close();
+          showToast(button.dataset.stub + " is not part of this preview.", "info");
+        });
+      });
 
       const forgotTrigger = document.getElementById("forgot-password-trigger");
       const forgotNote = document.getElementById("forgot-password-note");
@@ -1121,22 +2046,56 @@
           window.setTimeout(() => {
             signinSection.hidden = true;
             previewSection.hidden = false;
-            setPersona(persona);
+            // The dashboard itself takes over the whole window, the way a
+            // real portal does, rather than sitting in a card on the page,
+            // so the marketing header disappears before measuring where to
+            // scroll (otherwise the scroll target would be thrown off by a
+            // header that is about to vanish).
+            document.body.classList.add("portal-active");
             scrollBelowHeader(previewSection);
-            focusHeading("preview-heading");
+            // Signing in is the one moment a real portal would actually be
+            // fetching the account's data, so show a brief skeleton before
+            // the dashboard appears. Switching views later stays instant.
+            if (dashboardSkeleton && !prefersReducedMotion()) {
+              document.querySelectorAll("[data-persona-panel]").forEach((panel) => {
+                panel.hidden = true;
+              });
+              dashboardSkeleton.hidden = false;
+              window.setTimeout(() => {
+                dashboardSkeleton.hidden = true;
+                setPersona(persona);
+                focusHeading("preview-heading");
+              }, 650);
+            } else {
+              if (dashboardSkeleton) dashboardSkeleton.hidden = true;
+              setPersona(persona);
+              focusHeading("preview-heading");
+            }
           }, 450);
         });
       }
 
+      // Shared by the account menu's "Sign out" and the sidebar's "Exit to
+      // main site": both leave the full-screen portal and return to the
+      // account-chooser screen, with the hospital's marketing site back.
+      function signOutOfPortal() {
+        accountMenu.close();
+        document.body.classList.remove("portal-active");
+        previewSection.hidden = true;
+        accountPickerSection.hidden = false;
+        if (signinStatus) signinStatus.hidden = true;
+        if (signinForm) signinForm.reset();
+        scrollBelowHeader(accountPickerSection);
+        focusHeading("account-picker-heading");
+      }
+
       if (signoutButton) {
-        signoutButton.addEventListener("click", () => {
-          previewSection.hidden = true;
-          accountPickerSection.hidden = false;
-          if (signinStatus) signinStatus.hidden = true;
-          if (signinForm) signinForm.reset();
-          scrollBelowHeader(accountPickerSection);
-          focusHeading("account-picker-heading");
-        });
+        signoutButton.addEventListener("click", signOutOfPortal);
+      }
+
+      const exitPortalButton = document.getElementById("exit-portal");
+      if (exitPortalButton) {
+        exitPortalButton.addEventListener("click", signOutOfPortal);
       }
 
       const skipLink = document.querySelector(".skip-link");
@@ -1158,63 +2117,6 @@
         });
       }
     });
-  </script>
-
-  <script>
-  // Keep demo dates current, run appointment actions and replies
-  (() => {
-    const addBusinessDays = (n) => { const d = new Date(); d.setHours(0, 0, 0, 0); let left = n; while (left > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6 !== 0) left--; } return d; };
-    const day = (d) => d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-    const short = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-    document.querySelectorAll("[data-rel]").forEach((el) => { const d = addBusinessDays(+el.dataset.rel); el.dateTime = d.toISOString().slice(0, 10); el.textContent = `${day(d)} · ${el.dataset.at}`; });
-    document.querySelectorAll("[data-rel-short]").forEach((el) => { el.textContent = short(addBusinessDays(+el.dataset.relShort)); });
-    document.querySelectorAll("[data-rel-day]").forEach((el) => { el.textContent = day(addBusinessDays(+el.dataset.relDay)); });
-    const icons = () => window.lucide && lucide.createIcons();
-
-    document.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-appt]");
-      if (btn) {
-        const card = btn.closest(".portal-card");
-        const box = card.querySelector(".appt-actions[data-appt-title]");
-        const confirm = card.querySelector(".appt-confirm");
-        const act = btn.dataset.appt;
-        if (act === "calendar") {
-          const start = addBusinessDays(+box.dataset.apptRel);
-          const [hm, ap] = box.dataset.apptAt.split(" "); let [h, m] = hm.split(":").map(Number); if (ap === "PM" && h < 12) h += 12; if (ap === "AM" && h === 12) h = 0;
-          start.setHours(h, m); const end = new Date(start.getTime() + box.dataset.apptMins * 60000);
-          const pad = (n) => String(n).padStart(2, "0"); const st = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
-          const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Magnolia Regional (fictional demo)//EN", "BEGIN:VEVENT", `UID:${Date.now()}@magnolia-demo`, `DTSTAMP:${st(new Date())}`,
-            `DTSTART:${st(start)}`, `DTEND:${st(end)}`, `SUMMARY:${box.dataset.apptTitle} with ${box.dataset.apptDoctor} (demo)`, "LOCATION:Magnolia Regional Outpatient Center",
-            "DESCRIPTION:Fictional demo appointment from a student design project.", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-          const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "magnolia-appointment.ics"; document.body.appendChild(a); a.click(); a.remove();
-        }
-        if (act === "cancel") { box.hidden = true; confirm.hidden = false; confirm.querySelector("[data-appt='keep']").focus(); }
-        if (act === "keep") { confirm.hidden = true; box.hidden = false; box.querySelector("[data-appt='cancel']").focus(); }
-        if (act === "confirm-cancel") { confirm.hidden = true; card.classList.add("is-cancelled"); const done = card.querySelector(".appt-cancelled"); done.hidden = false; done.querySelector("a").focus(); }
-        return;
-      }
-      const reply = e.target.closest("[data-reply]");
-      if (reply) {
-        const card = reply.closest(".portal-card");
-        if (card.querySelector(".reply-box")) { card.querySelector(".reply-box textarea").focus(); return; }
-        const id = "reply-" + Math.random().toString(36).slice(2, 8);
-        const who = card.querySelector(".persona-eyebrow").textContent.split(" · ")[0];
-        const anchor = reply.closest(".appt-actions") || reply;
-        anchor.insertAdjacentHTML("afterend", `<form class="reply-box"><label for="${id}">Reply to ${who}</label><textarea id="${id}" required placeholder="Write your message"></textarea><small>Demo only: messages aren't sent anywhere.</small><div class="appt-actions" style="margin-top:0"><button type="submit" class="action focus-ring"><i data-lucide="send" class="h-4 w-4" aria-hidden="true"></i>Send</button><button type="button" class="soft-action focus-ring" data-reply-cancel>Cancel</button></div></form>`);
-        icons(); card.querySelector("textarea").focus();
-        return;
-      }
-      if (e.target.closest("[data-reply-cancel]")) { e.target.closest(".reply-box").remove(); }
-    });
-    document.addEventListener("submit", (e) => {
-      const form = e.target.closest(".reply-box"); if (!form) return;
-      e.preventDefault();
-      const text = form.querySelector("textarea").value.trim(); if (!text) { form.querySelector("textarea").focus(); return; }
-      const bubble = document.createElement("div"); bubble.className = "reply-sent"; bubble.setAttribute("role", "status");
-      const p = document.createElement("p"); p.textContent = text; const meta = document.createElement("p"); meta.className = "row-meta"; meta.textContent = "You · just now · Sent";
-      bubble.append(p, meta); form.replaceWith(bubble);
-    });
-  })();
   </script>
 </body>
 </html>
