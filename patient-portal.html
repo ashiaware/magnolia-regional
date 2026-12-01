@@ -523,8 +523,9 @@
     /* Reduce motion, chosen in Settings */
     html.mui-calm *,html.mui-calm *::before,html.mui-calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
     @media(prefers-reduced-motion:reduce){.set-flash{animation:none}.set-switch__track,.set-switch__track::after,.set-seg span{transition:none}}
+    .portal-sidebar::after,.dashboard-hero::after{display:none!important;background:none!important}
   </style>
-  <link rel="stylesheet" href="assets/magnolia-ui.css?v=20261201b">
+  <link rel="stylesheet" href="assets/magnolia-ui.css?v=20261201d">
 
   <script>
   // Demo dates are written relative to "today" so upcoming visits never drift into the past.
@@ -1049,7 +1050,7 @@
                             <label><input type="radio" name="set-text-parent" value="2" data-set-text><span style="font-size:1.15rem">Largest</span></label>
                           </div>
                         </fieldset>
-                        <label class="set-switch"><span><strong>Reduce motion</strong><small>Turns off fades, slides and the drawing flower.</small></span><input type="checkbox" role="switch" data-set-calm><span class="set-switch__track" aria-hidden="true"></span></label>
+                        <label class="set-switch"><span><strong>Reduce motion</strong><small>Turns off fades and slides.</small></span><input type="checkbox" role="switch" data-set-calm><span class="set-switch__track" aria-hidden="true"></span></label>
                       </article>
 
                       <article class="portal-card set-card" id="set-notify-parent" data-set-section="notifications">
@@ -1402,7 +1403,7 @@
                             <label><input type="radio" name="set-text-teen" value="2" data-set-text><span style="font-size:1.15rem">Largest</span></label>
                           </div>
                         </fieldset>
-                        <label class="set-switch"><span><strong>Reduce motion</strong><small>Turns off fades, slides and the drawing flower.</small></span><input type="checkbox" role="switch" data-set-calm><span class="set-switch__track" aria-hidden="true"></span></label>
+                        <label class="set-switch"><span><strong>Reduce motion</strong><small>Turns off fades and slides.</small></span><input type="checkbox" role="switch" data-set-calm><span class="set-switch__track" aria-hidden="true"></span></label>
                       </article>
 
                       <article class="portal-card set-card" id="set-notify-teen" data-set-section="notifications">
@@ -1761,7 +1762,7 @@
                             <label><input type="radio" name="set-text-adult" value="2" data-set-text><span style="font-size:1.15rem">Largest</span></label>
                           </div>
                         </fieldset>
-                        <label class="set-switch"><span><strong>Reduce motion</strong><small>Turns off fades, slides and the drawing flower.</small></span><input type="checkbox" role="switch" data-set-calm><span class="set-switch__track" aria-hidden="true"></span></label>
+                        <label class="set-switch"><span><strong>Reduce motion</strong><small>Turns off fades and slides.</small></span><input type="checkbox" role="switch" data-set-calm><span class="set-switch__track" aria-hidden="true"></span></label>
                       </article>
 
                       <article class="portal-card set-card" id="set-notify-adult" data-set-section="notifications">
@@ -1822,7 +1823,7 @@
     </section>
   </main>
 
-  <a class="notes-pill" href="sources.html"><i data-lucide="notebook-text" class="h-4 w-4" aria-hidden="true"></i>Sources and notes</a>
+  <a class="notes-pill" href="sources.html" aria-label="Sources and notes"><i data-lucide="notebook-text" class="h-4 w-4" aria-hidden="true"></i><span class="notes-pill__text">Sources and notes</span></a>
   <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
   <footer>
     <p>Magnolia Regional Medical Center concept site · <a href="index.html">Back to the landing page</a> · <a href="emergency-care.html">Emergency care</a> · <a href="doctors.html">Find a doctor</a> · <a href="specialties.html">Specialty care</a> · <a href="primary-care.html">Primary care</a> · <a href="imaging.html">Diagnostic imaging</a> · <a href="sources.html">Sources and notes</a> · <a href="case-study.html">Case study</a> · <a href="donate.html">Donate</a></p>
@@ -2575,7 +2576,7 @@
     }, 50);
   });
   </script>
-  <script src="assets/magnolia-ui.js?v=20261201b" defer></script>
+  <script src="assets/magnolia-ui.js?v=20261201d" defer></script>
 
   <script>
   // Settings: appearance changes apply at once; notification and profile choices save per account in this browser

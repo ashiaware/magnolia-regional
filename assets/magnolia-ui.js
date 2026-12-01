@@ -132,3 +132,11 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { toggle(false); btn.focus(); } });
   document.addEventListener("click", (e) => { if (!wrap.contains(e.target) && !panel.hidden) toggle(false); });
 })();
+
+// Phones: bring the current page's link into view in the swipeable nav row
+(() => {
+  const cur = document.querySelector('.site-nav a[aria-current="page"]');
+  if (!cur || window.innerWidth > 767) return;
+  const ul = cur.closest("ul"); if (!ul) return;
+  ul.scrollLeft = Math.max(0, cur.offsetLeft - ul.clientWidth / 2 + cur.offsetWidth / 2);
+})();
