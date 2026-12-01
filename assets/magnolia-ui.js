@@ -98,25 +98,6 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 })();
 
-// The logo's magnolia blooms in the first time it scrolls into view
-(() => {
-  const hosts = [...document.querySelectorAll("main > .hero, .find-care")];
-  if (!hosts.length) return;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  hosts.forEach((h) => {
-    h.insertAdjacentHTML("afterbegin", `<img class="mui-bloom${reduce ? "" : " is-pending"}" src="assets/magnolia-bloom.webp" width="640" height="640" alt="" aria-hidden="true" decoding="async">`);
-    h.classList.add("mui-drawn");
-  });
-  if (reduce || !("IntersectionObserver" in window)) { document.querySelectorAll(".mui-bloom").forEach((s) => s.classList.remove("is-pending")); return; }
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    const s = e.target.querySelector(":scope > .mui-bloom"); io.unobserve(e.target);
-    s.getBoundingClientRect(); s.classList.add("is-blooming"); requestAnimationFrame(() => s.classList.remove("is-pending"));
-  }), { threshold: 0.2 });
-  hosts.forEach((h) => io.observe(h));
-  setTimeout(() => document.querySelectorAll(".mui-bloom.is-pending").forEach((s) => s.classList.remove("is-pending")), 3000);
-})();
-
 // Numbers count up once when they first come into view
 (() => {
   const nums = document.querySelectorAll("[data-count]");

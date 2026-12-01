@@ -144,3 +144,6 @@ main > .hero > .mui-bloom{right:max(0px,calc((100% - 72rem)/2));top:.5rem;width:
 @media(max-width:1023px){.find-care > .mui-bloom{width:12rem;right:-4rem;top:-2rem;opacity:.16}}
 @media(max-width:720px){main > .hero > .mui-bloom{width:6.5rem;top:.25rem;right:.5rem;opacity:.9}}
 @media(prefers-reduced-motion:reduce){.mui-bloom{transition:none!important;opacity:1;transform:none}}
+
+/* No flower art in page headers or the Find care section */
+main > .hero::after,.find-care::before,.mui-bloom,.mui-draw{display:none!important;background:none!important}
