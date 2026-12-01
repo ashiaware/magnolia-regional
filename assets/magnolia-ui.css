@@ -1,0 +1,77 @@
+/* Magnolia UI layer: shared texture, botanical art, icon tiles and motion.
+   One signature (the magnolia line art + paper grain); everything else stays quiet. */
+:root{
+  --mui-art:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 250%22 fill=%22none%22 stroke=%22%2327483d%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M120 146 C 121 182 119 212 121 246%22/%3E%3Cpath d=%22M121 176 C 148 176 182 192 206 222 C 172 224 140 206 121 176 Z%22 fill=%22rgba(231,238,228,.9)%22/%3E%3Cpath d=%22M121 176 C 160 196 186 210 206 222%22 /%3E%3Cpath d=%22M120 196 C 94 194 62 206 38 232 C 72 236 102 222 120 196 Z%22 fill=%22rgba(231,238,228,.9)%22/%3E%3Cpath d=%22M120 196 C 86 214 60 226 38 232%22/%3E%3Cg transform=%22rotate(-68 120 140)%22%3E%3Cpath d=%22M120 140 C 97 112 95 70 120 38 C 145 70 143 112 120 140 Z%22 fill=%22rgba(244,226,225,.75)%22/%3E%3Cpath d=%22M120 134 C 117 112 117 84 120 56%22 fill=%22none%22/%3E%3C/g%3E%3Cg transform=%22rotate(68 120 140)%22%3E%3Cpath d=%22M120 140 C 97 112 95 70 120 38 C 145 70 143 112 120 140 Z%22 fill=%22rgba(244,226,225,.75)%22/%3E%3Cpath d=%22M120 134 C 117 112 117 84 120 56%22 fill=%22none%22/%3E%3C/g%3E%3Cg transform=%22rotate(-34 120 140)%22%3E%3Cpath d=%22M120 140 C 97 112 95 70 120 38 C 145 70 143 112 120 140 Z%22 fill=%22rgba(244,226,225,.75)%22/%3E%3Cpath d=%22M120 134 C 117 112 117 84 120 56%22 fill=%22none%22/%3E%3C/g%3E%3Cg transform=%22rotate(34 120 140)%22%3E%3Cpath d=%22M120 140 C 97 112 95 70 120 38 C 145 70 143 112 120 140 Z%22 fill=%22rgba(244,226,225,.75)%22/%3E%3Cpath d=%22M120 134 C 117 112 117 84 120 56%22 fill=%22none%22/%3E%3C/g%3E%3Cg transform=%22rotate(0 120 140)%22%3E%3Cpath d=%22M120 140 C 97 112 95 70 120 38 C 145 70 143 112 120 140 Z%22 fill=%22rgba(244,226,225,.75)%22/%3E%3Cpath d=%22M120 134 C 117 112 117 84 120 56%22 fill=%22none%22/%3E%3C/g%3E%3Ccircle cx=%22120%22 cy=%22128%22 r=%225%22 fill=%22%2327483d%22/%3E%3C/svg%3E");
+  --mui-art-light:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 250%22 fill=%22none%22 stroke=%22%23fffaf1%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M120 146 C 121 182 119 212 121 246%22/%3E%3Cpath d=%22M121 176 C 148 176 182 192 206 222 C 172 224 140 206 121 176 Z%22 fill=%22rgba(255,250,241,.05)%22/%3E%3Cpath d=%22M121 176 C 160 196 186 210 206 222%22 /%3E%3Cpath d=%22M120 196 C 94 194 62 206 38 232 C 72 236 102 222 120 196 Z%22 fill=%22rgba(255,250,241,.05)%22/%3E%3Cpath d=%22M120 196 C 86 214 60 226 38 232%22/%3E%3Cg transform=%22rotate(-68 120 140)%22%3E%3Cpath d=%22M120 140 C 97 112 95 70 120 38 C 145 70 143 112 120 140 Z%22 fill=%22rgba(255,250,241,.06)%22/%3E%3Cpath d=%22M120 134 C 117 112 117 84 120 56%22 fill=%22none%22/%3E%3C/g%3E%3Cg transform=%22rotate(68 120 140)%22%3E%3Cpath d=%22M120 140 C 97 112 95 70 120 38 C 145 70 143 112 120 140 Z%22 fill=%22rgba(255,250,241,.06)%22/%3E%3Cpath d=%22M120 134 C 117 112 117 84 120 56%22 fill=%22none%22/%3E%3C/g%3E%3Cg transform=%22rotate(-34 120 140)%22%3E%3Cpath d=%22M120 140 C 97 112 95 70 120 38 C 145 70 143 112 120 140 Z%22 fill=%22rgba(255,250,241,.06)%22/%3E%3Cpath d=%22M120 134 C 117 112 117 84 120 56%22 fill=%22none%22/%3E%3C/g%3E%3Cg transform=%22rotate(34 120 140)%22%3E%3Cpath d=%22M120 140 C 97 112 95 70 120 38 C 145 70 143 112 120 140 Z%22 fill=%22rgba(255,250,241,.06)%22/%3E%3Cpath d=%22M120 134 C 117 112 117 84 120 56%22 fill=%22none%22/%3E%3C/g%3E%3Cg transform=%22rotate(0 120 140)%22%3E%3Cpath d=%22M120 140 C 97 112 95 70 120 38 C 145 70 143 112 120 140 Z%22 fill=%22rgba(255,250,241,.06)%22/%3E%3Cpath d=%22M120 134 C 117 112 117 84 120 56%22 fill=%22none%22/%3E%3C/g%3E%3Ccircle cx=%22120%22 cy=%22128%22 r=%225%22 fill=%22%23fffaf1%22/%3E%3C/svg%3E");
+  --mui-sprig:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 20%22 fill=%22none%22 stroke=%22%238347ae%22 stroke-width=%221.5%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M2 10 H 46%22/%3E%3Cpath d=%22M46 10 C 50 3 58 2 62 4 C 60 10 52 12 46 10 Z%22 fill=%22%23ece5f2%22/%3E%3Cpath d=%22M34 10 C 37 4 43 3 46 5%22/%3E%3Cpath d=%22M24 10 C 27 15 33 17 37 15%22/%3E%3C/svg%3E");
+  --mui-grain:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22180%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 .19  0 0 0 0 .24  0 0 0 0 .22  0 0 0 .55 0%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E");
+  --mui-ease:cubic-bezier(.23,1,.32,1);
+  /* Category tones: one colour per kind of thing, used the same way everywhere */
+  --tone-care-bg:#e7eee4; --tone-care-fg:#27483d;
+  --tone-msg-bg:#ece5f2;  --tone-msg-fg:#6f3a96;
+  --tone-med-bg:#f4e2e1;  --tone-med-fg:#9a4a5f;
+  --tone-res-bg:#dff0ec;  --tone-res-fg:#2c675c;
+  --tone-bill-bg:#f6ecd4; --tone-bill-fg:#7a5a14;
+  --tone-er-bg:#f4e2e1;   --tone-er-fg:#9b2c3f;
+}
+
+/* Paper grain: a barely-there texture so flat colour fields feel printed, not empty */
+body{position:relative}
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;background-image:var(--mui-grain);opacity:.06;mix-blend-mode:multiply}
+
+/* Sprig ornament above section titles */
+.mui-sprig{display:block;width:64px;height:20px;margin-bottom:.9rem;background:var(--mui-sprig) no-repeat left center/contain}
+.mui-sprig--center{margin-inline:auto}
+
+/* Inner-page header: a soft wash and the magnolia drawing on the right */
+main > .hero{position:relative;isolation:isolate}
+main > .hero::before{content:"";position:absolute;z-index:-1;top:-6rem;right:max(-8rem,calc((100% - 72rem)/2 - 10rem));width:40rem;height:40rem;background:radial-gradient(circle closest-side,rgba(244,226,225,.8),rgba(244,226,225,0));pointer-events:none}
+html,body{overflow-x:clip}
+main > .hero::after{content:"";position:absolute;z-index:-1;right:max(0px,calc((100% - 72rem)/2));top:1.25rem;width:clamp(9rem,24vw,17rem);aspect-ratio:240/250;background:var(--mui-art) no-repeat center/contain;opacity:.9;pointer-events:none}
+main > .hero h1{position:relative}
+main > .hero h1::before{content:"";display:block;width:64px;height:20px;margin-bottom:1rem;background:var(--mui-sprig) no-repeat left center/contain}
+@media(max-width:720px){main > .hero::after{display:none}}
+
+/* Card icons on inner pages: petal-shaped tiles, larger and clearer on top of photos */
+.spec-card__icon{width:3.4rem!important;height:3.4rem!important;border-radius:18px 18px 18px 6px!important;margin-top:-1.7rem!important;box-shadow:0 0 0 5px var(--ivory,#fffaf1),0 10px 18px -8px rgba(39,72,61,.35)!important;transition:transform 260ms var(--mui-ease)}
+.spec-card__icon svg{width:22px;height:22px;stroke-width:1.9}
+@media(hover:hover) and (pointer:fine){
+  .spec-card:hover .spec-card__icon{transform:translateY(-3px) rotate(-6deg)}
+}
+
+/* Cards: a small lift and a warmer edge on hover, never a colour flood */
+.spec-card,.doc-card,.mui-lift{transition:transform 260ms var(--mui-ease),box-shadow 260ms ease,border-color 200ms ease}
+@media(hover:hover) and (pointer:fine){
+  .spec-card:hover,.doc-card:hover,.mui-lift:hover{transform:translateY(-3px);box-shadow:0 22px 40px -26px rgba(39,72,61,.45);border-color:#9daf9f}
+}
+
+/* Jump chips: icon picks up the plum accent, chip fills softly on hover */
+.chips .chip svg{color:var(--plum,#8347ae)}
+.chips .chip{transition:background-color 180ms ease,border-color 180ms ease,transform 160ms var(--mui-ease)}
+.chips .chip:active{transform:scale(.97)}
+
+/* Reveal on scroll: only hidden once JS has confirmed motion is allowed */
+.mui-js .mui-reveal{opacity:0;transform:translateY(14px)}
+.mui-js .mui-reveal.is-in{opacity:1;transform:none;transition:opacity 560ms var(--mui-ease),transform 560ms var(--mui-ease);transition-delay:calc(var(--mui-i,0) * 70ms)}
+
+/* Tone tiles (portal and home): one shape, one size per surface, colour by category */
+.mui-tile{display:grid;place-items:center;flex:none;width:2.6rem;height:2.6rem;border-radius:14px 14px 14px 5px;background:var(--tone-care-bg);color:var(--tone-care-fg)}
+.mui-tile svg{width:20px;height:20px;stroke-width:1.9}
+.tone-msg{--t-bg:var(--tone-msg-bg);--t-fg:var(--tone-msg-fg)}
+.tone-med{--t-bg:var(--tone-med-bg);--t-fg:var(--tone-med-fg)}
+.tone-res{--t-bg:var(--tone-res-bg);--t-fg:var(--tone-res-fg)}
+.tone-bill{--t-bg:var(--tone-bill-bg);--t-fg:var(--tone-bill-fg)}
+.tone-care{--t-bg:var(--tone-care-bg);--t-fg:var(--tone-care-fg)}
+.tone-er{--t-bg:var(--tone-er-bg);--t-fg:var(--tone-er-fg)}
+.mui-tile[class*="tone-"]{background:var(--t-bg);color:var(--t-fg)}
+
+/* Live "open now" dot */
+.mui-live{position:relative;display:inline-block;width:.5rem;height:.5rem;border-radius:999px;background:currentColor}
+.mui-live::after{content:"";position:absolute;inset:0;border-radius:inherit;background:currentColor;animation:mui-ping 2.2s var(--mui-ease) infinite}
+@keyframes mui-ping{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(2.6);opacity:0}}
+
+@media(prefers-reduced-motion:reduce){
+  .mui-js .mui-reveal{opacity:1;transform:none}
+  .mui-live::after{animation:none}
+  .spec-card,.doc-card,.mui-lift,.spec-card__icon{transition:none}
+}

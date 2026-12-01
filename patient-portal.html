@@ -381,7 +381,60 @@
     @media print{.notes-pill{display:none}}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before{transition:none!important}}
+
+    /* Icon system: one petal tile, one size per surface, one colour per kind of thing.
+       Appointments and care = green, messages = plum, medications = rose, results = teal, billing and reminders = gold. */
+    .portal-nav button[data-tone="care"]{--t-bg:var(--tone-care-bg);--t-fg:var(--tone-care-fg)}
+    .portal-nav button[data-tone="msg"]{--t-bg:var(--tone-msg-bg);--t-fg:var(--tone-msg-fg)}
+    .portal-nav button[data-tone="med"]{--t-bg:var(--tone-med-bg);--t-fg:var(--tone-med-fg)}
+    .portal-nav button[data-tone="res"]{--t-bg:var(--tone-res-bg);--t-fg:var(--tone-res-fg)}
+    .portal-nav button[data-tone="bill"]{--t-bg:var(--tone-bill-bg);--t-fg:var(--tone-bill-fg)}
+    .portal-nav button[data-tone] > svg{box-sizing:content-box;width:16px;height:16px;padding:6px;border-radius:9px 9px 9px 3px;background:var(--t-bg);color:var(--t-fg);stroke-width:2;transition:background-color 160ms ease,color 160ms ease}
+    .portal-nav button.is-active[data-tone] > svg{background:var(--t-fg);color:#fff}
+    @media(min-width:800px){.portal-nav button{white-space:nowrap;gap:.65rem}}
+    .quick-tile__icon.mui-tile{width:2.75rem;height:2.75rem;border-radius:15px 15px 15px 5px}
+    .quick-tile__icon.mui-tile svg{width:21px;height:21px}
+    .quick-tile__icon.mui-tile{transition:transform 220ms var(--ease-out)}
+    @media(hover:hover) and (pointer:fine){.quick-tile:hover .quick-tile__icon.mui-tile{transform:translateY(-2px) rotate(-5deg)}}
+    .card-icon.mui-tile{width:40px;height:40px;border-radius:13px 13px 13px 4px}
+    .card-icon.mui-tile svg{width:19px;height:19px}
+    @media(prefers-reduced-motion:reduce){.quick-tile__icon.mui-tile,.portal-nav button[data-tone] > svg{transition:none}}
   </style>
+  <link rel="stylesheet" href="assets/magnolia-ui.css">
+
+  <script>
+  // Demo dates are written relative to "today" so upcoming visits never drift into the past.
+  (() => {
+    const OFFSETS = { "Oct 29": 3, "Oct 30": 4, "Nov 2": 2, "Nov 5": 5, "Dec 1": 6, "Dec 2": 7, "Dec 3": 8, "Dec 4": 9, "Dec 5": 10, "Dec 8": 11 };
+    const addBusinessDays = (n) => { const d = new Date(); d.setHours(0, 0, 0, 0); let left = n; while (left > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6 !== 0) left--; } return d; };
+    const cache = {};
+    const fmt = (key, withDay) => { const d = cache[key] || (cache[key] = addBusinessDays(OFFSETS[key]));
+      return d.toLocaleDateString("en-US", withDay ? { weekday: "short", month: "short", day: "numeric" } : { month: "short", day: "numeric" }); };
+    const KEYS = Object.keys(OFFSETS).map((k) => k.replace(" ", "\\s")).join("|");
+    const WITH_DAY = new RegExp("\\b(?:Mon|Tue|Wed|Thu|Fri), (" + KEYS + ")\\b", "g");
+    const VISIT = new RegExp("\\b(" + KEYS + ")( visit)", "g");
+    const fix = (t) => t.replace(WITH_DAY, (_, k) => fmt(k.replace(/\s/, " "), true)).replace(VISIT, (_, k, v) => fmt(k.replace(/\s/, " "), false) + v);
+    const ATTRS = ["value", "aria-label", "title", "data-label", "data-time"];
+    // Remember what was already rewritten, so a new date is never mistaken for an old one and shifted again
+    const doneText = new WeakMap(), doneAttr = new WeakMap();
+    const walk = (root) => {
+      if (root.nodeType === 3) {
+        if (doneText.get(root) === root.nodeValue) return;
+        const n = fix(root.nodeValue); if (n !== root.nodeValue) { root.nodeValue = n; doneText.set(root, n); } return;
+      }
+      if (root.nodeType !== 1 || root.tagName === "SCRIPT" || root.tagName === "STYLE") return;
+      const seen = doneAttr.get(root) || {};
+      ATTRS.forEach((a) => { if (root.hasAttribute(a)) { const v = root.getAttribute(a); if (seen[a] === v) return; const n = fix(v); if (n !== v) { root.setAttribute(a, n); seen[a] = n; } } });
+      if (root.tagName === "INPUT" && root.value && seen.__value !== root.value) { const n = fix(root.value); if (n !== root.value) { root.value = n; seen.__value = n; } }
+      doneAttr.set(root, seen);
+      root.childNodes.forEach(walk);
+    };
+    new MutationObserver((list) => list.forEach((m) => {
+      if (m.type === "characterData") walk(m.target); else m.addedNodes.forEach(walk);
+    })).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+    document.addEventListener("DOMContentLoaded", () => walk(document.body));
+  })();
+  </script>
 </head>
 <body>
 <div class="fx-note" role="note" aria-label="Fictional site notice"><style>
@@ -502,15 +555,15 @@
                 <p class="brand-caption">Patient portal</p>
               </div>
               <nav class="portal-nav">
-                <button type="button" class="is-active" data-view="dashboard"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Dashboard</button>
+                <button data-tone="care" type="button" class="is-active" data-view="dashboard"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Dashboard</button>
                 <p class="nav-group-label">Care</p>
-                <button type="button" data-view="appointments"><i data-lucide="calendar-days" aria-hidden="true"></i>Appointments</button>
-                <button type="button" data-view="messages"><i data-lucide="message-circle" aria-hidden="true"></i>Secure messages<span class="nav-badge" aria-label="1 new message">1</span></button>
-                <button type="button" data-view="medications"><i data-lucide="pill" aria-hidden="true"></i>Medications</button>
-                <button type="button" data-view="results"><i data-lucide="file-text" aria-hidden="true"></i>Test results</button>
+                <button data-tone="care" type="button" data-view="appointments"><i data-lucide="calendar-days" aria-hidden="true"></i>Appointments</button>
+                <button data-tone="msg" type="button" data-view="messages"><i data-lucide="message-circle" aria-hidden="true"></i>Secure messages<span class="nav-badge" aria-label="1 new message">1</span></button>
+                <button data-tone="med" type="button" data-view="medications"><i data-lucide="pill" aria-hidden="true"></i>Medications</button>
+                <button data-tone="res" type="button" data-view="results"><i data-lucide="file-text" aria-hidden="true"></i>Test results</button>
                 <p class="nav-group-label">Account</p>
-                <button type="button" data-view="billing"><i data-lucide="wallet" aria-hidden="true"></i>Billing &amp; insurance</button>
-                <button type="button" data-view="support"><i data-lucide="circle-help" aria-hidden="true"></i>Find care &amp; support</button>
+                <button data-tone="bill" type="button" data-view="billing"><i data-lucide="wallet" aria-hidden="true"></i>Billing &amp; insurance</button>
+                <button data-tone="care" type="button" data-view="support"><i data-lucide="circle-help" aria-hidden="true"></i>Find care &amp; support</button>
                 <button type="button" class="sidebar-exit" id="exit-portal"><i data-lucide="arrow-left" aria-hidden="true"></i>Exit to main site</button>
               </nav>
             </aside>
@@ -563,44 +616,44 @@
 
                   <div class="portal-view" data-view="dashboard">
                     <div class="quick-tiles">
-                      <button type="button" class="quick-tile focus-ring" data-goto-view="appointments"><span class="quick-tile__icon"><i data-lucide="calendar-days" aria-hidden="true"></i></span>Appointments</button>
-                      <button type="button" class="quick-tile focus-ring" data-goto-view="messages"><span class="quick-tile__icon tone-plum"><i data-lucide="message-circle" aria-hidden="true"></i><span class="nav-badge" aria-label="1 new message">1</span></span>Messages</button>
-                      <button type="button" class="quick-tile focus-ring" data-goto-view="medications"><span class="quick-tile__icon tone-forest"><i data-lucide="pill" aria-hidden="true"></i></span>Medications</button>
-                      <button type="button" class="quick-tile focus-ring" data-goto-view="results"><span class="quick-tile__icon"><i data-lucide="file-text" aria-hidden="true"></i></span>Test results</button>
-                      <button type="button" class="quick-tile focus-ring" data-goto-view="billing"><span class="quick-tile__icon"><i data-lucide="wallet" aria-hidden="true"></i></span>Billing</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="appointments"><span class="quick-tile__icon mui-tile tone-care"><i data-lucide="calendar-days" aria-hidden="true"></i></span>Appointments</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="messages"><span class="quick-tile__icon mui-tile tone-msg"><i data-lucide="message-circle" aria-hidden="true"></i><span class="nav-badge" aria-label="1 new message">1</span></span>Messages</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="medications"><span class="quick-tile__icon mui-tile tone-med"><i data-lucide="pill" aria-hidden="true"></i></span>Medications</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="results"><span class="quick-tile__icon mui-tile tone-res"><i data-lucide="file-text" aria-hidden="true"></i></span>Test results</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="billing"><span class="quick-tile__icon mui-tile tone-bill"><i data-lucide="wallet" aria-hidden="true"></i></span>Billing</button>
                     </div>
                     <div class="card-grid">
                       <article class="portal-card span-2">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming care</p></div></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-care"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming care</p></div></div>
                         <h3>Well-child visit &amp; flu shot</h3>
                         <p>Thu, Oct 29 · 3:30 PM with <a href="doctors.html#delgado">Dr. Rosa Delgado</a>, pediatrics. A flu shot is booked right after, at 3:45 PM.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="appointments"><i data-lucide="calendar-days" class="h-4 w-4" aria-hidden="true"></i>View all appointments</button>
                       </article>
                       <article class="portal-card" style="background:var(--blush)">
-                        <div class="card-head"><span class="card-icon tone-forest"><i data-lucide="bell" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Reminders</p></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-bill"><i data-lucide="bell" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Reminders</p></div>
                         <h3>Vaccinations &amp; school forms</h3>
                         <p>Noah's immunization record is up to date through age 8, with the next round due at the Oct 29 visit. A school-form checklist is also ready to review.</p>
                       </article>
                       <article class="portal-card" style="background:var(--cream)">
-                        <div class="card-head"><span class="card-icon tone-plum"><i data-lucide="message-circle" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Secure messages</p></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-msg"><i data-lucide="message-circle" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Secure messages</p></div>
                         <h3>Dr. Rosa Delgado</h3>
                         <p>"Noah is due for his next round of vaccines at the Oct 29 visit. Let me know if you have any questions before then."</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="messages"><i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>View all messages</button>
                       </article>
                       <article class="portal-card" style="background:var(--mist)">
-                        <div class="card-head"><span class="card-icon tone-forest"><i data-lucide="pill" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Medications</p></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-med"><i data-lucide="pill" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Medications</p></div>
                         <h3>Cetirizine (children's allergy medicine)</h3>
                         <p>Seasonal, as needed. Last noted Apr 2026 by Dr. Delgado.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="medications"><i data-lucide="pill" class="h-4 w-4" aria-hidden="true"></i>View all medications</button>
                       </article>
                       <article class="portal-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="file-text" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Test results</p></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-res"><i data-lucide="file-text" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Test results</p></div>
                         <h3>Immunization record &amp; growth chart</h3>
                         <p>Immunizations up to date through age 8. Height and weight have tracked steadily along the 60th percentile.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="results"><i data-lucide="file-text" class="h-4 w-4" aria-hidden="true"></i>View all results</button>
                       </article>
                       <article class="portal-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="wallet" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Billing &amp; insurance</p></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-bill"><i data-lucide="wallet" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Billing &amp; insurance</p></div>
                         <h3>No balance due</h3>
                         <p>Family plan on file, covering Noah and Danielle. Last statement Sep 2, 2026.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="billing"><i data-lucide="wallet" class="h-4 w-4" aria-hidden="true"></i>View billing &amp; insurance</button>
@@ -627,7 +680,7 @@
                     </div>
                     <div class="stack">
                       <article class="portal-card span-2">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming</p></div></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-care"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming</p></div></div>
                         <h3>Well-child visit &amp; flu shot</h3>
                         <p>Thu, Oct 29 · 3:30 PM with <a href="doctors.html#delgado">Dr. Rosa Delgado</a>, pediatrics, Magnolia Regional Outpatient Center. A flu shot is booked right after, at 3:45 PM.</p>
                       </article>
@@ -746,7 +799,7 @@
                           <button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button>
                         </article>
                         <article class="portal-card" data-sender="Front desk team">
-                          <div class="card-head"><span class="card-icon"><i data-lucide="clipboard-list" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Front desk team</p><p class="row-meta">Sep 30, 2026</p></div></div>
+                          <div class="card-head"><span class="card-icon mui-tile tone-res"><i data-lucide="clipboard-list" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Front desk team</p><p class="row-meta">Sep 30, 2026</p></div></div>
                           <p>"Your school-form request is ready. You can pick it up at the front desk, or we can mail a copy, whichever is easier."</p>
                           <button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button>
                         </article>
@@ -847,44 +900,44 @@
 
                   <div class="portal-view" data-view="dashboard">
                     <div class="quick-tiles">
-                      <button type="button" class="quick-tile focus-ring" data-goto-view="appointments"><span class="quick-tile__icon"><i data-lucide="calendar-days" aria-hidden="true"></i></span>Appointments</button>
-                      <button type="button" class="quick-tile focus-ring" data-goto-view="messages"><span class="quick-tile__icon tone-plum"><i data-lucide="message-circle" aria-hidden="true"></i><span class="nav-badge" aria-label="1 new message">1</span></span>Messages</button>
-                      <button type="button" class="quick-tile focus-ring" data-goto-view="medications"><span class="quick-tile__icon tone-forest"><i data-lucide="pill" aria-hidden="true"></i></span>Medications</button>
-                      <button type="button" class="quick-tile focus-ring" data-goto-view="results"><span class="quick-tile__icon"><i data-lucide="file-text" aria-hidden="true"></i></span>Test results</button>
-                      <button type="button" class="quick-tile focus-ring" data-goto-view="billing"><span class="quick-tile__icon"><i data-lucide="wallet" aria-hidden="true"></i></span>Billing</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="appointments"><span class="quick-tile__icon mui-tile tone-care"><i data-lucide="calendar-days" aria-hidden="true"></i></span>Appointments</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="messages"><span class="quick-tile__icon mui-tile tone-msg"><i data-lucide="message-circle" aria-hidden="true"></i><span class="nav-badge" aria-label="1 new message">1</span></span>Messages</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="medications"><span class="quick-tile__icon mui-tile tone-med"><i data-lucide="pill" aria-hidden="true"></i></span>Medications</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="results"><span class="quick-tile__icon mui-tile tone-res"><i data-lucide="file-text" aria-hidden="true"></i></span>Test results</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="billing"><span class="quick-tile__icon mui-tile tone-bill"><i data-lucide="wallet" aria-hidden="true"></i></span>Billing</button>
                     </div>
                     <div class="card-grid">
                       <article class="portal-card span-2">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming care</p></div></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-care"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming care</p></div></div>
                         <h3>Migraine follow-up</h3>
                         <p>Fri, Oct 30 · 1:00 PM with <a href="doctors.html#haddad">Dr. Leila Haddad</a>, neurology.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="appointments"><i data-lucide="calendar-days" class="h-4 w-4" aria-hidden="true"></i>View all appointments</button>
                       </article>
                       <article class="portal-card" style="background:var(--cream)">
-                        <div class="card-head"><span class="card-icon tone-plum"><i data-lucide="message-circle" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Secure messages</p></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-msg"><i data-lucide="message-circle" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Secure messages</p></div>
                         <h3>Dr. Leila Haddad</h3>
                         <p>"Keep tracking your sleep and water intake before the Oct 30 visit. It will help us spot what is triggering the migraines."</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="messages"><i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>View all messages</button>
                       </article>
                       <article class="portal-card" style="background:var(--blush)">
-                        <div class="card-head"><span class="card-icon tone-forest"><i data-lucide="shield" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Account</p></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-care"><i data-lucide="shield" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Account</p></div>
                         <h3>Guardian oversight is on</h3>
                         <p>Some records, billing and lab results are shared with a parent's account until you turn 18.</p>
                       </article>
                       <article class="portal-card" style="background:var(--mist)">
-                        <div class="card-head"><span class="card-icon tone-forest"><i data-lucide="pill" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Medications</p></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-med"><i data-lucide="pill" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Medications</p></div>
                         <h3>Sumatriptan 50mg</h3>
                         <p>As needed, for migraine. Shared with your guardian's account.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="medications"><i data-lucide="pill" class="h-4 w-4" aria-hidden="true"></i>View all medications</button>
                       </article>
                       <article class="portal-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="file-text" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Test results</p></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-res"><i data-lucide="file-text" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Test results</p></div>
                         <h3>Brain <a href="imaging.html#mri">MRI</a> &amp; immunizations</h3>
                         <p>Jul 14, 2026 · reviewed by Dr. Haddad: no acute findings. Immunizations are up to date as of your last physical.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="results"><i data-lucide="file-text" class="h-4 w-4" aria-hidden="true"></i>View all results</button>
                       </article>
                       <article class="portal-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="wallet" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Billing &amp; insurance</p></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-bill"><i data-lucide="wallet" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Billing &amp; insurance</p></div>
                         <h3>Managed by your guardian</h3>
                         <div class="restricted"><i data-lucide="lock" class="h-5 w-5" aria-hidden="true"></i><p>Billing and insurance details are not shown here until you turn 18.</p></div>
                       </article>
@@ -910,7 +963,7 @@
                     </div>
                     <div class="stack">
                       <article class="portal-card span-2">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming</p></div></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-care"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming</p></div></div>
                         <h3>Migraine follow-up</h3>
                         <p>Fri, Oct 30 · 1:00 PM with <a href="doctors.html#haddad">Dr. Leila Haddad</a>, neurology, Magnolia Regional Outpatient Center.</p>
                       </article>
@@ -1124,39 +1177,39 @@
 
                   <div class="portal-view" data-view="dashboard">
                     <div class="quick-tiles">
-                      <button type="button" class="quick-tile focus-ring" data-goto-view="appointments"><span class="quick-tile__icon"><i data-lucide="calendar-days" aria-hidden="true"></i></span>Appointments</button>
-                      <button type="button" class="quick-tile focus-ring" data-goto-view="messages"><span class="quick-tile__icon tone-plum"><i data-lucide="message-circle" aria-hidden="true"></i><span class="nav-badge" aria-label="1 new message">1</span></span>Messages</button>
-                      <button type="button" class="quick-tile focus-ring" data-goto-view="medications"><span class="quick-tile__icon tone-forest"><i data-lucide="pill" aria-hidden="true"></i></span>Medications</button>
-                      <button type="button" class="quick-tile focus-ring" data-goto-view="results"><span class="quick-tile__icon"><i data-lucide="file-text" aria-hidden="true"></i></span>Test results</button>
-                      <button type="button" class="quick-tile focus-ring" data-goto-view="billing"><span class="quick-tile__icon"><i data-lucide="wallet" aria-hidden="true"></i></span>Billing</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="appointments"><span class="quick-tile__icon mui-tile tone-care"><i data-lucide="calendar-days" aria-hidden="true"></i></span>Appointments</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="messages"><span class="quick-tile__icon mui-tile tone-msg"><i data-lucide="message-circle" aria-hidden="true"></i><span class="nav-badge" aria-label="1 new message">1</span></span>Messages</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="medications"><span class="quick-tile__icon mui-tile tone-med"><i data-lucide="pill" aria-hidden="true"></i></span>Medications</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="results"><span class="quick-tile__icon mui-tile tone-res"><i data-lucide="file-text" aria-hidden="true"></i></span>Test results</button>
+                      <button type="button" class="quick-tile focus-ring" data-goto-view="billing"><span class="quick-tile__icon mui-tile tone-bill"><i data-lucide="wallet" aria-hidden="true"></i></span>Billing</button>
                     </div>
                     <div class="card-grid">
                       <article class="portal-card span-2">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming care</p></div></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-care"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming care</p></div></div>
                         <h3>Annual physical &amp; flu shot</h3>
                         <p>Mon, Nov 2 · 9:00 AM with <a href="doctors.html#okafor">Dr. Amara Okafor</a>, primary care. A flu shot is also booked for Thu, Nov 5.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="appointments"><i data-lucide="calendar-days" class="h-4 w-4" aria-hidden="true"></i>View all appointments</button>
                       </article>
                       <article class="portal-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="file-text" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Test results</p></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-res"><i data-lucide="file-text" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Test results</p></div>
                         <h3>Comprehensive metabolic &amp; lipid panel</h3>
                         <p>Oct 2, 2026 · reviewed by Dr. Okafor. Within normal range.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="results"><i data-lucide="file-text" class="h-4 w-4" aria-hidden="true"></i>View all results</button>
                       </article>
                       <article class="portal-card" style="background:var(--mist)">
-                        <div class="card-head"><span class="card-icon tone-forest"><i data-lucide="pill" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Medications</p></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-med"><i data-lucide="pill" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Medications</p></div>
                         <h3>Atorvastatin 10mg</h3>
                         <p>Once daily, for cholesterol management. Last filled Sep 12, 2026, 2 refills remaining.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="medications"><i data-lucide="pill" class="h-4 w-4" aria-hidden="true"></i>View all medications</button>
                       </article>
                       <article class="portal-card">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="wallet" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Billing &amp; insurance</p></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-bill"><i data-lucide="wallet" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Billing &amp; insurance</p></div>
                         <h3>No balance due</h3>
                         <p>PPO plan on file. Last statement Sep 18, 2026.</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="billing"><i data-lucide="wallet" class="h-4 w-4" aria-hidden="true"></i>View billing &amp; insurance</button>
                       </article>
                       <article class="portal-card" style="background:var(--cream)">
-                        <div class="card-head"><span class="card-icon tone-plum"><i data-lucide="message-circle" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Secure messages</p></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-msg"><i data-lucide="message-circle" aria-hidden="true"></i></span><p class="persona-eyebrow" style="margin:0">Secure messages</p></div>
                         <h3>Dr. Amara Okafor</h3>
                         <p>"Your cholesterol levels are within normal range. Keep up the good work with your diet and exercise, and we will recheck at your annual physical."</p>
                         <button type="button" class="soft-action focus-ring" data-goto-view="messages"><i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>View all messages</button>
@@ -1183,7 +1236,7 @@
                     </div>
                     <div class="stack">
                       <article class="portal-card span-2">
-                        <div class="card-head"><span class="card-icon"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming</p></div></div>
+                        <div class="card-head"><span class="card-icon mui-tile tone-care"><i data-lucide="calendar-heart" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Upcoming</p></div></div>
                         <h3>Annual physical &amp; flu shot</h3>
                         <p>Mon, Nov 2 · 9:00 AM with <a href="doctors.html#okafor">Dr. Amara Okafor</a>, primary care, Magnolia Regional Outpatient Center. A flu shot is also booked for Thu, Nov 5.</p>
                       </article>
@@ -1302,7 +1355,7 @@
                           <button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button>
                         </article>
                         <article class="portal-card" data-sender="Patient billing">
-                          <div class="card-head"><span class="card-icon"><i data-lucide="receipt" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Patient billing</p><p class="row-meta">Sep 18, 2026</p></div></div>
+                          <div class="card-head"><span class="card-icon mui-tile tone-bill"><i data-lucide="receipt" aria-hidden="true"></i></span><div><p class="persona-eyebrow" style="margin:0">Patient billing</p><p class="row-meta">Sep 18, 2026</p></div></div>
                           <p>"Your September statement is ready to view online. No balance is due."</p>
                           <button type="button" class="soft-action focus-ring" data-reply><i data-lucide="reply" class="h-4 w-4" aria-hidden="true"></i>Reply</button>
                         </article>
@@ -2118,5 +2171,6 @@
       }
     });
   </script>
+  <script src="assets/magnolia-ui.js" defer></script>
 </body>
 </html>
