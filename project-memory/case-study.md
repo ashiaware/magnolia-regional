@@ -77,7 +77,7 @@ The goal was a site that answers those questions quickly while feeling warm and 
 ## Process and tools
 
 - Design reviews used the ui-ux-pro-max, design-master and design-review guidelines (hierarchy, contrast, layout variety, interaction states).
-- Built and refined with help from Claude, an AI assistant, which wrote and revised code and ran checks at Ashia's direction. The logo was generated with ChatGPT.
+- The logo was generated with ChatGPT.
 - Every change was checked in a browser at desktop, tablet and phone sizes, with full-page screenshots.
 - See [design-iterations.md](design-iterations.md) for each round of feedback.
 

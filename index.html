@@ -249,6 +249,67 @@
     @media(hover:hover) and (pointer:fine){.er-chip:hover{transform:translateY(-2px)}}
     @media(max-width:640px){.er-chip{left:.5rem;top:.5rem}}
     @media(prefers-reduced-motion:reduce){.where-result{animation:none}.care-card__media img,.care-card__link svg,.er-chip{transition:none}}
+
+    /* By the numbers */
+    .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:3.5rem 0 0;border-top:1px solid var(--line,#d8d8ca)}
+    @media(min-width:900px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .stat{display:flex;flex-direction:column-reverse;gap:.35rem;padding:1.5rem 1.25rem 0 0}
+    .stat dt{font-size:.9375rem;font-weight:600;color:#5c675f}
+    .stat dd{margin:0;display:flex;align-items:baseline;gap:.1rem;font-family:var(--font-display,"DM Serif Display",Georgia,serif);color:#27483d;line-height:1}
+    .stat__n{font-size:clamp(2.75rem,2rem + 2.5vw,4rem);font-variant-numeric:tabular-nums}
+    .stat__u{font-size:clamp(1.5rem,1.2rem + 1vw,2rem);color:#8347ae}
+    /* Quick links: lift, a tinted icon tile and an arrow that slides in */
+    .rail-action{position:relative;transition:background-color 200ms ease,transform 220ms cubic-bezier(.23,1,.32,1)}
+    .rail-action > svg:first-child{box-sizing:content-box;padding:.55rem;border-radius:12px 12px 12px 4px;background:#ece5f2;transition:transform 260ms cubic-bezier(.23,1,.32,1),background-color 200ms ease}
+    .rail-action::after{content:"";position:absolute;right:1.4rem;top:1.6rem;width:1.1rem;height:1.1rem;background:#8347ae;-webkit-mask:var(--mui-arrow) no-repeat center/contain;mask:var(--mui-arrow) no-repeat center/contain;opacity:0;transform:translateX(-8px);transition:opacity 200ms ease,transform 260ms cubic-bezier(.23,1,.32,1)}
+    @media(hover:hover) and (pointer:fine){
+      .rail-action:hover{background:#f7f0e2}
+      .rail-action:hover > svg:first-child{transform:translateY(-3px) rotate(-6deg);background:#e7eee4}
+      .rail-action:hover::after{opacity:1;transform:none}
+    }
+    @media(prefers-reduced-motion:reduce){.rail-action,.rail-action > svg:first-child,.rail-action::after{transition:none}}
+
+    /* Clickable map */
+    .map-hot{fill:rgba(131,71,174,0);stroke:rgba(131,71,174,0);stroke-width:3;cursor:pointer;transition:fill 180ms ease,stroke 180ms ease}
+    .map-hot:hover{fill:rgba(131,71,174,.12);stroke:rgba(131,71,174,.55)}
+    .map-hot.is-on{fill:rgba(131,71,174,.18);stroke:#8347ae;animation:map-glow 1.8s ease-in-out infinite}
+    .map-hot--er:hover{fill:rgba(155,44,63,.12);stroke:rgba(155,44,63,.55)}
+    .map-hot--er.is-on{fill:rgba(155,44,63,.16);stroke:#9b2c3f}
+    @keyframes map-glow{50%{stroke-opacity:.35}}
+    .map-place{position:absolute;left:.75rem;bottom:.75rem;z-index:3;width:min(19rem,calc(100% - 1.5rem));padding:.85rem .95rem;border-radius:14px 14px 14px 4px;background:#fff;box-shadow:0 2px 10px rgba(32,33,36,.28);color:#3c4043;font-size:.8125rem;line-height:1.45;animation:where-in 220ms cubic-bezier(.23,1,.32,1)}
+    .map-place__head{display:flex;align-items:center;gap:.55rem}
+    .map-place__head .mui-tile{width:2rem;height:2rem;border-radius:10px 10px 10px 3px}
+    .map-place__head .mui-tile svg{width:16px;height:16px}
+    .map-place__head strong{flex:1;font-size:.9375rem;color:#202124}
+    .map-place__close{width:2rem;height:2rem;border:0;border-radius:999px;background:none;font-size:1.25rem;line-height:1;color:#5f6368;cursor:pointer}
+    .map-place__close:hover{background:#f1f3f4}
+    .map-place ul{margin:.5rem 0 0;padding-left:1.1rem;display:grid;gap:.2rem}
+    .map-chips{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.9rem}
+    .map-embed .map-chips{margin:0;padding:.75rem 1rem;background:#fff;border-top:1px solid #d8d8ca}
+    .map-chips__label{font-size:.875rem;font-weight:700;color:#27483d;margin-right:.2rem}
+    .map-chip{display:inline-flex;align-items:center;gap:.35rem;min-height:2.4rem;padding:0 .8rem;border:1px solid #d8d8ca;border-radius:999px;background:#fffaf1;color:#27483d;font:inherit;font-size:.8125rem;font-weight:600;cursor:pointer;transition:background-color 160ms ease,border-color 160ms ease,transform 140ms cubic-bezier(.23,1,.32,1)}
+    .map-chip svg{width:15px;height:15px;color:#8347ae}
+    .map-chip:hover{border-color:#9daf9f;background:#fff}
+    .map-chip:active{transform:scale(.96)}
+    .map-chip[aria-pressed="true"]{background:#27483d;border-color:#27483d;color:#fff}
+    .map-chip[aria-pressed="true"] svg{color:#d8c5e8}
+    @media(prefers-reduced-motion:reduce){.map-hot.is-on{animation:none}.map-place{animation:none}}
+
+    /* What to bring checklist */
+    .bring-list{list-style:none;margin:.75rem 0 0;padding:0;display:grid;gap:.35rem}
+    @media(min-width:640px){.bring-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .bring-item{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;padding:.4rem .75rem;border:1px solid #d8d8ca;border-radius:.8rem;background:#fffaf1;cursor:pointer;transition:background-color 160ms ease,border-color 160ms ease}
+    .bring-item input{width:1.15rem;height:1.15rem;accent-color:#27483d;flex:none}
+    .bring-item:has(input:checked){background:#e7eee4;border-color:#9daf9f}
+    .bring-item:has(input:checked) span{text-decoration:line-through;text-decoration-color:rgba(39,72,61,.5);color:#5c675f}
+    .bring-item:has(input:focus-visible){outline:3px solid #8347ae;outline-offset:2px}
+    .bring-foot{display:flex;align-items:center;gap:1rem;margin:.75rem 0 .5rem}
+    .bring-count{font-weight:700;color:#27483d;font-variant-numeric:tabular-nums}
+    .bring-reset{border:0;background:none;padding:0;color:#8347ae;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+    /* Event actions */
+    .event-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem}
+    .event-cal{display:inline-flex;align-items:center;gap:.35rem;margin-top:.5rem;padding:0;border:0;background:none;color:#27483d;font:inherit;font-size:.875rem;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(39,72,61,.35)}
+    .event-cal:hover{text-decoration-color:currentColor}
   </style>
   <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js" type="text/javascript"></script>
@@ -260,8 +321,9 @@
 .fx-note p{margin:0 auto;max-width:72rem}
 .fx-note .fx-tag{font-weight:700;font-size:.72rem;letter-spacing:.2em;color:#8347ae;margin-right:.6rem}
 .fx-note .fx-tag::after{content:"\2726";margin-left:.6rem;font-size:.62rem;vertical-align:1px}
+.fx-note .fx-link{color:#8347ae;font-weight:700;text-underline-offset:3px;white-space:nowrap}
 .fx-note b{color:#27483d;font-weight:700}
-</style><p><span class="fx-tag">FICTIONAL</span><b>Magnolia Regional Medical Center is not a real hospital.</b> This is a UX design student project by Ashia Ware. For real medical care, contact your provider or call 911.</p></div>
+</style><p><span class="fx-tag">FICTIONAL</span><b>Magnolia Regional Medical Center is not a real hospital.</b> This is a UX design student project by Ashia Ware. For real medical care, contact your provider or call 911. <a class="fx-link" href="case-study.html">How it was designed</a></p></div>
 
   <div class="site-shell" id="site-shell"><a href="#main-content" class="skip-link focus-ring">Skip to main content</a>
    <header class="site-header">
@@ -275,11 +337,11 @@
     <div class="mx-auto flex max-w-7xl items-center gap-4 px-5 py-4 lg:px-8"><a href="#top" class="focus-ring flex min-w-0 items-center gap-3" aria-label="Magnolia Regional Medical Center home"> <span class="h-12 w-12 flex-none" aria-hidden="true"> <img data-template-id="hospital-emblem" class="canva-image magnolia-mark object-contain" width="48" height="48" src="assets/magnolia-logo.webp" alt="" onerror="this.onerror=null;this.src='assets/magnolia-logo.webp'"> </span> <span class="logo-lockup"><span data-template-id="hospital-name-header" class="canva-text logo-name block" style="color: rgb(39, 72, 61); font-weight: 700; font-style: normal;">Magnolia Regional Medical Center</span><span data-template-id="hospital-type-header" class="canva-text logo-type block" style="color: rgb(92, 103, 95); font-weight: 500; font-style: normal;">Compassionate care, close to home</span></span> </a>
      <form id="header-search-form" class="desktop-only ml-auto flex w-full max-w-xs" role="search"><label class="sr-only" for="header-search">Search services or doctors</label> <input id="header-search" class="focus-ring w-full rounded-l-full border border-[#aebbaa] bg-[#fffaf1] px-4 py-2.5 text-sm" type="search" placeholder="Search services or doctors"> <button data-template-id="search-button" class="canva-button focus-ring rounded-r-full px-4" type="submit" aria-label="Search" style="background: rgb(39, 72, 61); color: rgb(255, 255, 255);"><i data-lucide="search" class="h-4 w-4" aria-hidden="true"></i></button>
      </form>
-     <div class="desktop-only flex gap-2"><a href="doctors.html" data-template-id="find-doctor-header" class="canva-button button-base button-soft focus-ring" style="color: rgb(39, 72, 61); font-weight: 700; font-style: normal;">Find a doctor</a> <a data-template-id="appointment-header" class="canva-button button-base button-primary focus-ring" href="#contact" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal;">Request support</a>
+     <div class="desktop-only flex gap-2"><a href="doctors.html" data-template-id="find-doctor-header" class="canva-button button-base button-soft focus-ring" style="color: rgb(39, 72, 61); font-weight: 700; font-style: normal;">Find a doctor</a> <a data-template-id="appointment-header" class="canva-button button-base button-primary focus-ring" href="book.html" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal;"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book appointment</a>
      </div><button id="menu-toggle" class="mobile-toggle focus-ring ml-auto grid h-11 w-11 flex-none place-items-center rounded-full border border-[#aebbaa]" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu"><i data-lucide="menu" class="h-5 w-5" aria-hidden="true"></i></button>
     </div>
     <nav class="desktop-only border-t border-[#d8d8ca]" aria-label="Primary navigation">
-     <div class="mx-auto flex max-w-7xl gap-5 px-5 py-3 lg:px-8"><a class="nav-link focus-ring" href="#top">Home</a><a class="nav-link focus-ring" href="patient-portal.html">Patient portal</a><div class="nav-dropdown" id="find-care-dropdown"><button class="nav-dropdown-trigger nav-link focus-ring" type="button" id="find-care-trigger" aria-expanded="false" aria-controls="find-care-menu">Find care <i data-lucide="chevron-down" class="h-4 w-4" aria-hidden="true"></i></button><div id="find-care-menu" class="nav-dropdown-menu" role="menu" aria-label="Find care" hidden><a role="menuitem" href="emergency-care.html">Emergency care</a><a role="menuitem" href="primary-care.html">Primary care</a><a role="menuitem" href="specialties.html">Specialty care</a><a role="menuitem" href="imaging.html">Diagnostic imaging</a></div></div><div class="nav-dropdown" id="doctors-dropdown"><button class="nav-dropdown-trigger nav-link focus-ring" type="button" id="doctors-trigger" aria-expanded="false" aria-controls="doctors-menu">Doctors <i data-lucide="chevron-down" class="h-4 w-4" aria-hidden="true"></i></button><div id="doctors-menu" class="nav-dropdown-menu nav-dropdown-menu--wide" role="menu" aria-label="Find a doctor" hidden><a role="menuitem" class="nav-dropdown-menu__all" href="doctors.html">All doctors</a><a role="menuitem" href="doctors.html?q=family">Primary care</a><a role="menuitem" href="doctors.html?q=emergency">Emergency medicine</a><a role="menuitem" href="doctors.html?q=cardiology">Cardiology</a><a role="menuitem" href="doctors.html?q=neurology">Neurology</a><a role="menuitem" href="doctors.html?q=oncology">Oncology</a><a role="menuitem" href="doctors.html?q=surgery">General surgery</a><a role="menuitem" href="doctors.html?q=obgyn">Obstetrics &amp; gynecology</a><a role="menuitem" href="doctors.html?q=pediatrics">Pediatrics</a><a role="menuitem" href="doctors.html?q=rehabilitation">Rehabilitation medicine</a><a role="menuitem" href="doctors.html?q=radiology">Diagnostic imaging</a></div></div><a class="nav-link focus-ring" href="#about">About Magnolia</a><a class="nav-link focus-ring" href="#visit">Plan your visit</a><a class="nav-link focus-ring" href="#billing">Billing</a><a class="nav-link focus-ring" href="#contact">Contact</a><a class="nav-link focus-ring" href="sources.html">Sources &amp; notes</a>
+     <div class="mx-auto flex max-w-7xl gap-5 px-5 py-3 lg:px-8"><a class="nav-link focus-ring" href="#top">Home</a><a class="nav-link focus-ring" href="patient-portal.html">Patient portal</a><a class="nav-link focus-ring" href="book.html">Book online</a><div class="nav-dropdown" id="find-care-dropdown"><button class="nav-dropdown-trigger nav-link focus-ring" type="button" id="find-care-trigger" aria-expanded="false" aria-controls="find-care-menu">Find care <i data-lucide="chevron-down" class="h-4 w-4" aria-hidden="true"></i></button><div id="find-care-menu" class="nav-dropdown-menu" role="menu" aria-label="Find care" hidden><a role="menuitem" href="emergency-care.html">Emergency care</a><a role="menuitem" href="primary-care.html">Primary care</a><a role="menuitem" href="specialties.html">Specialty care</a><a role="menuitem" href="imaging.html">Diagnostic imaging</a></div></div><div class="nav-dropdown" id="doctors-dropdown"><button class="nav-dropdown-trigger nav-link focus-ring" type="button" id="doctors-trigger" aria-expanded="false" aria-controls="doctors-menu">Doctors <i data-lucide="chevron-down" class="h-4 w-4" aria-hidden="true"></i></button><div id="doctors-menu" class="nav-dropdown-menu nav-dropdown-menu--wide" role="menu" aria-label="Find a doctor" hidden><a role="menuitem" class="nav-dropdown-menu__all" href="doctors.html">All doctors</a><a role="menuitem" href="doctors.html?q=family">Primary care</a><a role="menuitem" href="doctors.html?q=emergency">Emergency medicine</a><a role="menuitem" href="doctors.html?q=cardiology">Cardiology</a><a role="menuitem" href="doctors.html?q=neurology">Neurology</a><a role="menuitem" href="doctors.html?q=oncology">Oncology</a><a role="menuitem" href="doctors.html?q=surgery">General surgery</a><a role="menuitem" href="doctors.html?q=obgyn">Obstetrics &amp; gynecology</a><a role="menuitem" href="doctors.html?q=pediatrics">Pediatrics</a><a role="menuitem" href="doctors.html?q=rehabilitation">Rehabilitation medicine</a><a role="menuitem" href="doctors.html?q=radiology">Diagnostic imaging</a></div></div><a class="nav-link focus-ring" href="#about">About Magnolia</a><a class="nav-link focus-ring" href="#visit">Plan your visit</a><a class="nav-link focus-ring" href="#billing">Billing</a><a class="nav-link focus-ring" href="#contact">Contact</a><a class="nav-link focus-ring" href="sources.html">Sources &amp; notes</a>
      </div>
     </nav>
     <nav id="mobile-menu" class="mobile-nav border-t border-[#d8d8ca] bg-[#fffaf1] px-5 py-4" aria-label="Mobile navigation">
@@ -289,7 +351,7 @@
       <a class="nav-link focus-ring rounded-lg px-3 py-2.5" href="#top">Home</a><a class="nav-link focus-ring rounded-lg px-3 py-2.5" href="patient-portal.html">Patient portal</a><a class="nav-link focus-ring rounded-lg px-3 py-2.5" href="donate.html">Donate</a><div class="mobile-nav-group" id="find-care-mobile-group"><button class="nav-dropdown-trigger nav-link focus-ring" type="button" id="find-care-mobile-trigger" aria-expanded="false" aria-controls="find-care-mobile-sub">Find care <i data-lucide="chevron-down" class="h-4 w-4" aria-hidden="true"></i></button><div id="find-care-mobile-sub" class="mobile-nav-sub"><a class="nav-link focus-ring rounded-lg px-3 py-2" href="emergency-care.html">Emergency care</a><a class="nav-link focus-ring rounded-lg px-3 py-2" href="primary-care.html">Primary care</a><a class="nav-link focus-ring rounded-lg px-3 py-2" href="specialties.html">Specialty care</a><a class="nav-link focus-ring rounded-lg px-3 py-2" href="imaging.html">Diagnostic imaging</a></div></div><div class="mobile-nav-group" id="doctors-mobile-group"><button class="nav-dropdown-trigger nav-link focus-ring" type="button" id="doctors-mobile-trigger" aria-expanded="false" aria-controls="doctors-mobile-sub">Doctors <i data-lucide="chevron-down" class="h-4 w-4" aria-hidden="true"></i></button><div id="doctors-mobile-sub" class="mobile-nav-sub"><a class="nav-link focus-ring rounded-lg px-3 py-2" href="doctors.html">All doctors</a><a class="nav-link focus-ring rounded-lg px-3 py-2" href="doctors.html?q=family">Primary care</a><a class="nav-link focus-ring rounded-lg px-3 py-2" href="doctors.html?q=emergency">Emergency medicine</a><a class="nav-link focus-ring rounded-lg px-3 py-2" href="doctors.html?q=cardiology">Cardiology</a><a class="nav-link focus-ring rounded-lg px-3 py-2" href="doctors.html?q=neurology">Neurology</a><a class="nav-link focus-ring rounded-lg px-3 py-2" href="doctors.html?q=oncology">Oncology</a><a class="nav-link focus-ring rounded-lg px-3 py-2" href="doctors.html?q=surgery">General surgery</a><a class="nav-link focus-ring rounded-lg px-3 py-2" href="doctors.html?q=obgyn">Obstetrics &amp; gynecology</a><a class="nav-link focus-ring rounded-lg px-3 py-2" href="doctors.html?q=pediatrics">Pediatrics</a><a class="nav-link focus-ring rounded-lg px-3 py-2" href="doctors.html?q=rehabilitation">Rehabilitation medicine</a><a class="nav-link focus-ring rounded-lg px-3 py-2" href="doctors.html?q=radiology">Diagnostic imaging</a></div></div><a class="nav-link focus-ring rounded-lg px-3 py-2.5" href="#about">About Magnolia</a><a class="nav-link focus-ring rounded-lg px-3 py-2.5" href="#visit">Plan your visit</a><a class="nav-link focus-ring rounded-lg px-3 py-2.5" href="#billing">Insurance and billing</a><a class="nav-link focus-ring rounded-lg px-3 py-2.5" href="#contact">Contact</a><a class="nav-link focus-ring rounded-lg px-3 py-2.5" href="sources.html">Sources &amp; notes</a>
      </div>
      <div class="mt-4 grid gap-2 sm:grid-cols-2">
-      <a href="doctors.html" data-template-id="find-doctor-mobile" class="canva-button button-base button-soft focus-ring" style="color: rgb(39, 72, 61); font-weight: 700; font-style: normal;">Find a doctor</a><a data-template-id="appointment-mobile" class="canva-button button-base button-primary focus-ring" href="#contact" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal;">Request support</a>
+      <a href="doctors.html" data-template-id="find-doctor-mobile" class="canva-button button-base button-soft focus-ring" style="color: rgb(39, 72, 61); font-weight: 700; font-style: normal;">Find a doctor</a><a data-template-id="appointment-mobile" class="canva-button button-base button-primary focus-ring" href="book.html" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal;"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book appointment</a>
      </div>
     </nav>
    </header>
@@ -312,7 +374,7 @@
        <h1 id="hero-title" data-template-id="hero-title" class="canva-text t-display mt-5 max-w-3xl" style="color: rgb(39, 72, 61); font-weight: 400; font-style: normal;">Care, nurtured to last.</h1>
        <p data-template-id="hero-copy" class="canva-text t-lead mt-6 max-w-xl" style="color: rgb(48, 61, 55); font-weight: 400; font-style: normal;">Magnolia Regional helps patients and the people who support them find a clear path through hospital and outpatient care.</p>
        <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <a id="hero-find-care-btn" data-template-id="hero-care-paths" class="canva-button button-base button-primary focus-ring" href="#find-care" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal;">Find care <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a><a data-template-id="hero-appointment" class="canva-button button-base button-soft focus-ring" href="#contact" style="color: rgb(39, 72, 61); font-weight: 700; font-style: normal;">Request support</a>
+        <a id="hero-find-care-btn" data-template-id="hero-care-paths" class="canva-button button-base button-primary focus-ring" href="#find-care" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal;">Find care <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a><a data-template-id="hero-appointment" class="canva-button button-base button-soft focus-ring" href="book.html" style="color: rgb(39, 72, 61); font-weight: 700; font-style: normal;"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book an appointment</a>
        </div>
       </div>
       <figure class="relative mx-auto m-0 w-full max-w-lg">
@@ -366,6 +428,7 @@
          <h3 class="t-h3 m-0 mt-4 text-[#27483d]">Emergency care</h3>
          <p class="t-body mb-0 mt-2 text-[#303d37]">Serious injury or sudden illness, any hour. Use the east entrance off Magnolia Grove Way.</p>
          <ul class="care-card__list"><li><i data-lucide="check" class="h-4 w-4" aria-hidden="true"></i>Chest pain and stroke signs</li><li><i data-lucide="check" class="h-4 w-4" aria-hidden="true"></i>Trouble breathing or severe allergic reactions</li><li><i data-lucide="check" class="h-4 w-4" aria-hidden="true"></i>Serious injuries and accidents</li></ul>
+         <p class="er-wait-line" data-er-wait="compact"><span class="mui-live" aria-hidden="true"></span><span>Current wait about <strong data-er-min>--</strong> min</span><small data-er-updated>just now</small></p>
          <a class="care-card__link focus-ring" href="emergency-care.html">Explore emergency care <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
         </div>
        </article>
@@ -400,6 +463,12 @@
         </div>
        </article>
       </div>
+      <dl class="stats" aria-label="Magnolia Regional by the numbers">
+       <div class="stat"><dt>Emergency care</dt><dd><span class="stat__n" data-count="24">24</span><span class="stat__u">/7</span></dd></div>
+       <div class="stat"><dt>Doctors on our team</dt><dd><span class="stat__n" data-count="30">30</span></dd></div>
+       <div class="stat"><dt>Specialty areas</dt><dd><span class="stat__n" data-count="12">12</span></dd></div>
+       <div class="stat"><dt>Languages our doctors speak</dt><dd><span class="stat__n" data-count="18">18</span></dd></div>
+      </dl>
      </div>
     </section>
 
@@ -514,7 +583,7 @@
          <h3 class="fill-ink t-h4 m-0 text-[#27483d]">Living well with diabetes</h3>
          <p class="fill-muted t-small mb-0 mt-1 font-semibold text-[#5c675f]">Wednesday, 6:00 to 7:30 PM</p>
          <p class="fill-muted t-small mb-0 mt-2">Practical tips on meals, medication and checking blood sugar, with a registered nurse. Community Room B.</p>
-         <button class="text-link focus-ring mt-2" type="button" data-request="Class or event sign-up">Save a spot <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></button>
+         <div class="event-actions"><button class="text-link focus-ring mt-2" type="button" data-request="Class or event sign-up">Save a spot <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></button><button type="button" class="event-cal focus-ring" data-add-cal><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Add to calendar</button></div>
         </div>
        </li>
        <li data-reveal="1" class="fill-card path-card flex gap-5 rounded-[2rem_2rem_.5rem_2rem] bg-[#fffaf1]">
@@ -523,7 +592,7 @@
          <h3 class="fill-ink t-h4 m-0 text-[#27483d]">New parent support group</h3>
          <p class="fill-muted t-small mb-0 mt-1 font-semibold text-[#5c675f]">Thursday, 10:00 to 11:30 AM</p>
          <p class="fill-muted t-small mb-0 mt-2">Feeding, sleep and recovery questions answered in a relaxed group. Babies welcome. Family Center, 2nd floor.</p>
-         <button class="text-link focus-ring mt-2" type="button" data-request="Class or event sign-up">Save a spot <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></button>
+         <div class="event-actions"><button class="text-link focus-ring mt-2" type="button" data-request="Class or event sign-up">Save a spot <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></button><button type="button" class="event-cal focus-ring" data-add-cal><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Add to calendar</button></div>
         </div>
        </li>
        <li data-reveal="2" class="fill-card path-card flex gap-5 rounded-[2rem_.5rem_2rem_2rem] bg-[#fffaf1]">
@@ -532,7 +601,7 @@
          <h3 class="fill-ink t-h4 m-0 text-[#27483d]">Free blood pressure checks</h3>
          <p class="fill-muted t-small mb-0 mt-1 font-semibold text-[#5c675f]">Saturday, 9:00 AM to 12:00 PM</p>
          <p class="fill-muted t-small mb-0 mt-2">Drop in for a quick reading and advice from our heart care nurses. No appointment needed. Main lobby.</p>
-         <button class="text-link focus-ring mt-2" type="button" data-request="Class or event sign-up">Ask a question <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></button>
+         <div class="event-actions"><button class="text-link focus-ring mt-2" type="button" data-request="Class or event sign-up">Ask a question <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></button><button type="button" class="event-cal focus-ring" data-add-cal><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Add to calendar</button></div>
         </div>
        </li>
       </ul>
@@ -935,7 +1004,7 @@
          <div class="sm:col-span-2"><dt class="t-small font-bold text-[#5c675f]">Address</dt><dd class="t-body m-0 mt-1">248 Magnolia Grove Way<br>Laurel Springs, GA 30118</dd></div>
          <div><dt class="t-small font-bold text-[#5c675f]">Main line</dt><dd class="m-0"><a class="focus-ring inline-block py-2.5 font-semibold text-[#27483d] underline underline-offset-4" href="tel:+15550147820">(555) 014-7820</a></dd></div>
          <div><dt class="t-small font-bold text-[#5c675f]">Appointments</dt><dd class="m-0"><a class="focus-ring inline-block py-2.5 font-semibold text-[#27483d] underline underline-offset-4" href="tel:+15550147821">(555) 014-7821</a></dd></div>
-         <div class="sm:col-span-2"><dt class="t-small font-bold text-[#5c675f]">Email</dt><dd class="m-0"><a class="focus-ring inline-block py-2.5 break-all font-semibold text-[#27483d] underline underline-offset-4" href="mailto:hello@magnoliaregional.example">hello@magnoliaregional.example</a></dd></div>
+         <div class="sm:col-span-2"><dt class="t-small font-bold text-[#5c675f]">Email</dt><dd class="m-0"><a class="focus-ring inline-block py-2.5 break-all font-semibold text-[#27483d] underline underline-offset-4" href="#contact" data-demo-email aria-haspopup="dialog">care@magnoliaregionalmc.org</a></dd></div>
         </dl>
         <div class="mt-7 border-t border-[#d8d8ca] pt-6">
          <p class="t-h4 m-0 flex items-center gap-2 text-[#27483d]"><i data-lucide="car" class="h-5 w-5 text-[#8347ae]" aria-hidden="true"></i>Parking</p>
@@ -971,7 +1040,10 @@
         </details>
         <details class="accordion-item">
          <summary class="focus-ring flex items-center justify-between gap-4 py-5"><span data-template-id="accordion-stay-title" class="canva-text t-h4" style="color: rgb(39, 72, 61); font-weight: 700; font-style: normal;">What to bring</span><i data-lucide="plus" class="accordion-icon h-5 w-5 flex-none text-[#8347ae]" aria-hidden="true"></i></summary>
-         <p data-template-id="accordion-stay-copy" class="canva-text t-body mt-0 pb-5" style="color: rgb(48, 61, 55); font-weight: 400; font-style: normal;">Bring a photo ID, your insurance card, your appointment details and a current list of medications. For an overnight stay, add comfortable clothes, toiletries and phone chargers. Leave jewelry and valuables at home.</p>
+         <div class="bring pb-5"><p class="t-body mt-0" style="color:#303d37">Tick things off as you pack. Your list is saved on this device.</p>
+          <ul class="bring-list"><li><label class="bring-item"><input type="checkbox" data-bring="id"><span>Photo ID</span></label></li><li><label class="bring-item"><input type="checkbox" data-bring="insurance"><span>Insurance card</span></label></li><li><label class="bring-item"><input type="checkbox" data-bring="details"><span>Appointment details</span></label></li><li><label class="bring-item"><input type="checkbox" data-bring="meds"><span>A current list of medications</span></label></li><li><label class="bring-item"><input type="checkbox" data-bring="clothes"><span>Comfortable clothes (overnight stays)</span></label></li><li><label class="bring-item"><input type="checkbox" data-bring="toiletries"><span>Toiletries (overnight stays)</span></label></li><li><label class="bring-item"><input type="checkbox" data-bring="charger"><span>Phone charger (overnight stays)</span></label></li></ul>
+          <p class="bring-foot"><span class="bring-count" aria-live="polite">0 of 7 packed</span><button type="button" class="bring-reset focus-ring">Clear list</button></p>
+          <p class="t-small m-0" style="color:#5c675f">Leave jewelry and valuables at home.</p></div>
         </details>
         <details class="accordion-item">
          <summary class="focus-ring flex items-center justify-between gap-4 py-5"><span data-template-id="accordion-forms-title" class="canva-text t-h4" style="color: rgb(39, 72, 61); font-weight: 700; font-style: normal;">Patient forms</span><i data-lucide="plus" class="accordion-icon h-5 w-5 flex-none text-[#8347ae]" aria-hidden="true"></i></summary>
@@ -1146,7 +1218,7 @@
       </div>
       <div>
        <h2 id="footer-about" class="footer-heading">About</h2>
-       <ul class="m-0 mt-3 list-none p-0" aria-labelledby="footer-about"><li><a href="#about" class="footer-link focus-ring">About Magnolia</a></li><li><button type="button" data-modal="careers" class="footer-link focus-ring">Careers</button></li><li><button type="button" data-modal="volunteer" class="footer-link focus-ring">Volunteer</button></li><li><button type="button" data-modal="privacy" class="footer-link focus-ring">Privacy</button></li><li><button type="button" data-modal="accessibility" class="footer-link focus-ring">Accessibility</button></li></ul>
+       <ul class="m-0 mt-3 list-none p-0" aria-labelledby="footer-about"><li><a href="#about" class="footer-link focus-ring">About Magnolia</a></li><li><a href="case-study.html" class="footer-link focus-ring">Case study</a></li><li><button type="button" data-modal="careers" class="footer-link focus-ring">Careers</button></li><li><button type="button" data-modal="volunteer" class="footer-link focus-ring">Volunteer</button></li><li><button type="button" data-modal="privacy" class="footer-link focus-ring">Privacy</button></li><li><button type="button" data-modal="accessibility" class="footer-link focus-ring">Accessibility</button></li></ul>
       </div>
      </nav>
     </div>
@@ -1303,7 +1375,8 @@
     // Words that mean "show me doctors", and the doctors' names, so "Reyes" or "heart doctor" opens the directory.
     const DOCTOR_WORDS = ["doctor", "doctors", "dr", "physician", "physicians", "clinician", "clinicians", "provider", "providers"];
     const DOCTOR_NAMES = ["okafor", "halim", "reyes", "haddad", "owusu", "mehta", "marin", "marín", "delgado", "silva",
-      "amara", "grace", "daniel", "leila", "samuel", "arjun", "sofia", "rosa", "mateo"];
+      "amara", "grace", "daniel", "leila", "samuel", "arjun", "sofia", "rosa", "mateo",
+      "brooks", "ethan", "tran", "linh", "vargas", "ernesto", "ríos", "rios", "gabriela", "harper", "danielle", "hale", "richard", "siddiqui", "omar", "chen", "mei", "nwosu", "adaeze", "santos", "ryan", "asante", "kwame", "herrera", "lucía", "lucia", "mokoena", "thandiwe", "wallace", "andre", "mansour", "youssef", "carter", "imani", "cruz", "natalia", "lim", "hannah"];
     const FILLER_WORDS = ["a", "an", "the", "find", "search", "show", "see", "me", "my", "for", "all", "near", "best", "good", "who", "speaks"];
 
     function doctorSearchUrl(query) {
@@ -1641,6 +1714,117 @@
     });
   </script>
 
+
+  <script>
+  // Clickable campus map: each building or lot shows its hours, entrance and parking
+  (() => {
+    const svg = document.getElementById("campus-map"), layer = document.getElementById("map-layer");
+    if (!svg || !layer) return;
+    const NS = "http://www.w3.org/2000/svg";
+    const PLACES = [
+      { id: "hospital", name: "Main hospital", icon: "hospital", shape: ["path", { d: "M372 110H596V262H516V274H452V262H372Z" }],
+        lines: ["Main entrance and lobby: every day, 6:00 AM to 9:00 PM", "Visiting hours: every day, 8:00 AM to 8:00 PM", "Park in the visitor garage; the drop-off loop is right out front"] },
+      { id: "er", name: "Emergency department", icon: "siren", tone: "er", shape: ["path", { d: "M596 150H690V262H596Z" }],
+        lines: ["Open 24 hours, every day. No appointment needed", "Walk-in entrance off Birch St, beside ER parking", "The north Birch St drive is for ambulances only"] },
+      { id: "outpatient", name: "Outpatient Center", icon: "stethoscope", shape: ["rect", { x: 222, y: 192, width: 124, height: 76, rx: 4 }],
+        lines: ["Outpatient clinics: Monday to Friday, 8:00 AM to 5:00 PM", "Enter from Laurel Ave", "Free outpatient parking right outside the door"] },
+      { id: "garden", name: "Magnolia Garden", icon: "flower-2", shape: ["rect", { x: 222, y: 110, width: 124, height: 70, rx: 10 }],
+        lines: ["A quiet healing garden for patients and families", "Open every day, sunrise to sunset", "Step-free paths and shaded benches"] },
+      { id: "garage", name: "Visitor garage", icon: "square-parking", shape: ["rect", { x: 356, y: 292, width: 84, height: 68, rx: 4 }],
+        lines: ["Free visitor parking, open 24 hours", "Elevator straight to the main lobby", "Accessible spaces on level 1"] },
+      { id: "outpatient-lot", name: "Outpatient parking", icon: "square-parking", shape: ["rect", { x: 222, y: 292, width: 124, height: 68, rx: 5 }],
+        lines: ["Free parking for Outpatient Center visits", "Monday to Friday, 7:00 AM to 7:00 PM"] },
+      { id: "accessible", name: "Accessible parking", icon: "accessibility", shape: ["rect", { x: 532, y: 292, width: 62, height: 68, rx: 5 }],
+        lines: ["Van-accessible spaces closest to the main entrance", "Wheelchairs are available just inside the lobby doors"] },
+      { id: "er-lot", name: "ER parking", icon: "square-parking", tone: "er", shape: ["rect", { x: 612, y: 292, width: 124, height: 68, rx: 5 }],
+        lines: ["Free short-term parking beside the ER entrance", "Open 24 hours"] },
+      { id: "bus", name: "Bus stop", icon: "bus", shape: ["rect", { x: 386, y: 398, width: 96, height: 32, rx: 16 }],
+        lines: ["Laurel Springs Transit stops here every 20 minutes", "A short, covered walk to the main entrance"] }
+    ];
+    const frame = svg.parentElement;
+    const group = document.createElementNS(NS, "g"); group.setAttribute("class", "map-hots");
+    PLACES.forEach((pl) => {
+      const el = document.createElementNS(NS, pl.shape[0]);
+      Object.entries(pl.shape[1]).forEach(([k, v]) => el.setAttribute(k, v));
+      el.setAttribute("class", "map-hot" + (pl.tone === "er" ? " map-hot--er" : "")); el.dataset.place = pl.id;
+      const t = document.createElementNS(NS, "title"); t.textContent = pl.name; el.appendChild(t);
+      group.appendChild(el);
+    });
+    layer.appendChild(group);
+    const card = document.createElement("div");
+    card.className = "map-place"; card.setAttribute("role", "status"); card.setAttribute("aria-live", "polite"); card.hidden = true;
+    frame.appendChild(card);
+    const chips = document.createElement("div");
+    chips.className = "map-chips"; chips.setAttribute("role", "group"); chips.setAttribute("aria-label", "Places on the map");
+    chips.innerHTML = '<span class="map-chips__label">Tap a place:</span>' + PLACES.map((pl) => `<button type="button" class="map-chip focus-ring" data-place="${pl.id}" aria-pressed="false"><i data-lucide="${pl.icon}" aria-hidden="true"></i>${pl.name}</button>`).join("");
+    (frame.closest("figure") || frame.parentElement).appendChild(chips);
+    function show(id) {
+      const pl = PLACES.find((x) => x.id === id); if (!pl) return;
+      group.querySelectorAll(".map-hot").forEach((h) => h.classList.toggle("is-on", h.dataset.place === id));
+      chips.querySelectorAll(".map-chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.place === id)));
+      card.hidden = false; card.className = "map-place" + (pl.tone === "er" ? " map-place--er" : "");
+      card.innerHTML = `<div class="map-place__head"><span class="mui-tile${pl.tone === "er" ? " tone-er" : ""}"><i data-lucide="${pl.icon}" aria-hidden="true"></i></span><strong>${pl.name}</strong><button type="button" class="map-place__close focus-ring" aria-label="Close">×</button></div><ul>${pl.lines.map((l) => `<li>${l}</li>`).join("")}</ul>`;
+      card.querySelector(".map-place__close").addEventListener("click", () => { card.hidden = true; group.querySelectorAll(".is-on").forEach((h) => h.classList.remove("is-on")); chips.querySelectorAll(".map-chip").forEach((c) => c.setAttribute("aria-pressed", "false")); });
+      if (window.lucide) lucide.createIcons();
+    }
+    // A drag to pan the map is not a click on a building
+    let down = null;
+    svg.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
+    group.addEventListener("click", (e) => {
+      const hot = e.target.closest(".map-hot"); if (!hot) return;
+      if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+      show(hot.dataset.place);
+    });
+    chips.addEventListener("click", (e) => { const c = e.target.closest(".map-chip"); if (c) show(c.dataset.place); });
+    if (window.lucide) lucide.createIcons();
+  })();
+  </script>
+
+  <script>
+  // Events roll forward to their next date, and each can be added to a calendar
+  (() => {
+    const section = document.getElementById("events"); if (!section) return;
+    const nextOn = (dow, hh, mm) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 2); while (d.getDay() !== dow) d.setDate(d.getDate() + 1); d.setHours(hh, mm); return d; };
+    const pad = (n) => String(n).padStart(2, "0");
+    const stamp = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+    section.querySelectorAll("time[datetime]").forEach((t, i) => {
+      const old = new Date(t.getAttribute("datetime"));
+      let d = nextOn(old.getDay(), old.getHours(), old.getMinutes());
+      if (i > 0) { const prev = new Date(section.querySelectorAll("time[datetime]")[i - 1].getAttribute("datetime")); while (d <= prev) d.setDate(d.getDate() + 7); }
+      t.setAttribute("datetime", `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`);
+      const spans = t.querySelectorAll("span"); if (spans[0]) spans[0].textContent = d.toLocaleDateString("en-US", { month: "short" }); if (spans[1]) spans[1].textContent = d.getDate();
+    });
+    section.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-add-cal]"); if (!b) return;
+      const card = b.closest("article, li, div.fill-card") || b.parentElement.parentElement.parentElement;
+      const t = card.querySelector("time[datetime]"), title = card.querySelector("h3").textContent.trim();
+      const when = card.querySelector("p.font-semibold, .fill-muted"), desc = [...card.querySelectorAll("p")].map((p) => p.textContent.trim()).join(" ");
+      const start = new Date(t.getAttribute("datetime"));
+      const m = (when ? when.textContent : "").match(/to\s+(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+      const end = new Date(start); if (m) { let h = +m[1] % 12 + (m[3].toUpperCase() === "PM" ? 12 : 0); end.setHours(h, +m[2]); } else end.setHours(start.getHours() + 1);
+      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Magnolia Regional (fictional demo)//EN", "BEGIN:VEVENT", `UID:${Date.now()}@magnolia-demo`, `DTSTAMP:${stamp(new Date())}`,
+        `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`, `SUMMARY:${title} (Magnolia Regional demo)`, "LOCATION:Magnolia Regional Medical Center, 248 Magnolia Grove Way, Laurel Springs, GA",
+        `DESCRIPTION:${desc.replace(/[,;]/g, "\\$&")} This is a fictional event from a student design project.`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".ics";
+      document.body.appendChild(a); a.click(); a.remove();
+      const label = b.lastChild; const was = label.textContent; label.textContent = "Added"; setTimeout(() => { label.textContent = was; }, 1800);
+    });
+  })();
+  // What to bring: a checklist that remembers what you have packed (only on this device)
+  (() => {
+    const boxes = [...document.querySelectorAll("[data-bring]")]; if (!boxes.length) return;
+    const count = document.querySelector(".bring-count"), KEY = "magnolia-bring";
+    let saved = []; try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+    const update = () => {
+      const on = boxes.filter((b) => b.checked).map((b) => b.dataset.bring);
+      count.textContent = on.length === boxes.length ? "All packed" : `${on.length} of ${boxes.length} packed`;
+      try { localStorage.setItem(KEY, JSON.stringify(on)); } catch (e) {}
+    };
+    boxes.forEach((b) => { b.checked = saved.includes(b.dataset.bring); b.addEventListener("change", update); });
+    document.querySelector(".bring-reset").addEventListener("click", () => { boxes.forEach((b) => { b.checked = false; }); update(); });
+    update();
+  })();
+  </script>
   <script src="assets/magnolia-ui.js" defer></script>
   <script>
   // "Where should I go?" helper: one tap gives one clear next step, and highlights the matching card
@@ -1654,15 +1838,15 @@
         link: ["emergency-care.html", "What to expect in the ER"] },
       sick: { card: "primary", title: "Book a same-day sick visit",
         text: "Primary care keeps same-day slots for colds, flu, rashes and minor injuries. If things get worse, call 911.",
-        primary: ['<a class="button-base button-primary focus-ring" href="#contact" data-reason="Requesting an appointment">Request a sick visit</a>'],
+        primary: ['<a class="button-base button-primary focus-ring" href="book.html?care=primary">Book a sick visit</a>'],
         link: ["primary-care.html", "About primary care"] },
       checkup: { card: "primary", title: "Start with primary care",
         text: "Your primary care team handles check-ups, vaccines and conditions like diabetes or blood pressure, and refers you to a specialist when you need one.",
-        primary: ['<a class="button-base button-primary focus-ring" href="#contact" data-reason="Requesting an appointment">Request an appointment</a>'],
+        primary: ['<a class="button-base button-primary focus-ring" href="book.html?care=primary">Book an appointment</a>'],
         link: ["primary-care.html", "About primary care"] },
       scan: { card: "imaging", title: "Schedule your imaging",
         text: "Bring the order from your clinician. X-ray is available the same day; ultrasound, CT and MRI are booked ahead.",
-        primary: ['<a class="button-base button-primary focus-ring" href="#contact" data-reason="Requesting an appointment">Request a scan time</a>'],
+        primary: ['<a class="button-base button-primary focus-ring" href="book.html?care=imaging">Book a scan</a>'],
         link: ["imaging.html", "About imaging"] },
       specialist: { card: "specialty", title: "See a specialist",
         text: "Heart, brain, cancer, surgery, maternity, children and rehab teams. Most specialist visits start with a referral from primary care.",

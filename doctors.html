@@ -139,6 +139,18 @@
     .notes-pill:hover{background:var(--mist);border-color:var(--forest)}
     .notes-pill:active{transform:scale(.97)}
     @media print{.notes-pill{display:none}}
+
+    /* Filters */
+    .lang-filter{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;color:var(--forest);font-size:.9375rem}
+    .lang-filter select{min-height:2.75rem;padding:0 2rem 0 .9rem;border:1px solid #9daf9f;border-radius:999px;background:#fff;color:var(--forest);font:inherit;font-weight:600}
+    .clear-filters{min-height:2.75rem;padding:0 .9rem;border:0;background:none;color:var(--plum);font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+    .spec-chips{display:flex;flex-wrap:wrap;gap:.45rem;flex-basis:100%;margin:.25rem 0 .25rem}
+    .spec-chip{display:inline-flex;align-items:center;gap:.4rem;min-height:2.5rem;padding:0 .9rem;border:1px solid var(--line);border-radius:999px;background:var(--ivory);color:var(--forest);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer;transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease,transform 140ms cubic-bezier(.23,1,.32,1)}
+    .spec-chip:hover{border-color:#9daf9f;background:#fff}
+    .spec-chip:active{transform:scale(.96)}
+    .spec-chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+    .spec-chip__n{display:inline-grid;place-items:center;min-width:1.4rem;height:1.4rem;padding:0 .3rem;border-radius:999px;background:var(--mist);color:var(--forest);font-size:.75rem;font-variant-numeric:tabular-nums}
+    .spec-chip[aria-pressed="true"] .spec-chip__n{background:rgba(255,255,255,.2);color:#fff}
   </style>
   <link rel="stylesheet" href="assets/magnolia-ui.css">
 </head>
@@ -148,8 +160,9 @@
 .fx-note p{margin:0 auto;max-width:72rem}
 .fx-note .fx-tag{font-weight:700;font-size:.72rem;letter-spacing:.2em;color:#8347ae;margin-right:.6rem}
 .fx-note .fx-tag::after{content:"\2726";margin-left:.6rem;font-size:.62rem;vertical-align:1px}
+.fx-note .fx-link{color:#8347ae;font-weight:700;text-underline-offset:3px;white-space:nowrap}
 .fx-note b{color:#27483d;font-weight:700}
-</style><p><span class="fx-tag">FICTIONAL</span><b>Magnolia Regional Medical Center is not a real hospital.</b> This is a UX design student project by Ashia Ware. For real medical care, contact your provider or call 911.</p></div>
+</style><p><span class="fx-tag">FICTIONAL</span><b>Magnolia Regional Medical Center is not a real hospital.</b> This is a UX design student project by Ashia Ware. For real medical care, contact your provider or call 911. <a class="fx-link" href="case-study.html">How it was designed</a></p></div>
 
   <a class="skip-link" href="#doctor-list">Skip to doctors</a>
   <div class="emergency-bar"><p>Life-threatening emergency? Call <a href="tel:911">911</a>. Our emergency department is open 24/7.</p></div>
@@ -161,7 +174,7 @@
         <input id="header-search" type="search" name="search" placeholder="Search services or doctors" autocomplete="off">
         <button type="submit" aria-label="Search"><i data-lucide="search" class="h-4 w-4" aria-hidden="true"></i></button>
       </form>
-      <a class="header-cta focus-ring" href="index.html#contact">Request support</a>
+      <a class="header-cta focus-ring" href="book.html"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book appointment</a>
     </div>
     <nav class="site-nav" aria-label="Primary navigation">
       <ul>
@@ -191,7 +204,10 @@
         <input id="doctor-search" type="search" placeholder="Try “heart”, “Spanish” or “Reyes”" autocomplete="off" aria-describedby="result-count">
       </div>
       <label class="toggle"><input id="accepting-only" type="checkbox"> Accepting new patients only</label>
-      <p id="result-count" class="result-count" role="status" aria-live="polite">Showing all 12 doctors</p>
+      <label class="lang-filter"><span>Speaks</span><select id="lang-filter" class="focus-ring"><option value="">Any language</option></select></label>
+      <button type="button" class="clear-filters focus-ring" id="clear-filters">Clear filters</button>
+      <div class="spec-chips" id="spec-chips" role="group" aria-label="Filter by specialty"></div>
+      <p id="result-count" class="result-count" role="status" aria-live="polite">Showing all 30 doctors</p>
     </div>
     <div class="empty" id="doctor-empty" hidden><p>No doctors match that search. Try a different word, or <a href="index.html?reason=Finding%20care%20or%20a%20service#contact">ask us to match you</a>.</p></div>
 
@@ -206,7 +222,37 @@
           <p class="fill-muted">Primary care for adults and children, with a focus on preventive screenings and long-term conditions like diabetes.</p>
           <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Igbo</p>
           <div class="doc-card__actions">
-            <a class="button-primary focus-ring" href="index.html?reason=Requesting%20an%20appointment&amp;doctor=Dr.%20Amara%20Okafor#contact">Request an appointment<span class="sr-only"> with Dr. Amara Okafor</span></a>
+            <a class="button-primary focus-ring" href="book.html?doctor=okafor">Book an appointment<span class="sr-only"> with Dr. Amara Okafor</span></a>
+            <a class="text-link focus-ring" href="primary-care.html">About primary care <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="brooks" data-search="dr. ethan brooks family medicine family medicine primary care general practitioner gp check-up english" data-accepting="true">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1642541724244-83d49288a86b?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Ethan Brooks smiling in glasses and a white coat." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#ece5f2;color:#8347ae">Family medicine</span>
+          <h2 class="fill-ink">Dr. Ethan Brooks</h2>
+          <p class="doc-card__credentials fill-muted">MD &middot; Board certified in Family Medicine</p>
+          <span class="status status--open"><span class="status__dot" aria-hidden="true"></span>Accepting new patients</span>
+          <p class="fill-muted">Sees adults and teens for check-ups, sick visits and long-term conditions, with early-morning appointments for people who work.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="book.html?doctor=brooks">Book an appointment<span class="sr-only"> with Dr. Ethan Brooks</span></a>
+            <a class="text-link focus-ring" href="primary-care.html">About primary care <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="tran" data-search="dr. linh tran family medicine family medicine primary care general practitioner gp check-up english vietnamese" data-accepting="true">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1605176647037-cb9e5e5dc87d?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Linh Tran in round glasses." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#ece5f2;color:#8347ae">Family medicine</span>
+          <h2 class="fill-ink">Dr. Linh Tran</h2>
+          <p class="doc-card__credentials fill-muted">DO &middot; Board certified in Family Medicine</p>
+          <span class="status status--open"><span class="status__dot" aria-hidden="true"></span>Accepting new patients</span>
+          <p class="fill-muted">Cares for whole families, from newborn check-ups to grandparents, with a focus on diabetes and preventive care.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Vietnamese</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="book.html?doctor=tran">Book an appointment<span class="sr-only"> with Dr. Linh Tran</span></a>
             <a class="text-link focus-ring" href="primary-care.html">About primary care <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
           </div>
         </div>
@@ -221,7 +267,37 @@
           <p class="fill-muted">Leads the emergency department team and teaches staff how to care for serious injuries and sudden illness.</p>
           <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Indonesian</p>
           <div class="doc-card__actions">
-            <a class="button-primary focus-ring" href="index.html?reason=Requesting%20an%20appointment&amp;doctor=Dr.%20Grace%20Halim#contact">Request an appointment<span class="sr-only"> with Dr. Grace Halim</span></a>
+            <a class="button-primary focus-ring" href="index.html#find-care">Emergency care info<span class="sr-only"> for Dr. Grace Halim</span></a>
+            <a class="text-link focus-ring" href="index.html#contact">About emergency care <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="vargas" data-search="dr. ernesto vargas emergency medicine emergency medicine emergency er urgent trauma english spanish" data-accepting="true">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1678940805950-73f2127f9d4e?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Ernesto Vargas in glasses with a stethoscope around his neck." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#f4e2e1;color:#9b2c3f">Emergency medicine</span>
+          <h2 class="fill-ink">Dr. Ernesto Vargas</h2>
+          <p class="doc-card__credentials fill-muted">MD &middot; Board certified in Emergency Medicine</p>
+          <span class="status status--open"><span class="status__dot" aria-hidden="true"></span>Accepting new patients</span>
+          <p class="fill-muted">Leads the overnight emergency team and has more than 25 years of experience treating serious injuries and sudden illness.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Spanish</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="index.html#find-care">Emergency care info<span class="sr-only"> for Dr. Ernesto Vargas</span></a>
+            <a class="text-link focus-ring" href="index.html#contact">About emergency care <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="rios" data-search="dr. gabriela ríos emergency medicine emergency medicine emergency er urgent trauma english spanish portuguese" data-accepting="true">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Gabriela Ríos in teal scrubs with her arms crossed." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#f4e2e1;color:#9b2c3f">Emergency medicine</span>
+          <h2 class="fill-ink">Dr. Gabriela Ríos</h2>
+          <p class="doc-card__credentials fill-muted">MD &middot; Board certified in Emergency Medicine</p>
+          <span class="status status--open"><span class="status__dot" aria-hidden="true"></span>Accepting new patients</span>
+          <p class="fill-muted">Treats urgent injuries and illness in the emergency department and trains staff in stroke and heart attack response.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Spanish, Portuguese</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="index.html#find-care">Emergency care info<span class="sr-only"> for Dr. Gabriela Ríos</span></a>
             <a class="text-link focus-ring" href="index.html#contact">About emergency care <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
           </div>
         </div>
@@ -236,7 +312,37 @@
           <p class="fill-muted">Treats high blood pressure, heart rhythm problems and heart failure, and runs the heart health clinic.</p>
           <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Spanish</p>
           <div class="doc-card__actions">
-            <a class="button-primary focus-ring" href="index.html?reason=Requesting%20an%20appointment&amp;doctor=Dr.%20Daniel%20Reyes#contact">Request an appointment<span class="sr-only"> with Dr. Daniel Reyes</span></a>
+            <a class="button-primary focus-ring" href="book.html?doctor=reyes">Book an appointment<span class="sr-only"> with Dr. Daniel Reyes</span></a>
+            <a class="text-link focus-ring" href="specialties.html#heart">About heart and vascular care <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="harper" data-search="dr. danielle harper cardiology cardiology heart cardiac blood pressure vascular english" data-accepting="true">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1699106674693-589465a2aa62?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Danielle Harper in a white blazer with her arms crossed." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#f4e2e1;color:#9b2c3f">Cardiology</span>
+          <h2 class="fill-ink">Dr. Danielle Harper</h2>
+          <p class="doc-card__credentials fill-muted">MD &middot; Board certified in Cardiology</p>
+          <span class="status status--open"><span class="status__dot" aria-hidden="true"></span>Accepting new patients</span>
+          <p class="fill-muted">Focuses on heart health for women, including heart disease prevention and heart care during and after pregnancy.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="book.html?doctor=harper">Book an appointment<span class="sr-only"> with Dr. Danielle Harper</span></a>
+            <a class="text-link focus-ring" href="specialties.html#heart">About heart and vascular care <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="hale" data-search="dr. richard hale cardiology cardiology heart cardiac blood pressure vascular english german" data-accepting="false">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1620928269189-dc4ee9d981c0?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Richard Hale in glasses, a white coat and a tie." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#f4e2e1;color:#9b2c3f">Cardiology</span>
+          <h2 class="fill-ink">Dr. Richard Hale</h2>
+          <p class="doc-card__credentials fill-muted">MD &middot; Board certified in Cardiology and Interventional Cardiology</p>
+          <span class="status status--waitlist"><span class="status__dot" aria-hidden="true"></span>Waitlist for new patients</span>
+          <p class="fill-muted">Performs heart catheter procedures, including stents and valve checks, and follows patients after a heart attack.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, German</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="book.html?doctor=hale">Book an appointment<span class="sr-only"> with Dr. Richard Hale</span></a>
             <a class="text-link focus-ring" href="specialties.html#heart">About heart and vascular care <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
           </div>
         </div>
@@ -251,7 +357,37 @@
           <p class="fill-muted">Cares for patients with migraines, epilepsy and memory changes, and leads stroke follow-up care.</p>
           <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Arabic, French</p>
           <div class="doc-card__actions">
-            <a class="button-primary focus-ring" href="index.html?reason=Requesting%20an%20appointment&amp;doctor=Dr.%20Leila%20Haddad#contact">Request an appointment<span class="sr-only"> with Dr. Leila Haddad</span></a>
+            <a class="button-primary focus-ring" href="book.html?doctor=haddad">Book an appointment<span class="sr-only"> with Dr. Leila Haddad</span></a>
+            <a class="text-link focus-ring" href="specialties.html#neurology">About neurology <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="siddiqui" data-search="dr. omar siddiqui neurology neurology brain stroke migraine headache seizure epilepsy memory english urdu arabic" data-accepting="true">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1712215544003-af10130f8eb3?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Omar Siddiqui in a white coat." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#ece5f2;color:#8347ae">Neurology</span>
+          <h2 class="fill-ink">Dr. Omar Siddiqui</h2>
+          <p class="doc-card__credentials fill-muted">MD &middot; Board certified in Neurology</p>
+          <span class="status status--open"><span class="status__dot" aria-hidden="true"></span>Accepting new patients</span>
+          <p class="fill-muted">Treats epilepsy and sleep-related seizures, and runs the same-week clinic for new headaches and nerve pain.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Urdu, Arabic</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="book.html?doctor=siddiqui">Book an appointment<span class="sr-only"> with Dr. Omar Siddiqui</span></a>
+            <a class="text-link focus-ring" href="specialties.html#neurology">About neurology <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="chen" data-search="dr. mei chen neurology neurology brain stroke migraine headache seizure epilepsy memory english mandarin" data-accepting="true">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1691177418473-8df169e0cbc6?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Mei Chen in scrubs with a stethoscope and her arms crossed." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#ece5f2;color:#8347ae">Neurology</span>
+          <h2 class="fill-ink">Dr. Mei Chen</h2>
+          <p class="doc-card__credentials fill-muted">MD &middot; Board certified in Neurology</p>
+          <span class="status status--open"><span class="status__dot" aria-hidden="true"></span>Accepting new patients</span>
+          <p class="fill-muted">Cares for people with memory loss, Parkinson's disease and movement disorders, and works closely with their families.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Mandarin</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="book.html?doctor=chen">Book an appointment<span class="sr-only"> with Dr. Mei Chen</span></a>
             <a class="text-link focus-ring" href="specialties.html#neurology">About neurology <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
           </div>
         </div>
@@ -266,7 +402,37 @@
           <p class="fill-muted">Leads the cancer care team, with a focus on chemotherapy and helping families understand a new diagnosis.</p>
           <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Twi</p>
           <div class="doc-card__actions">
-            <a class="button-primary focus-ring" href="index.html?reason=Requesting%20an%20appointment&amp;doctor=Dr.%20Samuel%20Owusu#contact">Request an appointment<span class="sr-only"> with Dr. Samuel Owusu</span></a>
+            <a class="button-primary focus-ring" href="book.html?doctor=owusu">Book an appointment<span class="sr-only"> with Dr. Samuel Owusu</span></a>
+            <a class="text-link focus-ring" href="specialties.html#cancer">About cancer care <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="nwosu" data-search="dr. adaeze nwosu oncology oncology cancer chemotherapy tumor english igbo french" data-accepting="true">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1784652952101-5a10c5202270?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Adaeze Nwosu in glasses with her arms crossed." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#ece5f2;color:#8347ae">Oncology</span>
+          <h2 class="fill-ink">Dr. Adaeze Nwosu</h2>
+          <p class="doc-card__credentials fill-muted">MD &middot; Board certified in Medical Oncology</p>
+          <span class="status status--open"><span class="status__dot" aria-hidden="true"></span>Accepting new patients</span>
+          <p class="fill-muted">Treats breast and ovarian cancers and leads the cancer survivorship clinic for life after treatment.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Igbo, French</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="book.html?doctor=nwosu">Book an appointment<span class="sr-only"> with Dr. Adaeze Nwosu</span></a>
+            <a class="text-link focus-ring" href="specialties.html#cancer">About cancer care <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="santos" data-search="dr. ryan santos oncology oncology cancer chemotherapy tumor english tagalog" data-accepting="true">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1622902046580-2b47f47f5471?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Ryan Santos in a white coat with his arms crossed." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#ece5f2;color:#8347ae">Oncology</span>
+          <h2 class="fill-ink">Dr. Ryan Santos</h2>
+          <p class="doc-card__credentials fill-muted">MD &middot; Board certified in Hematology and Medical Oncology</p>
+          <span class="status status--open"><span class="status__dot" aria-hidden="true"></span>Accepting new patients</span>
+          <p class="fill-muted">Treats blood cancers such as leukemia and lymphoma, and coordinates care with the infusion center.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Tagalog</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="book.html?doctor=santos">Book an appointment<span class="sr-only"> with Dr. Ryan Santos</span></a>
             <a class="text-link focus-ring" href="specialties.html#cancer">About cancer care <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
           </div>
         </div>
@@ -281,7 +447,37 @@
           <p class="fill-muted">Performs hernia, gallbladder and same-day procedures, and meets every patient before surgery to plan recovery.</p>
           <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Hindi, Gujarati</p>
           <div class="doc-card__actions">
-            <a class="button-primary focus-ring" href="index.html?reason=Requesting%20an%20appointment&amp;doctor=Dr.%20Arjun%20Mehta#contact">Request an appointment<span class="sr-only"> with Dr. Arjun Mehta</span></a>
+            <a class="button-primary focus-ring" href="book.html?doctor=mehta">Book an appointment<span class="sr-only"> with Dr. Arjun Mehta</span></a>
+            <a class="text-link focus-ring" href="specialties.html#surgery">About surgery <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="asante" data-search="dr. kwame asante general surgery general surgery surgeon hernia gallbladder operation english twi french" data-accepting="true">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1769072610024-5b8a50f05c73?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Kwame Asante in blue scrubs in an operating room." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#e7eee4;color:#27483d">General surgery</span>
+          <h2 class="fill-ink">Dr. Kwame Asante</h2>
+          <p class="doc-card__credentials fill-muted">MD &middot; Board certified in General Surgery</p>
+          <span class="status status--open"><span class="status__dot" aria-hidden="true"></span>Accepting new patients</span>
+          <p class="fill-muted">Performs keyhole surgery for hernias, gallbladder and appendix, so most patients go home the same day.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Twi, French</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="book.html?doctor=asante">Book an appointment<span class="sr-only"> with Dr. Kwame Asante</span></a>
+            <a class="text-link focus-ring" href="specialties.html#surgery">About surgery <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="herrera" data-search="dr. lucía herrera general surgery general surgery surgeon hernia gallbladder operation english spanish" data-accepting="true">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1770134223774-13b735e29201?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Lucía Herrera smiling in navy scrubs and glasses." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#e7eee4;color:#27483d">General surgery</span>
+          <h2 class="fill-ink">Dr. Lucía Herrera</h2>
+          <p class="doc-card__credentials fill-muted">MD &middot; Board certified in General Surgery</p>
+          <span class="status status--open"><span class="status__dot" aria-hidden="true"></span>Accepting new patients</span>
+          <p class="fill-muted">Specializes in breast and thyroid surgery and meets every patient before and after their operation.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Spanish</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="book.html?doctor=herrera">Book an appointment<span class="sr-only"> with Dr. Lucía Herrera</span></a>
             <a class="text-link focus-ring" href="specialties.html#surgery">About surgery <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
           </div>
         </div>
@@ -296,7 +492,37 @@
           <p class="fill-muted">Cares for patients before, during and after pregnancy, and offers routine women's health visits.</p>
           <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Spanish</p>
           <div class="doc-card__actions">
-            <a class="button-primary focus-ring" href="index.html?reason=Requesting%20an%20appointment&amp;doctor=Dr.%20Sofia%20Mar%C3%ADn#contact">Request an appointment<span class="sr-only"> with Dr. Sofia Marín</span></a>
+            <a class="button-primary focus-ring" href="book.html?doctor=marin">Book an appointment<span class="sr-only"> with Dr. Sofia Marín</span></a>
+            <a class="text-link focus-ring" href="specialties.html#maternity">About women's health and maternity <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="mokoena" data-search="dr. thandiwe mokoena obstetrics and gynecology obstetrics gynecology obgyn women maternity pregnancy prenatal birth english zulu" data-accepting="true">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1708491038948-095cf1428875?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Thandiwe Mokoena smiling in a white shirt." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#e7eee4;color:#27483d">Obstetrics and gynecology</span>
+          <h2 class="fill-ink">Dr. Thandiwe Mokoena</h2>
+          <p class="doc-card__credentials fill-muted">MD &middot; Board certified in Obstetrics and Gynecology</p>
+          <span class="status status--open"><span class="status__dot" aria-hidden="true"></span>Accepting new patients</span>
+          <p class="fill-muted">Cares for high-risk pregnancies, including twins and pregnancies with diabetes or high blood pressure.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Zulu</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="book.html?doctor=mokoena">Book an appointment<span class="sr-only"> with Dr. Thandiwe Mokoena</span></a>
+            <a class="text-link focus-ring" href="specialties.html#maternity">About women's health and maternity <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="wallace" data-search="dr. andre wallace obstetrics and gynecology obstetrics gynecology obgyn women maternity pregnancy prenatal birth english" data-accepting="true">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1645736593731-4eef033ac37a?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Andre Wallace in glasses, a suit and a tie." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#e7eee4;color:#27483d">Obstetrics and gynecology</span>
+          <h2 class="fill-ink">Dr. Andre Wallace</h2>
+          <p class="doc-card__credentials fill-muted">MD &middot; Board certified in Obstetrics and Gynecology</p>
+          <span class="status status--open"><span class="status__dot" aria-hidden="true"></span>Accepting new patients</span>
+          <p class="fill-muted">Provides prenatal care, delivers babies and offers minimally invasive surgery for fibroids and endometriosis.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="book.html?doctor=wallace">Book an appointment<span class="sr-only"> with Dr. Andre Wallace</span></a>
             <a class="text-link focus-ring" href="specialties.html#maternity">About women's health and maternity <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
           </div>
         </div>
@@ -311,7 +537,37 @@
           <p class="fill-muted">Sees babies, children and teens for check-ups, vaccines and sick visits, and helps families with development questions.</p>
           <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Spanish</p>
           <div class="doc-card__actions">
-            <a class="button-primary focus-ring" href="index.html?reason=Requesting%20an%20appointment&amp;doctor=Dr.%20Rosa%20Delgado#contact">Request an appointment<span class="sr-only"> with Dr. Rosa Delgado</span></a>
+            <a class="button-primary focus-ring" href="book.html?doctor=delgado">Book an appointment<span class="sr-only"> with Dr. Rosa Delgado</span></a>
+            <a class="text-link focus-ring" href="specialties.html#pediatrics">About pediatrics <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="mansour" data-search="dr. youssef mansour pediatrics pediatrics pediatrician children kids teens baby vaccines english arabic french" data-accepting="true">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1657551856874-d492ef8ecba0?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Youssef Mansour in a white lab coat." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#f7f0e2;color:#27483d">Pediatrics</span>
+          <h2 class="fill-ink">Dr. Youssef Mansour</h2>
+          <p class="doc-card__credentials fill-muted">MD &middot; Board certified in Pediatrics</p>
+          <span class="status status--open"><span class="status__dot" aria-hidden="true"></span>Accepting new patients</span>
+          <p class="fill-muted">Sees babies, children and teens for check-ups and sick visits, and runs the asthma and allergy clinic for kids.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Arabic, French</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="book.html?doctor=mansour">Book an appointment<span class="sr-only"> with Dr. Youssef Mansour</span></a>
+            <a class="text-link focus-ring" href="specialties.html#pediatrics">About pediatrics <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="carter" data-search="dr. imani carter pediatrics pediatrics pediatrician children kids teens baby vaccines english american sign language" data-accepting="true">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1765005204058-10418f5123c5?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Imani Carter smiling." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#f7f0e2;color:#27483d">Pediatrics</span>
+          <h2 class="fill-ink">Dr. Imani Carter</h2>
+          <p class="doc-card__credentials fill-muted">MD &middot; Board certified in Pediatrics</p>
+          <span class="status status--open"><span class="status__dot" aria-hidden="true"></span>Accepting new patients</span>
+          <p class="fill-muted">Cares for newborns and young children, and supports families with feeding, sleep and growth questions.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, American Sign Language</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="book.html?doctor=carter">Book an appointment<span class="sr-only"> with Dr. Imani Carter</span></a>
             <a class="text-link focus-ring" href="specialties.html#pediatrics">About pediatrics <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
           </div>
         </div>
@@ -326,7 +582,37 @@
           <p class="fill-muted">Builds recovery plans after surgery, injury or stroke, working with physical, occupational and speech therapists.</p>
           <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Portuguese</p>
           <div class="doc-card__actions">
-            <a class="button-primary focus-ring" href="index.html?reason=Requesting%20an%20appointment&amp;doctor=Dr.%20Mateo%20Silva#contact">Request an appointment<span class="sr-only"> with Dr. Mateo Silva</span></a>
+            <a class="button-primary focus-ring" href="book.html?doctor=silva">Book an appointment<span class="sr-only"> with Dr. Mateo Silva</span></a>
+            <a class="text-link focus-ring" href="specialties.html#rehabilitation">About rehabilitation <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="cruz" data-search="dr. natalia cruz rehabilitation medicine rehabilitation medicine rehab physical therapy recovery stroke injury english spanish" data-accepting="true">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1754715203698-70c7ad3a879d?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Natalia Cruz smiling in a white coat." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#e7eee4;color:#27483d">Rehabilitation medicine</span>
+          <h2 class="fill-ink">Dr. Natalia Cruz</h2>
+          <p class="doc-card__credentials fill-muted">DO &middot; Board certified in Physical Medicine and Rehabilitation</p>
+          <span class="status status--open"><span class="status__dot" aria-hidden="true"></span>Accepting new patients</span>
+          <p class="fill-muted">Helps people recover from sports injuries and back pain, and leads the outpatient physical therapy team.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Spanish</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="book.html?doctor=cruz">Book an appointment<span class="sr-only"> with Dr. Natalia Cruz</span></a>
+            <a class="text-link focus-ring" href="specialties.html#rehabilitation">About rehabilitation <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="doc-card fill-card" id="lim" data-search="dr. hannah lim rehabilitation medicine rehabilitation medicine rehab physical therapy recovery stroke injury english korean" data-accepting="false">
+        <img class="doc-card__photo" src="https://images.unsplash.com/photo-1686737357932-ae1c50492a9e?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=750&amp;q=75" alt="Portrait of Dr. Hannah Lim with short hair in a white shirt." width="600" height="750" loading="lazy">
+        <div class="doc-card__body">
+          <span class="spec-tag fill-chip" style="background:#e7eee4;color:#27483d">Rehabilitation medicine</span>
+          <h2 class="fill-ink">Dr. Hannah Lim</h2>
+          <p class="doc-card__credentials fill-muted">MD &middot; Board certified in Physical Medicine and Rehabilitation</p>
+          <span class="status status--waitlist"><span class="status__dot" aria-hidden="true"></span>Waitlist for new patients</span>
+          <p class="fill-muted">Builds recovery plans after joint replacement and amputation, working alongside physical and occupational therapists.</p>
+          <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Korean</p>
+          <div class="doc-card__actions">
+            <a class="button-primary focus-ring" href="book.html?doctor=lim">Book an appointment<span class="sr-only"> with Dr. Hannah Lim</span></a>
             <a class="text-link focus-ring" href="specialties.html#rehabilitation">About rehabilitation <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
           </div>
         </div>
@@ -341,7 +627,7 @@
           <p class="fill-muted">Reads X-ray, CT, MRI and mammography results, and works with your care team to explain what a scan shows.</p>
           <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English, Korean</p>
           <div class="doc-card__actions">
-            <a class="button-primary focus-ring" href="index.html?reason=Requesting%20an%20appointment&amp;doctor=Dr.%20Hana%20Kim#contact">Request an appointment<span class="sr-only"> with Dr. Hana Kim</span></a>
+            <a class="button-primary focus-ring" href="book.html?doctor=kim">Book an appointment<span class="sr-only"> with Dr. Hana Kim</span></a>
             <a class="text-link focus-ring" href="imaging.html">About diagnostic imaging <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
           </div>
         </div>
@@ -356,7 +642,7 @@
           <p class="fill-muted">Performs image-guided procedures, including fluoroscopy-guided biopsies and catheter placements.</p>
           <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English</p>
           <div class="doc-card__actions">
-            <a class="button-primary focus-ring" href="index.html?reason=Requesting%20an%20appointment&amp;doctor=Dr.%20Marcus%20Webb#contact">Request an appointment<span class="sr-only"> with Dr. Marcus Webb</span></a>
+            <a class="button-primary focus-ring" href="book.html?doctor=webb">Book an appointment<span class="sr-only"> with Dr. Marcus Webb</span></a>
             <a class="text-link focus-ring" href="imaging.html#xray">About X-ray and fluoroscopy <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
           </div>
         </div>
@@ -371,7 +657,7 @@
           <p class="fill-muted">Reads mammograms and breast MRI, and talks through screening and follow-up results with patients directly.</p>
           <p class="doc-card__langs fill-muted"><strong class="fill-ink">Languages:</strong> English</p>
           <div class="doc-card__actions">
-            <a class="button-primary focus-ring" href="index.html?reason=Requesting%20an%20appointment&amp;doctor=Dr.%20Naomi%20Clarke#contact">Request an appointment<span class="sr-only"> with Dr. Naomi Clarke</span></a>
+            <a class="button-primary focus-ring" href="book.html?doctor=clarke">Book an appointment<span class="sr-only"> with Dr. Naomi Clarke</span></a>
             <a class="text-link focus-ring" href="imaging.html#mri">About MRI and mammography <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
           </div>
         </div>
@@ -381,7 +667,7 @@
 
   <a class="notes-pill" href="sources.html"><i data-lucide="notebook-text" class="h-4 w-4" aria-hidden="true"></i>Sources and notes</a>
   <footer>
-    <p>Magnolia Regional Medical Center concept site · <a href="index.html">Back to the landing page</a> · <a href="emergency-care.html">Emergency care</a> · <a href="specialties.html">Specialty care</a> · <a href="primary-care.html">Primary care</a> · <a href="imaging.html">Diagnostic imaging</a> · <a href="patient-portal.html">Patient portal</a> · <a href="sources.html">Sources and notes</a> · <a href="donate.html">Donate</a></p>
+    <p>Magnolia Regional Medical Center concept site · <a href="index.html">Back to the landing page</a> · <a href="emergency-care.html">Emergency care</a> · <a href="specialties.html">Specialty care</a> · <a href="primary-care.html">Primary care</a> · <a href="imaging.html">Diagnostic imaging</a> · <a href="patient-portal.html">Patient portal</a> · <a href="sources.html">Sources and notes</a> · <a href="case-study.html">Case study</a> · <a href="donate.html">Donate</a></p>
   </footer>
   <script>
     function initDoctorFilter() {
@@ -390,26 +676,58 @@
       const cards = [...document.querySelectorAll("#doctor-list [data-search]")];
       const count = document.getElementById("result-count");
       const empty = document.getElementById("doctor-empty");
-      function apply() {
-        const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const chipBox = document.getElementById("spec-chips");
+      const langSelect = document.getElementById("lang-filter");
+      const plain = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      // Read specialty and languages off each card so the filters always match what is on the page
+      cards.forEach((card) => {
+        card.dataset.spec = card.querySelector(".spec-tag").textContent.trim();
+        const langs = (card.querySelector(".doc-card__langs").textContent.split(":")[1] || "").split(",").map((l) => l.trim()).filter(Boolean);
+        card.dataset.langs = langs.join("|");
+      });
+      const specs = [...new Set(cards.map((c) => c.dataset.spec))];
+      chipBox.innerHTML = ['<button type="button" class="spec-chip focus-ring" aria-pressed="true" data-spec="">All</button>']
+        .concat(specs.map((sp) => `<button type="button" class="spec-chip focus-ring" aria-pressed="false" data-spec="${sp}">${sp} <span class="spec-chip__n">${cards.filter((c) => c.dataset.spec === sp).length}</span></button>`)).join("");
+      const langs = [...new Set(cards.flatMap((c) => c.dataset.langs.split("|")))].filter((l) => l && l !== "English").sort();
+      langSelect.insertAdjacentHTML("beforeend", langs.map((l) => `<option value="${l}">${l}</option>`).join(""));
+      let spec = "";
+      function apply(push) {
+        const words = plain(search.value.trim()).split(/\s+/).filter(Boolean);
+        const lang = langSelect.value;
         const visible = cards.filter((card) => {
-          const keywords = card.dataset.search.split(/\s+/);
-          const matchesWords = words.every((word) => keywords.some((keyword) => keyword.startsWith(word)));
-          const matchesAccepting = !acceptingOnly.checked || card.dataset.accepting === "true";
-          return matchesWords && matchesAccepting;
+          const keywords = plain(card.dataset.search).split(/\s+/);
+          return words.every((w) => keywords.some((k) => k.startsWith(w)))
+            && (!acceptingOnly.checked || card.dataset.accepting === "true")
+            && (!spec || card.dataset.spec === spec)
+            && (!lang || card.dataset.langs.split("|").includes(lang));
         });
         cards.forEach((card) => { card.hidden = !visible.includes(card); });
         empty.hidden = visible.length !== 0;
         count.textContent = visible.length === cards.length ? `Showing all ${cards.length} doctors` : `Showing ${visible.length} of ${cards.length} doctors`;
+        chipBox.querySelectorAll(".spec-chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.spec === spec)));
+        if (push) {
+          const q = new URLSearchParams();
+          if (search.value.trim()) q.set("q", search.value.trim());
+          if (spec) q.set("specialty", spec);
+          if (lang) q.set("language", lang);
+          if (acceptingOnly.checked) q.set("new", "1");
+          history.replaceState(null, "", q.toString() ? "?" + q : location.pathname);
+        }
       }
-      search.addEventListener("input", apply);
-      acceptingOnly.addEventListener("change", apply);
-      // A search from the landing page arrives as ?q=heart
-      const query = new URLSearchParams(window.location.search).get("q");
-      if (query) {
-        search.value = query.slice(0, 80);
-        apply();
-      }
+      search.addEventListener("input", () => apply(true));
+      acceptingOnly.addEventListener("change", () => apply(true));
+      langSelect.addEventListener("change", () => apply(true));
+      chipBox.addEventListener("click", (e) => { const b = e.target.closest(".spec-chip"); if (!b) return; spec = b.dataset.spec; apply(true); });
+      document.getElementById("clear-filters").addEventListener("click", () => {
+        search.value = ""; acceptingOnly.checked = false; langSelect.value = ""; spec = ""; apply(true); search.focus();
+      });
+      // Filters arrive in the URL, e.g. ?q=heart&language=Spanish&specialty=Pediatrics&new=1
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("q")) search.value = params.get("q").slice(0, 80);
+      if (params.get("specialty") && specs.includes(params.get("specialty"))) spec = params.get("specialty");
+      if (params.get("language") && langs.includes(params.get("language"))) langSelect.value = params.get("language");
+      if (params.get("new") === "1") acceptingOnly.checked = true;
+      apply(false);
     }
     document.addEventListener("DOMContentLoaded", () => {
       if (window.lucide) lucide.createIcons(); else console.error("Lucide icons failed to load");
@@ -417,7 +735,7 @@
       function initHeaderSearch() {
         var DOCTOR_WORDS = ["doctor", "doctors", "dr", "physician", "physicians", "clinician", "clinicians", "provider", "providers"];
         var DOCTOR_NAMES = ["okafor", "halim", "reyes", "haddad", "owusu", "mehta", "marin", "mar\u00edn", "delgado", "silva",
-          "amara", "grace", "daniel", "leila", "samuel", "arjun", "sofia", "rosa", "mateo"];
+          "amara", "grace", "daniel", "leila", "samuel", "arjun", "sofia", "rosa", "mateo", "brooks", "ethan", "tran", "linh", "vargas", "ernesto", "ríos", "rios", "gabriela", "harper", "danielle", "hale", "richard", "siddiqui", "omar", "chen", "mei", "nwosu", "adaeze", "santos", "ryan", "asante", "kwame", "herrera", "lucía", "lucia", "mokoena", "thandiwe", "wallace", "andre", "mansour", "youssef", "carter", "imani", "cruz", "natalia", "lim", "hannah"];
         var FILLER_WORDS = ["a", "an", "the", "find", "search", "show", "see", "me", "my", "for", "all", "near", "best", "good", "who", "speaks"];
         function doctorSearchUrl(query) {
           var words = query.trim().toLowerCase().replace(/\./g, "").split(/\s+/).filter(Boolean);

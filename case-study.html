@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case study · Magnolia Regional</title>
+  <meta name="description" content="How Ashia Ware designed Magnolia Regional Medical Center, a fictional hospital website: the problem, the brand, key decisions and 43 rounds of feedback.">
+  <meta name="theme-color" content="#18352d">
+  <link rel="icon" type="image/webp" href="assets/magnolia-logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root{
+      --forest:#27483d;--deep:#18352d;--sage:#aebbaa;--mist:#e7eee4;--ivory:#fffaf1;--cream:#f7f0e2;--blush:#f4e2e1;--lav:#ece5f2;--plum:#8347ae;--ink:#303d37;--muted:#5c675f;--line:#d8d8ca;--danger:#9b2c3f;
+      --font-display:"DM Serif Display",Georgia,serif;--font-body:"Work Sans",system-ui,sans-serif;
+      --ease-out:cubic-bezier(.23,1,.32,1);--dur:220ms;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--font-body);font-size:1rem;line-height:1.65}
+    a{color:var(--forest);text-underline-offset:4px}
+    :focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:.375rem}
+    .skip-link{position:fixed;left:1rem;top:-5rem;z-index:10;background:var(--deep);color:#fff;padding:.75rem 1rem;border-radius:.5rem}
+    .skip-link:focus{top:1rem}
+    .h-4{width:1rem;height:1rem}.h-5{width:1.25rem;height:1.25rem}
+
+    .emergency-bar{background:var(--deep);color:var(--ivory);font-size:.875rem;font-weight:500}
+    .emergency-bar p{max-width:72rem;margin:0 auto;padding:.5rem 1.25rem}
+    .emergency-bar a{color:var(--ivory);font-weight:700}
+    .site-bar{position:sticky;top:0;z-index:5;background:rgba(255,250,241,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .site-bar__inner{max-width:72rem;margin:0 auto;padding:.85rem 1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1rem}
+    .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--forest);font-weight:700;font-size:.95rem;line-height:1.2}
+    .brand img{width:2.75rem;height:2.75rem;border-radius:.75rem;object-fit:cover}
+    .header-cta{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 1.25rem;border-radius:999px;background:var(--forest);color:#fff;font-weight:700;font-size:.9rem;text-decoration:none;white-space:nowrap;transition:background-color var(--dur) ease,transform 160ms var(--ease-out)}
+    .header-cta:hover{background:var(--deep);transform:translateY(-1px)}
+    .header-cta:active{transform:scale(.97)}
+    .header-search{display:flex;flex:1 1 14rem;min-width:0;max-width:26rem}
+    .header-search label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .header-search input{flex:1;min-width:0;min-height:2.75rem;padding:0 1rem;border:1px solid #9daf9f;border-right:0;border-radius:999px 0 0 999px;background:#fff;font:inherit;font-size:.9rem;color:var(--ink)}
+    .header-search input::placeholder{color:var(--muted);opacity:1}
+    .header-search input:hover{border-color:var(--forest)}
+    .header-search input:focus-visible{outline:none;border-color:var(--plum);box-shadow:0 0 0 3px rgba(131,71,174,.3)}
+    .header-search button{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:2.75rem;width:2.75rem;border:1px solid var(--forest);border-radius:0 999px 999px 0;background:var(--forest);color:#fff;cursor:pointer;transition:background-color var(--dur) ease}
+    .header-search button:hover{background:var(--deep)}
+    @media(max-width:640px){.header-search{order:3;flex-basis:100%;max-width:none}}
+    .site-nav{border-top:1px solid var(--line);background:var(--ivory)}
+    .site-nav ul{max-width:72rem;margin:0 auto;padding:.65rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem;list-style:none}
+    .site-nav a{display:inline-flex;align-items:center;min-height:2.5rem;padding:0 .9rem;border-radius:999px;font-weight:600;font-size:.875rem;text-decoration:none;color:var(--forest);border:1px solid transparent;transition:background-color var(--dur) ease,border-color var(--dur) ease}
+    .site-nav a:hover{background:var(--mist)}
+    .site-nav a[aria-current="page"]{background:var(--forest);color:#fff}
+    @media(max-width:560px){.site-nav ul{gap:.4rem}.site-nav a{font-size:.8125rem;padding:0 .75rem}}
+
+    .hero{max-width:72rem;margin:0 auto;padding:3.5rem 1.25rem 2rem}
+    h1,h2{font-family:var(--font-display);font-weight:400;color:var(--forest);margin:0}
+    h1{font-size:clamp(2.5rem,1.6rem + 3.4vw,4rem);line-height:1.05;letter-spacing:-.02em}
+    .lead{max-width:44rem;margin:1.25rem 0 0;font-size:1.125rem;line-height:1.7}
+    .note{display:flex;gap:.75rem;max-width:44rem;margin-top:1.5rem;padding:1rem 1.25rem;border-radius:1.25rem 1.25rem 1.25rem .375rem;background:var(--lav)}
+    .note p{margin:0}
+    .pill{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.25rem;padding:.35rem .85rem;border-radius:999px;background:var(--cream);border:1px solid var(--line);font-size:.875rem;font-weight:600;color:var(--forest)}
+
+    .chips{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+    .chips h2{font-family:var(--font-body);font-size:.875rem;font-weight:700;color:var(--muted)}
+    .chips ul{list-style:none;margin:.6rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+    .chip{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:0 1rem;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:.9375rem;text-decoration:none;color:var(--forest);transition:background-color var(--dur) ease,border-color var(--dur) ease}
+    .chip:hover{background:var(--mist);border-color:var(--forest)}
+
+    .grid{max-width:72rem;margin:0 auto;padding:2.5rem 1.25rem 5rem;display:grid;gap:1.5rem}
+    @media(min-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .spec-card{scroll-margin-top:6.5rem;display:flex;flex-direction:column;padding:.85rem;border:1px solid var(--line);border-radius:2rem 2rem 2rem .5rem;background:var(--ivory)}
+    .spec-card:nth-child(even){border-radius:2rem 2rem .5rem 2rem}
+    .spec-card:target{border-color:var(--plum);box-shadow:0 0 0 3px rgba(131,71,174,.25)}
+    .spec-card__photo{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:1.4rem 1.4rem 1.4rem .375rem;background:var(--cream)}
+    .spec-card__body{display:flex;flex-direction:column;flex:1;padding:0 .85rem .85rem}
+    .spec-card__icon{display:grid;place-items:center;width:3rem;height:3rem;border-radius:999px;margin-top:-1.5rem;position:relative;box-shadow:0 0 0 4px var(--ivory)}
+    .spec-card h2{font-size:clamp(1.6rem,1.3rem + 1vw,2rem);line-height:1.15;margin-top:1rem}
+    .spec-card p{margin:.6rem 0 0}
+    .spec-card h3{margin:1.25rem 0 0;font-size:1rem;font-weight:700;color:var(--forest)}
+    .spec-card ul{margin:.5rem 0 0;padding-left:1.2rem}
+    .spec-card li+li{margin-top:.2rem}
+    .spec-card__start{padding-top:1rem;margin-top:1.25rem!important;border-top:1px solid var(--line);font-size:.9375rem}
+    .button-primary{align-self:flex-start;display:inline-flex;align-items:center;gap:.5rem;min-height:2.85rem;margin-top:auto;padding:.72rem 1.25rem;border-radius:999px;background:var(--forest);color:#fff;font-weight:700;font-size:.9375rem;text-decoration:none;transition:background-color var(--dur) ease,transform 160ms var(--ease-out)}
+    .spec-card__start+.button-primary{margin-top:1.25rem}
+    .text-link{align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;margin-top:.35rem;color:var(--plum);font-weight:700;text-decoration:underline;text-underline-offset:5px}
+    .text-link:hover{text-decoration-thickness:2px}
+    .fill-card:has(:focus-visible) .text-link{color:var(--blush)}
+    @media(hover:hover){.fill-card:hover .text-link{color:var(--blush)}}
+    .button-primary:hover{background:var(--deep);transform:translateY(-1px)}
+    .button-primary:active{transform:scale(.97)}
+
+    /* Same green fill as the landing page cards */
+    .fill-card{position:relative;isolation:isolate;overflow:hidden;transition:transform var(--dur) var(--ease-out),box-shadow var(--dur) ease}
+    .fill-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(165deg,var(--forest),var(--deep));clip-path:inset(100% 0 0 0);transition:clip-path 480ms var(--ease-out)}
+    .fill-card .fill-ink,.fill-card .fill-muted,.fill-card .fill-chip{transition:color 280ms ease,background-color 280ms ease}
+    .fill-card:has(:focus-visible):before{clip-path:inset(0)}
+    .fill-card:has(:focus-visible) .fill-ink{color:var(--ivory)!important}
+    .fill-card:has(:focus-visible) .fill-muted{color:var(--mist)!important}
+    .fill-card:has(:focus-visible) .fill-chip{background:rgba(255,250,241,.14)!important;color:var(--ivory)!important}
+    .fill-card:has(:focus-visible) .button-primary{background:var(--ivory);color:var(--forest)}
+    .fill-card .focus-ring:focus-visible{outline-color:var(--blush)}
+    @media(hover:hover){
+      .fill-card:hover{transform:translateY(-3px);box-shadow:0 18px 35px rgba(39,72,61,.12)}
+      .fill-card:hover:before{clip-path:inset(0)}
+      .fill-card:hover .fill-ink{color:var(--ivory)!important}
+      .fill-card:hover .fill-muted{color:var(--mist)!important}
+      .fill-card:hover .fill-chip{background:rgba(255,250,241,.14)!important;color:var(--ivory)!important}
+      .fill-card:hover .button-primary{background:var(--ivory);color:var(--forest)}
+    }
+
+    footer{background:var(--deep);color:var(--mist);padding:2rem 1.25rem}
+    footer p{max-width:72rem;margin:0 auto;font-size:.9rem}
+    footer a{color:var(--ivory)}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before{transition:none!important}.fill-card:hover{transform:none}}
+  
+    @media(max-width:400px){
+      .site-bar__inner{padding:.75rem 1rem;gap:.5rem}
+      .brand{font-size:.85rem;gap:.55rem}
+      .brand img{width:2.4rem;height:2.4rem}
+      .header-cta{padding:0 .9rem;font-size:.85rem}
+    }
+      .notes-pill{position:fixed;left:1rem;bottom:1rem;z-index:30;display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:0 1rem;border:1px solid #9daf9f;border-radius:999px;background:var(--ivory);color:var(--forest);font-weight:700;font-size:.875rem;text-decoration:none;box-shadow:0 10px 24px -12px rgba(24,53,45,.55);transition:background-color var(--dur) ease,border-color var(--dur) ease}
+    .notes-pill:hover{background:var(--mist);border-color:var(--forest)}
+    .notes-pill:active{transform:scale(.97)}
+    @media print{.notes-pill{display:none}}
+
+    /* Case study */
+    .cs-eyebrow{margin:0 0 .75rem;font-size:.8125rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--plum)}
+    .cs-stats{max-width:72rem;margin:0 auto;padding:0 1.25rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+    @media(min-width:760px){.cs-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .cs-stats div{display:flex;flex-direction:column-reverse;gap:.3rem;padding:1.4rem 1rem 1.4rem 0}
+    .cs-stats dt{font-size:.9375rem;font-weight:600;color:var(--muted)}
+    .cs-stats dd{margin:0;font-family:var(--font-display);font-size:clamp(2.5rem,2rem + 2vw,3.5rem);line-height:1;color:var(--forest);font-variant-numeric:tabular-nums}
+    .cs-section{max-width:72rem;margin:0 auto;padding:3rem 1.25rem 0}
+    .cs-section h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.9rem,1.5rem + 1.5vw,2.6rem);line-height:1.1;color:var(--forest);margin:0}
+    .cs-section > p{max-width:44rem;font-size:1.0625rem;line-height:1.7}
+    .cs-needs{list-style:none;margin:1.5rem 0;padding:0;display:grid;gap:.75rem}
+    @media(min-width:860px){.cs-needs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .cs-needs li{display:flex;gap:.9rem;align-items:flex-start;padding:1.1rem;border:1px solid var(--line);border-radius:1.25rem 1.25rem 1.25rem .4rem;background:#fff}
+    .cs-needs p{margin:.2rem 0 0;color:var(--muted);font-size:.9375rem}
+    .cs-split{display:grid;gap:2rem;margin-top:1.25rem}
+    @media(min-width:900px){.cs-split{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}}
+    .cs-split p{font-size:1.0625rem;line-height:1.7;margin:0 0 1rem}
+    .swatches{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+    @media(min-width:560px){.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .swatch{display:grid;gap:.15rem}
+    .swatch__chip{display:block;aspect-ratio:4/3;border-radius:1rem 1rem 1rem .3rem;border:1px solid rgba(0,0,0,.08);margin-bottom:.35rem;transition:transform 220ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+    @media(hover:hover) and (pointer:fine){.swatch:hover .swatch__chip{transform:translateY(-3px) rotate(-1.5deg)}}
+    .swatch__name{font-weight:700;color:var(--forest)}
+    .swatch__hex{font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
+    .swatch__use{font-size:.8125rem;color:var(--ink)}
+    .cs-cards{display:grid;gap:1rem;margin-top:1.5rem}
+    @media(min-width:700px){.cs-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(min-width:1100px){.cs-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .cs-card{padding:1.25rem;border:1px solid var(--line);border-radius:1.5rem 1.5rem 1.5rem .45rem;background:#fff}
+    .cs-card h3{font-family:var(--font-display);font-weight:400;font-size:1.35rem;color:var(--forest);margin:1rem 0 .4rem}
+    .cs-card p{margin:0;color:var(--ink);font-size:.9375rem;line-height:1.55}
+    .phase-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.25rem 0}
+    .phase-chip{display:inline-flex;align-items:center;gap:.45rem;min-height:2.6rem;padding:0 .95rem;border:1px solid var(--line);border-radius:999px;background:var(--ivory);color:var(--forest);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer;transition:background-color 160ms ease,border-color 160ms ease,transform 140ms cubic-bezier(.23,1,.32,1)}
+    .phase-chip span{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+    .phase-chip:hover{border-color:#9daf9f;background:#fff}
+    .phase-chip:active{transform:scale(.96)}
+    .phase-chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+    .phase-chip[aria-pressed="true"] span{color:var(--mist)}
+    .rounds{list-style:none;margin:0;padding:0 0 0 1.1rem;position:relative;display:grid;gap:.5rem}
+    .rounds::before{content:"";position:absolute;left:.35rem;top:.5rem;bottom:.5rem;width:2px;border-radius:2px;background:linear-gradient(var(--sage),var(--blush))}
+    .round{position:relative}
+    .round::before{content:"";position:absolute;left:-1.05rem;top:1.15rem;width:.7rem;height:.7rem;border-radius:999px;background:var(--ivory);border:2px solid var(--sage)}
+    .round[hidden]{display:none}
+    .round details{border:1px solid var(--line);border-radius:1rem 1rem 1rem .3rem;background:#fff;transition:border-color 160ms ease}
+    .round details[open]{border-color:#9daf9f}
+    .round summary{display:flex;align-items:baseline;gap:.8rem;padding:.85rem 1rem;cursor:pointer;list-style:none}
+    .round summary::-webkit-details-marker{display:none}
+    .round summary::after{content:"+";margin-left:auto;color:var(--plum);font-weight:700;transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+    .round details[open] summary::after{transform:rotate(45deg)}
+    .round__n{flex:none;font-family:var(--font-display);font-size:1.2rem;color:var(--plum);font-variant-numeric:tabular-nums}
+    .round__t{font-weight:600;color:var(--forest)}
+    .round__body{padding:0 1rem 1rem 3.1rem;font-size:.9375rem;line-height:1.6}
+    .round__body p{margin:.4rem 0 0}
+    .round--latest details{border-color:var(--plum);background:linear-gradient(180deg,#f8f3fc,#fff)}
+    .round--latest::before{background:var(--plum);border-color:var(--plum)}
+    .cs-list{max-width:46rem;padding-left:1.2rem;display:grid;gap:.5rem;font-size:1.0625rem;line-height:1.6}
+    .cs-cta{margin:2rem 0 4rem}
+    @media(prefers-reduced-motion:reduce){.swatch__chip,.phase-chip,.round summary::after{transition:none}}
+  </style>
+  <link rel="stylesheet" href="assets/magnolia-ui.css">
+</head>
+<body>
+<div class="fx-note" role="note" aria-label="Fictional site notice"><style>
+.fx-note{background:#ece5f2;color:#303d37;font:500 .8125rem/1.45 "Work Sans",system-ui,sans-serif;text-align:center;padding:.6rem max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid rgba(131,71,174,.28)}
+.fx-note p{margin:0 auto;max-width:72rem}
+.fx-note .fx-tag{font-weight:700;font-size:.72rem;letter-spacing:.2em;color:#8347ae;margin-right:.6rem}
+.fx-note .fx-tag::after{content:"\2726";margin-left:.6rem;font-size:.62rem;vertical-align:1px}
+.fx-note .fx-link{color:#8347ae;font-weight:700;text-underline-offset:3px;white-space:nowrap}
+.fx-note b{color:#27483d;font-weight:700}
+</style><p><span class="fx-tag">FICTIONAL</span><b>Magnolia Regional Medical Center is not a real hospital.</b> This is a UX design student project by Ashia Ware. For real medical care, contact your provider or call 911. <a class="fx-link" href="case-study.html">How it was designed</a></p></div>
+
+  <a class="skip-link" href="#specialty-list">Skip to specialties</a>
+  <div class="emergency-bar"><p>Life-threatening emergency? Call <a href="tel:911">911</a>. Our emergency department is open 24/7.</p></div>
+  <header class="site-bar">
+    <div class="site-bar__inner">
+      <a class="brand" href="index.html"><img src="assets/magnolia-logo.webp" alt="" width="44" height="44">Magnolia Regional<br>Medical Center</a>
+      <form id="header-search-form" class="header-search" role="search" action="index.html" method="get">
+        <label for="header-search">Search services or doctors</label>
+        <input id="header-search" type="search" name="search" placeholder="Search services or doctors" autocomplete="off">
+        <button type="submit" aria-label="Search"><i data-lucide="search" class="h-4 w-4" aria-hidden="true"></i></button>
+      </form>
+      <a class="header-cta focus-ring" href="book.html"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book appointment</a>
+    </div>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="emergency-care.html">Emergency care</a></li>
+        <li><a href="primary-care.html">Primary care</a></li>
+        <li><a href="specialties.html">Specialty care</a></li>
+        <li><a href="imaging.html">Diagnostic imaging</a></li>
+        <li><a href="doctors.html">Find a doctor</a></li>
+        <li><a href="patient-portal.html">Patient portal</a></li>
+        <li><a href="sources.html">Sources &amp; notes</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="cs-eyebrow">Case study · Web Graphics II (CIST 2531)</p>
+      <h1 id="page-title">How I designed Magnolia Regional</h1>
+      <p class="lead">A fictional regional hospital in Laurel Springs, Georgia, designed by Ashia Ware. It started as a one-page Canva landing page and grew, over 43 rounds of feedback, into a ten-page site with a working patient portal preview.</p>
+    </section>
+
+    <dl class="cs-stats">
+      <div><dt>Design rounds</dt><dd data-count="43">43</dd></div>
+      <div><dt>Pages</dt><dd data-count="10">10</dd></div>
+      <div><dt>Sample doctors</dt><dd data-count="30">30</dd></div>
+      <div><dt>Contrast standard</dt><dd>AA</dd></div>
+    </dl>
+
+    <section class="cs-section" aria-labelledby="problem-title">
+      <span class="mui-sprig" aria-hidden="true"></span>
+      <h2 id="problem-title">The problem</h2>
+      <p>Hospital websites are often cold and hard to scan, and people usually visit them when they are stressed, sick, or caring for someone else. They need three things fast:</p>
+      <ol class="cs-needs">
+        <li><span class="mui-tile tone-er"><i data-lucide="siren" aria-hidden="true"></i></span><div><strong>What to do in an emergency</strong><p>Shown first, on every page.</p></div></li>
+        <li><span class="mui-tile tone-care"><i data-lucide="stethoscope" aria-hidden="true"></i></span><div><strong>How to find the right care or doctor</strong><p>Clear paths instead of long lists.</p></div></li>
+        <li><span class="mui-tile tone-bill"><i data-lucide="map-pin" aria-hidden="true"></i></span><div><strong>The practical details</strong><p>Where to go, when it's open, how to pay and how to get in touch.</p></div></li>
+      </ol>
+      <p>The goal was a site that answers those questions quickly while feeling warm and human instead of clinical.</p>
+    </section>
+
+    <section class="cs-section" aria-labelledby="brand-title">
+      <span class="mui-sprig" aria-hidden="true"></span>
+      <h2 id="brand-title">A magnolia brand</h2>
+      <div class="cs-split">
+        <div>
+          <p>The southern magnolia is an iconic tree of the American South, including Georgia, so the name and logo feel local. Magnolias are long-lived and bloom year after year, which supports the tagline <em>"Care, nurtured to last."</em> A flower is softer and more personal than the crosses and hearts most hospital logos use.</p>
+          <p>Every colour comes from the magnolia itself, which sets the site apart from the usual hospital blue. Deep rose is saved for emergencies, so urgent information always stands out, and every text colour meets WCAG AA contrast.</p>
+        </div>
+        <ul class="swatches" aria-label="Brand palette"><li class="swatch"><span class="swatch__chip" style="background:#27483d"></span><span class="swatch__name">Forest</span><span class="swatch__hex">#27483D</span><span class="swatch__use">Leaves, text and buttons</span></li><li class="swatch"><span class="swatch__chip" style="background:#fffaf1"></span><span class="swatch__name">Ivory</span><span class="swatch__hex">#FFFAF1</span><span class="swatch__use">Blooms and page background</span></li><li class="swatch"><span class="swatch__chip" style="background:#f4e2e1"></span><span class="swatch__name">Blush</span><span class="swatch__hex">#F4E2E1</span><span class="swatch__use">Petals and soft panels</span></li><li class="swatch"><span class="swatch__chip" style="background:#e7eee4"></span><span class="swatch__name">Mint</span><span class="swatch__hex">#E7EEE4</span><span class="swatch__use">New growth and calm fills</span></li><li class="swatch"><span class="swatch__chip" style="background:#8347ae"></span><span class="swatch__name">Plum</span><span class="swatch__hex">#8347AE</span><span class="swatch__use">Buds and links</span></li><li class="swatch"><span class="swatch__chip" style="background:#9b2c3f"></span><span class="swatch__name">Deep rose</span><span class="swatch__hex">#9B2C3F</span><span class="swatch__use">Emergencies only</span></li></ul>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="decisions-title">
+      <span class="mui-sprig" aria-hidden="true"></span>
+      <h2 id="decisions-title">Key decisions</h2>
+      <div class="cs-cards">
+        <article class="cs-card mui-lift"><span class="mui-tile tone-er"><i data-lucide="siren" aria-hidden="true"></i></span><h3>Emergency care first</h3><p>A dark emergency bar on every page, a full Emergency care page with a live wait estimate, and the ER entrance marked on the campus map.</p></article>
+        <article class="cs-card mui-lift"><span class="mui-tile tone-care"><i data-lucide="compass" aria-hidden="true"></i></span><h3>Clear paths</h3><p>Four ways into care, a "Where should I go?" helper, and one clear next step on every service and doctor card.</p></article>
+        <article class="cs-card mui-lift"><span class="mui-tile tone-msg"><i data-lucide="laptop" aria-hidden="true"></i></span><h3>A portal that feels real</h3><p>Three sample accounts (an adult, a parent and a teen), a full-screen dashboard, secure messages, a scheduling wizard and dark mode.</p></article>
+        <article class="cs-card mui-lift"><span class="mui-tile tone-res"><i data-lucide="accessibility" aria-hidden="true"></i></span><h3>Accessible by default</h3><p>Skip links, visible focus, 44px tap targets, keyboard-friendly map and menus, status never shown by colour alone, and reduced-motion support.</p></article>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="timeline-title">
+      <span class="mui-sprig" aria-hidden="true"></span>
+      <h2 id="timeline-title">43 rounds of feedback</h2>
+      <p>Each round started with what was found in a review and ended with what changed. Pick a phase, then open any round.</p>
+      <div class="phase-chips" role="group" aria-label="Filter rounds by phase"><button type="button" class="phase-chip focus-ring" aria-pressed="true" data-phase="">All rounds</button><button type="button" class="phase-chip focus-ring" aria-pressed="false" data-phase="foundations">Foundations <span>1–11</span></button><button type="button" class="phase-chip focus-ring" aria-pressed="false" data-phase="campus">Campus and content <span>12–22</span></button><button type="button" class="phase-chip focus-ring" aria-pressed="false" data-phase="feedback">Feedback and structure <span>23–35</span></button><button type="button" class="phase-chip focus-ring" aria-pressed="false" data-phase="app">A real-feeling portal <span>36–43</span></button></div>
+      <ol class="rounds" id="rounds">
+        <li class="round" data-phase="foundations"><details><summary><span class="round__n">01</span><span class="round__t">First review of the Canva version</span></summary><div class="round__body"><p><strong>Found:</strong> duplicate page sections and IDs, a contact form that asked how to reply but had nowhere to enter a phone or email, flat type sizes, mismatched card labels, too many &quot;coming soon&quot; dead ends, and emergency info buried at the bottom.</p><p><strong>Changed:</strong> removed the duplicates, added phone and email fields, set a real type scale (DM Serif Display with Work Sans), moved emergency info to a bar at the top, merged four repeated &quot;find care&quot; sections into one, and replaced &quot;coming…</p></div></details></li>
+        <li class="round" data-phase="foundations"><details><summary><span class="round__n">02</span><span class="round__t">Richer content</span></summary><div class="round__body"><p><strong>What changed:</strong> Added: doctor cards, a patient quote, an illustrated campus map, a gentle scroll fade-in, the magnolia watermark, and the green card fill on hover.</p></div></details></li>
+        <li class="round" data-phase="foundations"><details><summary><span class="round__n">03</span><span class="round__t">Hospital image fixes</span></summary><div class="round__body"><p><strong>Found:</strong> the hospital image looked stretched, and its purple backing shape did not line up.</p><p><strong>Changed:</strong> framed the image at its true square shape and made the purple backing an even border around it.</p></div></details></li>
+        <li class="round" data-phase="foundations"><details><summary><span class="round__n">04</span><span class="round__t">A more realistic map</span></summary><div class="round__body"><p><strong>Found:</strong> the map did not look like a real embedded map.</p><p><strong>Changed:</strong> rebuilt it in the style of a web map, with a street grid, building outlines, parks, a pin, an address card with directions, and zoom, drag and keyboard controls.</p></div></details></li>
+        <li class="round" data-phase="foundations"><details><summary><span class="round__n">05</span><span class="round__t">Hospital essentials</span></summary><div class="round__body"><p><strong>What changed:</strong> Added: insurance and billing, live &quot;Open now&quot; hours, classes and events, an FAQ, footer links, language assistance, social icons, a favicon and link-preview tags.</p></div></details></li>
+        <li class="round" data-phase="foundations"><details><summary><span class="round__n">06</span><span class="round__t">Formal design review</span></summary><div class="round__body"><p><strong>Found:</strong> muted gray text just under AA contrast on tinted backgrounds, phone numbers breaking across lines, faint placeholders, and an ungrouped footer.</p><p><strong>Changed:</strong> darkened the gray, kept phone numbers on one line, fixed the placeholders, grouped the footer into three labeled columns, and tightened the hours table.</p></div></details></li>
+        <li class="round" data-phase="foundations"><details><summary><span class="round__n">07</span><span class="round__t">Images not showing outside Canva</span></summary><div class="round__body"><p><strong>Found:</strong> the logo and hospital image used Canva-only links, and the scroll fade-in could leave sections invisible in some preview tools.</p><p><strong>Changed:</strong> added local backup images and a safety net that shows all content if the fade-in cannot run.</p></div></details></li>
+        <li class="round" data-phase="foundations"><details><summary><span class="round__n">08</span><span class="round__t">Sources page and an emergency department</span></summary><div class="round__body"><p><strong>What changed:</strong> Added: a sources page with APA citations, and the Wellstar Cobb Medical Center page as source material.</p></div></details></li>
+        <li class="round" data-phase="foundations"><details><summary><span class="round__n">09</span><span class="round__t">People in the photos, emergency first</span></summary><div class="round__body"><p><strong>Found:</strong> some service photos had no people, emergency care was a small tile, and Specialty care duplicated the specialty tiles.</p><p><strong>Changed:</strong> used photos of people receiving care, made Emergency care a full-width featured card with an ambulance photo, and moved the specialties to their own page.</p></div></details></li>
+        <li class="round" data-phase="foundations"><details><summary><span class="round__n">10</span><span class="round__t">Doctor photos and a clean hospital photo</span></summary><div class="round__body"><p><strong>What changed:</strong> Added: portraits for the doctors, a Find a doctor directory with search and an &quot;Accepting new patients&quot; filter, and a clean Unsplash photo of the hospital without a baked-in logo.</p></div></details></li>
+        <li class="round" data-phase="foundations"><details><summary><span class="round__n">11</span><span class="round__t">Project notes</span></summary><div class="round__body"><p><strong>What changed:</strong> Added: a brand and design choices section explaining the magnolia, the palette and the photo, plus the designer&#x27;s name and course.</p></div></details></li>
+        <li class="round" data-phase="campus"><details><summary><span class="round__n">12</span><span class="round__t">Easier access to the sources and notes</span></summary><div class="round__body"><p><strong>Found:</strong> the only link to the project notes and sources was at the very bottom of the landing page, and the sources page itself was very long.</p><p><strong>Changed:</strong> added a &quot;Sources and notes&quot; link to the top bar and phone menu, plus a &quot;Sources and notes&quot; button pinned to the bottom-left corner of every page.</p></div></details></li>
+        <li class="round" data-phase="campus"><details><summary><span class="round__n">13</span><span class="round__t">A planned, Google-style campus map</span></summary><div class="round__body"><p><strong>Found:</strong> the first embedded-style map had randomly placed buildings, and a later illustrated version did not look like the familiar web map visitors expect. The outpatient clinics were also not clearly shown.</p><p><strong>Changed:</strong> rebuilt the map in a Google Maps style with a planned layout: a regular street grid with houses in tidy rows, a pink hospital campus with the Main Hospital, a clearly labeled Outpatient Center (linked by a covered walkway, with…</p></div></details></li>
+        <li class="round" data-phase="campus"><details><summary><span class="round__n">14</span><span class="round__t">Campus layout fixes</span></summary><div class="round__body"><p><strong>Found:</strong> the Magnolia Garden sat right beside the Emergency Room, and the ER was a separate building away from the main hospital.</p><p><strong>Changed:</strong> attached the Emergency Room to the main hospital&#x27;s southeast corner, as in most real hospitals, and moved the garden to the west side beside visitor parking, away from the ER.</p></div></details></li>
+        <li class="round" data-phase="campus"><details><summary><span class="round__n">15</span><span class="round__t">A properly planned campus layout</span></summary><div class="round__body"><p><strong>Found:</strong> the campus still read as buildings placed wherever they fit. The Outpatient Center&#x27;s entrance faced a side street with no parking, visitor parking was far from the main entrance, and the address card covered the top of the campus.</p><p><strong>Changed:</strong> replanned the campus as a zoned site plan around a north-south axis from Magnolia Grove Way to the main entrance, the way real hospitals separate their traffic:</p></div></details></li>
+        <li class="round" data-phase="campus"><details><summary><span class="round__n">16</span><span class="round__t">Search finds doctors too</span></summary><div class="round__body"><p><strong>Found:</strong> the header search only filtered the services list, so typing &quot;doctors&quot; or a doctor&#x27;s name did nothing useful.</p><p><strong>Changed:</strong> the header search now says &quot;Search services or doctors&quot;. Searches for doctors (&quot;doctors&quot;, &quot;heart doctor&quot;, &quot;Dr.</p></div></details></li>
+        <li class="round" data-phase="campus"><details><summary><span class="round__n">17</span><span class="round__t">Trust badges and a real patient portal page</span></summary><div class="round__body"><p><strong>Found:</strong> a formal design review of a separate Canva mockup of the landing page flagged missing accreditation signals, and the &quot;Patient portal&quot; link only opened a &quot;not part of this concept site yet&quot; message, even though the case study&#x27;s…</p><p><strong>Changed:</strong> added a &quot;Recognized for quality care&quot; row to the About section (Joint Commission accredited, Magnet recognized nursing, &quot;A&quot; safety grade from Leapfrog, Top 100 rural and community hospital, labeled as sample recognitions), and…</p></div></details></li>
+        <li class="round" data-phase="campus"><details><summary><span class="round__n">18</span><span class="round__t">A design-master pass on the patient portal, richer care cards, and a design review</span></summary><div class="round__body"><p><strong>Found:</strong> the patient portal page worked but looked plain next to the rest of the site: plain-bordered cards instead of the signature green card fill, no persistent sense of whose record you were looking at, and no motion to match the…</p><p><strong>Changed:</strong> rebuilt the patient portal around a two-column layout: a sticky &quot;patient rail&quot; on the left with an avatar, the sample patient&#x27;s name, their care-team link and an access-scope note, next to the tabbed Home / Appointments /…</p></div></details></li>
+        <li class="round" data-phase="campus"><details><summary><span class="round__n">19</span><span class="round__t">Primary care and Diagnostic imaging get their own pages</span></summary><div class="round__body"><p><strong>Found:</strong> the Specialty care card on the landing page links out to a full page of specialty types, but the Primary care and Diagnostic imaging cards only opened a short pop-up message.</p><p><strong>Changed:</strong> built two new pages in the same style as the Specialty care page: primary-care.html (annual physicals and wellness visits, vaccinations and preventive screenings, chronic conditions, and referrals and care coordination) and…</p></div></details></li>
+        <li class="round" data-phase="campus"><details><summary><span class="round__n">20</span><span class="round__t">Patient portal becomes a dashboard, and &quot;Patient portal&quot; moves into the main nav bar</span></summary><div class="round__body"><p><strong>Found:</strong> &quot;Patient portal&quot; only appeared in the desktop-only utility bar at the very top and at the end of the mobile menu, not in the main nav row shown on every screen size.</p><p><strong>Changed:</strong> added a &quot;Patient portal&quot; link near the top of both the desktop primary nav row and the mobile menu (right after Home), alongside its existing utility-bar and footer links.</p></div></details></li>
+        <li class="round" data-phase="campus"><details><summary><span class="round__n">21</span><span class="round__t">Consistent colors, and a landing-page card fixed to match its siblings</span></summary><div class="round__body"><p><strong>Found:</strong> the Specialty care card on the landing page used a row of colored pill chips while Primary care and Diagnostic imaging used a checklist, so the three &quot;Find care&quot; cards no longer read as one set.</p><p><strong>Changed:</strong> gave the Specialty care card the same four-item checklist format as the other two cards.</p></div></details></li>
+        <li class="round" data-phase="campus"><details><summary><span class="round__n">22</span><span class="round__t">The device toggle comes out; the portal is just responsive now</span></summary><div class="round__body"><p><strong>Found:</strong> after seeing the reference-matched rebuild, the designer asked for the Desktop/Mobile toggle and phone-style mockup to come out entirely.</p><p><strong>Changed:</strong> removed the toggle buttons, the phone-frame mock-up, and the JavaScript that rebuilt a separate mobile copy of the dashboard.</p></div></details></li>
+        <li class="round" data-phase="feedback"><details><summary><span class="round__n">23</span><span class="round__t">Midterm feedback: a sitewide nav bar, and a sign-in step for the portal</span></summary><div class="round__body"><p><strong>Found:</strong> midterm feedback from professors flagged two gaps. First, only the landing page carried the full site navigation; Primary care, Specialty care, Diagnostic imaging, Find a doctor, Sources and notes, and the Patient portal each had…</p><p><strong>Changed:</strong> added a shared site navigation row (Home, Primary care, Specialty care, Diagnostic imaging, Find a doctor, Patient portal, Sources &amp; notes) to the sticky header of all six of those pages, with the current page marked so it is…</p></div></details></li>
+        <li class="round" data-phase="feedback"><details><summary><span class="round__n">24</span><span class="round__t">The landing page gets the same nav row, and the portal&#x27;s sticky header stops hiding content</span></summary><div class="round__body"><p><strong>Found:</strong> a closer look at Round 23 showed it had covered the six inner pages but skipped the landing page itself, so the one page most visitors start on was still the odd one out, with an anchor-only nav that could not reach Primary care,…</p><p><strong>Changed:</strong> added the same seven-link site navigation row (Home, Primary care, Specialty care, Diagnostic imaging, Find a doctor, Patient portal, Sources &amp; notes) to index.html and standalone.html, right under the landing page&#x27;s existing…</p></div></details></li>
+        <li class="round" data-phase="feedback"><details><summary><span class="round__n">25</span><span class="round__t">Doctors and care pages point to each other, and request buttons carry context forward</span></summary><div class="round__body"><p><strong>Found:</strong> the Find a doctor page and the three care pages (Primary care, Specialty care, Diagnostic imaging) mostly linked only one way. Doctor cards on doctors.html already linked out to their specialty page, but Dr.</p><p><strong>Changed:</strong> fixed Dr. Okafor&#x27;s &quot;About primary care&quot; link to point to primary-care.html. Added a tenth doctor, Dr.</p></div></details></li>
+        <li class="round" data-phase="feedback"><details><summary><span class="round__n">26</span><span class="round__t">An &quot;Explore care&quot; button on Find a doctor, and the patient portal drops its &quot;sample&quot; labeling</span></summary><div class="round__body"><p><strong>Found:</strong> two more rounds of feedback. First, doctors.html had no quick path back to the three care-type pages beyond the nav bar; browsing by doctor and browsing by care type were two separate starting points with no button connecting…</p><p><strong>Changed:</strong> added an &quot;Explore care options&quot; button to the doctors.html hero, linking to the landing page&#x27;s Find care section so a visitor browsing doctors can jump straight to the three care-type overviews.</p></div></details></li>
+        <li class="round" data-phase="feedback"><details><summary><span class="round__n">27</span><span class="round__t">More &quot;sample&quot; labeling comes out sitewide, Dr. Kim&#x27;s photo gets fixed, two more imaging doctors join, and the landing page nav gets decluttered</span></summary><div class="round__body"><p><strong>Found:</strong> four more issues after a closer look. First, the &quot;sample&quot; labeling fix from Round 26 had only covered the patient portal; the landing page, the doctor directory and the three care pages still had their own &quot;Sample profiles,&quot;…</p><p><strong>Changed:</strong> removed every remaining &quot;sample,&quot; &quot;demo&quot; and &quot;concept site&quot; pill, tag and meta description across standalone.html, index.html, doctors.html, primary-care.html, specialties.html and imaging.html (the doctor and care-page hero…</p></div></details></li>
+        <li class="round" data-phase="feedback"><details><summary><span class="round__n">28</span><span class="round__t">A real &quot;Find care&quot; dropdown, Sources &amp; notes moves into the main nav, and verification switches to actual screenshots</span></summary><div class="round__body"><p><strong>Found:</strong> the Round 27 nav trim was not enough. The landing page&#x27;s header still carried two stacked navigation rows, the main one (Home, Patient portal, Find care, Doctors, About Magnolia, Plan your visit, Billing, Contact) and the…</p><p><strong>Changed:</strong> replaced the &quot;Find care&quot; link in both the desktop and mobile navigation with a real dropdown menu listing Emergency care, Primary care, Specialty care and Diagnostic imaging, each going straight to its own page (or to the Find…</p></div></details></li>
+        <li class="round" data-phase="feedback"><details><summary><span class="round__n">29</span><span class="round__t">A &quot;Doctors&quot; dropdown, physician credentials, and a product/UX audit for professional polish</span></summary><div class="round__body"><p><strong>Found:</strong> a design audit against the product-design and ui-ux-design skills (an anti-slop scan plus a manual pass over the doctor directory, the patient portal sign-in, and the primary care page) turned up one gap serious enough to fix…</p><p><strong>Changed:</strong> added a credentials line under every doctor&#x27;s name on doctors.html (&quot;MD &amp;middot; Board certified in [specialty]&quot;, with the two newer radiologists noting their subspecialty), matching how real hospital directories present…</p></div></details></li>
+        <li class="round" data-phase="feedback"><details><summary><span class="round__n">30</span><span class="round__t">The submitted zip wouldn&#x27;t open, and a second ui-ux-design pass catches a nav-wrap bug the eye missed</span></summary><div class="round__body"><p><strong>Found:</strong> the designer reported the submission zip was broken. Testing the exact file that had been delivered with three independent tools (the system&#x27;s own unzip, the zip utility&#x27;s self-test, and Python&#x27;s zipfile module) found no…</p><p><strong>Changed:</strong> rebuilt the submission zip from scratch with stricter flags and verified the new one three independent ways (unzip&#x27;s test mode, zip&#x27;s own self-test, and Python&#x27;s zipfile module all report it clean), and separately confirmed every…</p></div></details></li>
+        <li class="round" data-phase="feedback"><details><summary><span class="round__n">31</span><span class="round__t">The back buttons go, two files become one, and the patient portal gets closer to a real one</span></summary><div class="round__body"><p><strong>Found:</strong> the designer said the back buttons were disliked, with no further detail, so the six sub-pages (doctors.html, primary-care.html, specialties.html, imaging.html, patient-portal.html, sources.html) were screenshotted as actually…</p><p><strong>Changed:</strong> removed the back-link button from all six sub-pages and replaced the now-empty header corner with a &quot;Request support&quot; button linking to the landing page&#x27;s contact section, matching the same action already in the landing page&#x27;s…</p></div></details></li>
+        <li class="round" data-phase="feedback"><details><summary><span class="round__n">32</span><span class="round__t">The patient portal&#x27;s three sample accounts no longer share one sign-in</span></summary><div class="round__body"><p><strong>Found:</strong> the designer pointed out something that had been sitting wrong since the portal preview was first built: all three sample patients (Danielle Price, a parent; Jordan Reyes, a teen; Morgan Ellis, an adult) were reachable from a…</p><p><strong>Changed:</strong> restructured the portal&#x27;s entry flow into two real steps instead of one sign-in with a switcher behind it.</p></div></details></li>
+        <li class="round" data-phase="feedback"><details><summary><span class="round__n">33</span><span class="round__t">The header search returns to every page, and a giving page joins the site</span></summary><div class="round__body"><p><strong>Found:</strong> the designer asked for two things together. First, the search bar built into the landing page&#x27;s header, which lets a visitor type a service or a doctor&#x27;s name and get routed to the right place, had never made it onto the six…</p><p><strong>Changed:</strong> added a header search form to doctors.html, primary-care.html, specialties.html, imaging.html, patient-portal.html and sources.html, visually matching the landing page&#x27;s own search field.</p></div></details></li>
+        <li class="round" data-phase="feedback"><details><summary><span class="round__n">34</span><span class="round__t">The emergency care card stops being a special, always-shown feature</span></summary><div class="round__body"><p><strong>Found:</strong> the designer pointed out that the landing page&#x27;s emergency care card had never belonged in its own featured spot.</p><p><strong>Changed:</strong> moved the Emergency care card into the same collapsible grid as the other three care types, restyled to match their card pattern exactly (photo on top, an icon and tag row, a heading, a short description, a bullet list, and a…</p></div></details></li>
+        <li class="round" data-phase="feedback"><details><summary><span class="round__n">35</span><span class="round__t">The whole &quot;Find the care you need&quot; section leaves the main page, folded into the Find care dropdown</span></summary><div class="round__body"><p><strong>Found:</strong> Round 34 missed the point. Restyling the Emergency care card to match its three siblings still left all four cards, the search box and the &quot;Browse all care types&quot; toggle sitting in their own section on the landing page&#x27;s body,…</p><p><strong>Changed:</strong> deleted the entire &quot;Find the care you need&quot; section from index.html&#x27;s page body, along with its heading, intro copy, services search box, the &quot;Browse all care types&quot; toggle and all four care-type cards (Emergency, Primary,…</p></div></details></li>
+        <li class="round" data-phase="app"><details><summary><span class="round__n">36</span><span class="round__t">Emergency care becomes a real page, not a modal</span></summary><div class="round__body"><p><strong>Found:</strong> Round 35&#x27;s fix removed the &quot;Find the care you need&quot; section as asked, but its replacement for Emergency care, an information modal opened from the Find care dropdown, was not what the designer actually wanted.</p><p><strong>Changed:</strong> built a new eighth sub-page, emergency-care.html, in the established page template (sticky header with the full site nav, hero, chips jump-nav, a four-card grid, a notes-pill link to Sources &amp;amp; notes, and the standard footer).</p></div></details></li>
+        <li class="round" data-phase="app"><details><summary><span class="round__n">37</span><span class="round__t">Secure messages becomes a real conversation, not a dead end</span></summary><div class="round__body"><p><strong>Found:</strong> the designer asked for the patient portal to go further: if a patient wants to talk to their doctor, they should be able to do that inside the portal.</p><p><strong>Changed:</strong> added a &quot;Message your care team&quot; composer to the top of each persona&#x27;s Secure messages view (a &quot;To&quot; dropdown listing the people already in that account&#x27;s threads, a message box and a &quot;Send message&quot; button), and gave every…</p></div></details></li>
+        <li class="round" data-phase="app"><details><summary><span class="round__n">38</span><span class="round__t">Making the patient portal look more real</span></summary><div class="round__body"><p><strong>Found:</strong> the designer asked, plainly, to make the patient portal &quot;look more real.&quot; Since that could mean several different things, three directions were offered back and all three were picked: real patient photos, more app-like chrome (an…</p><p><strong>Changed:</strong> sourced a candid headshot-style Unsplash photo for each sample account (Danielle Price, Jordan Reyes, Morgan Ellis, none in medical dress since patients are not clinicians) and used them everywhere that account&#x27;s identity shows:…</p></div></details></li>
+        <li class="round" data-phase="app"><details><summary><span class="round__n">39</span><span class="round__t">The signed-in dashboard becomes a full-screen app, not a card on the page</span></summary><div class="round__body"><p><strong>Found:</strong> the designer liked Round 38&#x27;s work but asked for two more things together: make the portal &quot;more full screen,&quot; and make it feel &quot;more of a real portal.&quot; Up to this point, signing in still just revealed a bordered, rounded,…</p><p><strong>Changed:</strong> added a body.portal-active state, turned on the moment a demo account finishes signing in (right after the &quot;Signing you in...&quot; delay, before the skeleton or the dashboard itself appears) and turned off again on sign-out, whether…</p></div></details></li>
+        <li class="round" data-phase="app"><details><summary><span class="round__n">40</span><span class="round__t">The dashboard gets a real visual pass, not just new behavior</span></summary><div class="round__body"><p><strong>Found:</strong> the designer liked the full-screen portal but said it &quot;feels really plain still&quot; and asked directly to use design skills on it.</p><p><strong>Changed:</strong> invoked the ui-ux-design skill and worked through its field guide rather than guessing at generic fixes.</p></div></details></li>
+        <li class="round" data-phase="app"><details><summary><span class="round__n">41</span><span class="round__t">Shrinking the &quot;Message your care team&quot; composer and giving it a MyChart-style recipient picker</span></summary><div class="round__body"><p><strong>Found:</strong> the designer said the message composer (&quot;the message doctor box&quot;) felt too big, and asked for the doctor&#x27;s photo plus &quot;elements from my chart application,&quot; pointing at MyChart, the real-world patient portal most hospitals use.</p><p><strong>Changed:</strong> rebuilt the recipient picker as a small set of selectable photo chips, modeled on how MyChart lets a patient pick a care-team member from their photo rather than a name in a dropdown.</p></div></details></li>
+        <li class="round" data-phase="app"><details><summary><span class="round__n">42</span><span class="round__t">A tabbed Message Center, quick-access dashboard tiles, a scheduling wizard, and sidebar grouping, after the Round 41 composer went too compact</span></summary><div class="round__body"><p><strong>Found:</strong> the designer&#x27;s next message, read against the previous round, was feedback in two parts: the Round 41 composer redesign had swung too far toward cramped (&quot;its all scrunched up and stuff&quot;), and three broader asks followed, to pull…</p><p><strong>Changed:</strong> rebuilt Secure messages around a tabbed Inbox/Sent Message Center (role=&quot;tablist&quot;/role=&quot;tab&quot; wired to aria-controls tabpanels), which is also the direct fix for the &quot;scrunched up&quot; composer: &quot;New message&quot; now opens a roomier,…</p></div></details></li>
+        <li class="round round--latest" data-phase="app"><details><summary><span class="round__n">43</span><span class="round__t">A warmer visual layer, online booking and live details</span></summary><div class="round__body"><p><strong>Found:</strong> the pages read as plain, the request form failed outside Canva, portal icons used four different styles and its dates had drifted into the past.</p><p><strong>Changed:</strong> added a magnolia line drawing and paper texture, a "Where should I go?" helper, online booking, an ER wait-time widget, a clickable campus map, doctor filters, portal dark mode, a portal Settings page, a richer portal dashboard, one colour-coded icon system, and a side-by-side feedback record on the Sources and notes page.</p></div></details></li>
+      </ol>
+    </section>
+
+    <section class="cs-section" aria-labelledby="process-title">
+      <span class="mui-sprig" aria-hidden="true"></span>
+      <h2 id="process-title">Process and tools</h2>
+      <ul class="cs-list">
+        <li>Design reviews followed hierarchy, contrast, layout-variety and interaction-state checklists, plus automated checks for common "AI-generated" design tells and motion problems.</li>
+        <li>The logo was generated with ChatGPT.</li>
+        <li>Every change was checked in a browser at desktop, tablet and phone sizes.</li>
+        <li>Every photo, font, library and source is credited with an APA citation on the <a href="sources.html">Sources and notes</a> page.</li>
+      </ul>
+    </section>
+
+    <section class="cs-section" aria-labelledby="next-title">
+      <span class="mui-sprig" aria-hidden="true"></span>
+      <h2 id="next-title">What I'd do next</h2>
+      <ul class="cs-list">
+        <li>Run usability tests with a few people to time how quickly they find emergency information, a doctor and the portal.</li>
+        <li>Connect booking and sign-in to a real back end, beyond the demo.</li>
+        <li>Test the site with a screen reader user and with people who need larger text.</li>
+      </ul>
+      <p class="cs-cta"><a class="header-cta focus-ring" href="index.html">Explore the site <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a></p>
+    </section>
+  </main>
+
+  <a class="notes-pill" href="sources.html"><i data-lucide="notebook-text" class="h-4 w-4" aria-hidden="true"></i>Sources and notes</a>
+  <footer>
+    <p>Magnolia Regional Medical Center concept site · <a href="index.html">Back to the landing page</a> · <a href="emergency-care.html">Emergency care</a> · <a href="doctors.html">Find a doctor</a> · <a href="primary-care.html">Primary care</a> · <a href="imaging.html">Diagnostic imaging</a> · <a href="patient-portal.html">Patient portal</a> · <a href="sources.html">Sources and notes</a> · <a href="case-study.html">Case study</a> · <a href="donate.html">Donate</a></p>
+  </footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) lucide.createIcons(); else console.error("Lucide icons failed to load");
+      initHeaderSearch();
+      function initHeaderSearch() {
+        var DOCTOR_WORDS = ["doctor", "doctors", "dr", "physician", "physicians", "clinician", "clinicians", "provider", "providers"];
+        var DOCTOR_NAMES = ["okafor", "halim", "reyes", "haddad", "owusu", "mehta", "marin", "mar\u00edn", "delgado", "silva",
+          "amara", "grace", "daniel", "leila", "samuel", "arjun", "sofia", "rosa", "mateo", "brooks", "ethan", "tran", "linh", "vargas", "ernesto", "ríos", "rios", "gabriela", "harper", "danielle", "hale", "richard", "siddiqui", "omar", "chen", "mei", "nwosu", "adaeze", "santos", "ryan", "asante", "kwame", "herrera", "lucía", "lucia", "mokoena", "thandiwe", "wallace", "andre", "mansour", "youssef", "carter", "imani", "cruz", "natalia", "lim", "hannah"];
+        var FILLER_WORDS = ["a", "an", "the", "find", "search", "show", "see", "me", "my", "for", "all", "near", "best", "good", "who", "speaks"];
+        function doctorSearchUrl(query) {
+          var words = query.trim().toLowerCase().replace(/\./g, "").split(/\s+/).filter(Boolean);
+          var asksForDoctor = words.some(function (w) { return DOCTOR_WORDS.indexOf(w) !== -1; });
+          var namesDoctor = words.some(function (w) { return DOCTOR_NAMES.indexOf(w) !== -1; });
+          if (!asksForDoctor && !namesDoctor) return null;
+          var rest = words.filter(function (w) { return DOCTOR_WORDS.indexOf(w) === -1 && FILLER_WORDS.indexOf(w) === -1; }).join(" ");
+          return rest ? "doctors.html?q=" + encodeURIComponent(rest) : "doctors.html";
+        }
+        var form = document.getElementById("header-search-form");
+        var input = document.getElementById("header-search");
+        if (!form || !input) return;
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var query = input.value;
+          var doctorsUrl = doctorSearchUrl(query);
+          window.location.href = doctorsUrl || "index.html?reason=" + encodeURIComponent("Finding care or a service") + "&service=" + encodeURIComponent(query) + "#contact";
+        });
+      }
+    });
+  </script>
+
+  <script>
+  // Timeline phase filter
+  (() => {
+    const chips = document.querySelector(".phase-chips"); if (!chips) return;
+    chips.addEventListener("click", (e) => {
+      const b = e.target.closest(".phase-chip"); if (!b) return;
+      chips.querySelectorAll(".phase-chip").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
+      document.querySelectorAll(".round").forEach((r) => { r.hidden = !!b.dataset.phase && r.dataset.phase !== b.dataset.phase; });
+    });
+  })();
+  </script>
+  <script src="assets/magnolia-ui.js" defer></script>
+</body>
+</html>

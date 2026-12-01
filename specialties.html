@@ -132,8 +132,9 @@
 .fx-note p{margin:0 auto;max-width:72rem}
 .fx-note .fx-tag{font-weight:700;font-size:.72rem;letter-spacing:.2em;color:#8347ae;margin-right:.6rem}
 .fx-note .fx-tag::after{content:"\2726";margin-left:.6rem;font-size:.62rem;vertical-align:1px}
+.fx-note .fx-link{color:#8347ae;font-weight:700;text-underline-offset:3px;white-space:nowrap}
 .fx-note b{color:#27483d;font-weight:700}
-</style><p><span class="fx-tag">FICTIONAL</span><b>Magnolia Regional Medical Center is not a real hospital.</b> This is a UX design student project by Ashia Ware. For real medical care, contact your provider or call 911.</p></div>
+</style><p><span class="fx-tag">FICTIONAL</span><b>Magnolia Regional Medical Center is not a real hospital.</b> This is a UX design student project by Ashia Ware. For real medical care, contact your provider or call 911. <a class="fx-link" href="case-study.html">How it was designed</a></p></div>
 
   <a class="skip-link" href="#specialty-list">Skip to specialties</a>
   <div class="emergency-bar"><p>Life-threatening emergency? Call <a href="tel:911">911</a>. Our emergency department is open 24/7.</p></div>
@@ -145,7 +146,7 @@
         <input id="header-search" type="search" name="search" placeholder="Search services or doctors" autocomplete="off">
         <button type="submit" aria-label="Search"><i data-lucide="search" class="h-4 w-4" aria-hidden="true"></i></button>
       </form>
-      <a class="header-cta focus-ring" href="index.html#contact">Request support</a>
+      <a class="header-cta focus-ring" href="book.html"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book appointment</a>
     </div>
     <nav class="site-nav" aria-label="Primary navigation">
       <ul>
@@ -192,8 +193,8 @@
           <h3 class="fill-ink">Common reasons people visit</h3>
           <ul class="fill-muted"><li>High blood pressure</li><li>Chest pain or a racing heartbeat</li><li>High cholesterol</li><li>Follow-up care after a heart attack</li></ul>
           <p class="spec-card__start fill-muted"><strong class="fill-ink">Getting started:</strong> Most visits start with a referral from your primary care team.</p>
-          <a class="button-primary focus-ring" href="index.html?reason=Requesting%20an%20appointment&amp;service=Heart%20and%20vascular#contact">Request an appointment <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
-          <a class="text-link focus-ring" href="doctors.html#reyes">Meet Dr. Daniel Reyes <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          <a class="button-primary focus-ring" href="book.html?care=specialty&amp;specialty=heart">Book online <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          <a class="text-link focus-ring" href="doctors.html?q=cardiology">Meet the heart team (3 doctors) <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
         </div>
       </article>
       <article class="spec-card fill-card" id="neurology" aria-labelledby="neurology-title">
@@ -205,8 +206,8 @@
           <h3 class="fill-ink">Common reasons people visit</h3>
           <ul class="fill-muted"><li>Stroke prevention and recovery</li><li>Migraines and frequent headaches</li><li>Seizures and epilepsy</li><li>Memory changes</li></ul>
           <p class="spec-card__start fill-muted"><strong class="fill-ink">Getting started:</strong> Referral recommended. If someone shows sudden signs of stroke, call 911 right away.</p>
-          <a class="button-primary focus-ring" href="index.html?reason=Requesting%20an%20appointment&amp;service=Neurology#contact">Request an appointment <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
-          <a class="text-link focus-ring" href="doctors.html#haddad">Meet Dr. Leila Haddad <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          <a class="button-primary focus-ring" href="book.html?care=specialty&amp;specialty=neuro">Book online <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          <a class="text-link focus-ring" href="doctors.html?q=neurology">Meet the neurology team (3 doctors) <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
         </div>
       </article>
       <article class="spec-card fill-card" id="cancer" aria-labelledby="cancer-title">
@@ -218,8 +219,8 @@
           <h3 class="fill-ink">Common reasons people visit</h3>
           <ul class="fill-muted"><li>Cancer screening</li><li>Chemotherapy and infusion</li><li>Help understanding a new diagnosis</li><li>Support groups for patients and families</li></ul>
           <p class="spec-card__start fill-muted"><strong class="fill-ink">Getting started:</strong> Ask your primary care team for a referral, or send us a request and a nurse navigator will call you.</p>
-          <a class="button-primary focus-ring" href="index.html?reason=Finding%20care%20or%20a%20service&amp;service=Cancer%20care#contact">Request an appointment <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
-          <a class="text-link focus-ring" href="doctors.html#owusu">Meet Dr. Samuel Owusu <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          <a class="button-primary focus-ring" href="book.html?care=specialty&amp;specialty=cancer">Book online <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          <a class="text-link focus-ring" href="doctors.html?q=oncology">Meet the cancer care team (3 doctors) <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
         </div>
       </article>
       <article class="spec-card fill-card" id="surgery" aria-labelledby="surgery-title">
@@ -231,8 +232,8 @@
           <h3 class="fill-ink">Common reasons people visit</h3>
           <ul class="fill-muted"><li>Hip and knee replacement</li><li>Hernia repair</li><li>Gallbladder surgery</li><li>Same-day outpatient procedures</li></ul>
           <p class="spec-card__start fill-muted"><strong class="fill-ink">Getting started:</strong> Starts with a referral and a pre-surgery visit.</p>
-          <a class="button-primary focus-ring" href="index.html?reason=Finding%20care%20or%20a%20service&amp;service=Surgery#contact">Request an appointment <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
-          <a class="text-link focus-ring" href="doctors.html#mehta">Meet Dr. Arjun Mehta <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          <a class="button-primary focus-ring" href="book.html?care=specialty&amp;specialty=surgery">Book online <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          <a class="text-link focus-ring" href="doctors.html?q=surgery">Meet the surgery team (3 doctors) <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
         </div>
       </article>
       <article class="spec-card fill-card" id="maternity" aria-labelledby="maternity-title">
@@ -244,8 +245,8 @@
           <h3 class="fill-ink">Common reasons people visit</h3>
           <ul class="fill-muted"><li>Prenatal check-ups and ultrasounds</li><li>Labor and delivery</li><li>Recovery and feeding support after birth</li><li>Annual well-woman visits</li></ul>
           <p class="spec-card__start fill-muted"><strong class="fill-ink">Getting started:</strong> No referral needed for most visits. Birth center tours are available for expecting families.</p>
-          <a class="button-primary focus-ring" href="index.html?reason=Requesting%20an%20appointment&amp;service=Women%27s%20health%20and%20maternity#contact">Request an appointment <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
-          <a class="text-link focus-ring" href="doctors.html#marin">Meet Dr. Sofia Marín <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          <a class="button-primary focus-ring" href="book.html?care=specialty&amp;specialty=womens">Book online <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          <a class="text-link focus-ring" href="doctors.html?q=obgyn">Meet the women's health team (3 doctors) <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
         </div>
       </article>
       <article class="spec-card fill-card" id="pediatrics" aria-labelledby="pediatrics-title">
@@ -257,8 +258,8 @@
           <h3 class="fill-ink">Common reasons people visit</h3>
           <ul class="fill-muted"><li>Well-child check-ups</li><li>Vaccines</li><li>Sick visits</li><li>School and sports physicals</li></ul>
           <p class="spec-card__start fill-muted"><strong class="fill-ink">Getting started:</strong> No referral needed.</p>
-          <a class="button-primary focus-ring" href="index.html?reason=Requesting%20an%20appointment&amp;service=Pediatrics#contact">Request an appointment <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
-          <a class="text-link focus-ring" href="doctors.html#delgado">Meet Dr. Rosa Delgado <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          <a class="button-primary focus-ring" href="book.html?care=specialty&amp;specialty=pediatrics">Book online <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          <a class="text-link focus-ring" href="doctors.html?q=pediatrics">Meet the pediatrics team (3 doctors) <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
         </div>
       </article>
       <article class="spec-card fill-card" id="rehabilitation" aria-labelledby="rehabilitation-title">
@@ -270,8 +271,8 @@
           <h3 class="fill-ink">Common reasons people visit</h3>
           <ul class="fill-muted"><li>Recovery after surgery or injury</li><li>Rehab after a stroke</li><li>Balance and mobility problems</li><li>Speech and swallowing therapy</li></ul>
           <p class="spec-card__start fill-muted"><strong class="fill-ink">Getting started:</strong> Usually starts with an order from your doctor or surgeon.</p>
-          <a class="button-primary focus-ring" href="index.html?reason=Requesting%20an%20appointment&amp;service=Rehabilitation#contact">Request an appointment <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
-          <a class="text-link focus-ring" href="doctors.html#silva">Meet Dr. Mateo Silva <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          <a class="button-primary focus-ring" href="book.html?care=specialty&amp;specialty=rehab">Book online <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          <a class="text-link focus-ring" href="doctors.html?q=rehabilitation">Meet the rehabilitation team (3 doctors) <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
         </div>
       </article>
       <article class="spec-card fill-card" id="lab" aria-labelledby="lab-title">
@@ -291,7 +292,7 @@
 
   <a class="notes-pill" href="sources.html"><i data-lucide="notebook-text" class="h-4 w-4" aria-hidden="true"></i>Sources and notes</a>
   <footer>
-    <p>Magnolia Regional Medical Center concept site · <a href="index.html">Back to the landing page</a> · <a href="emergency-care.html">Emergency care</a> · <a href="doctors.html">Find a doctor</a> · <a href="primary-care.html">Primary care</a> · <a href="imaging.html">Diagnostic imaging</a> · <a href="patient-portal.html">Patient portal</a> · <a href="sources.html">Sources and notes</a> · <a href="donate.html">Donate</a></p>
+    <p>Magnolia Regional Medical Center concept site · <a href="index.html">Back to the landing page</a> · <a href="emergency-care.html">Emergency care</a> · <a href="doctors.html">Find a doctor</a> · <a href="primary-care.html">Primary care</a> · <a href="imaging.html">Diagnostic imaging</a> · <a href="patient-portal.html">Patient portal</a> · <a href="sources.html">Sources and notes</a> · <a href="case-study.html">Case study</a> · <a href="donate.html">Donate</a></p>
   </footer>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -300,7 +301,7 @@
       function initHeaderSearch() {
         var DOCTOR_WORDS = ["doctor", "doctors", "dr", "physician", "physicians", "clinician", "clinicians", "provider", "providers"];
         var DOCTOR_NAMES = ["okafor", "halim", "reyes", "haddad", "owusu", "mehta", "marin", "mar\u00edn", "delgado", "silva",
-          "amara", "grace", "daniel", "leila", "samuel", "arjun", "sofia", "rosa", "mateo"];
+          "amara", "grace", "daniel", "leila", "samuel", "arjun", "sofia", "rosa", "mateo", "brooks", "ethan", "tran", "linh", "vargas", "ernesto", "ríos", "rios", "gabriela", "harper", "danielle", "hale", "richard", "siddiqui", "omar", "chen", "mei", "nwosu", "adaeze", "santos", "ryan", "asante", "kwame", "herrera", "lucía", "lucia", "mokoena", "thandiwe", "wallace", "andre", "mansour", "youssef", "carter", "imani", "cruz", "natalia", "lim", "hannah"];
         var FILLER_WORDS = ["a", "an", "the", "find", "search", "show", "see", "me", "my", "for", "all", "near", "best", "good", "who", "speaks"];
         function doctorSearchUrl(query) {
           var words = query.trim().toLowerCase().replace(/\./g, "").split(/\s+/).filter(Boolean);

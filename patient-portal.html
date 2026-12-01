@@ -399,6 +399,130 @@
     .card-icon.mui-tile{width:40px;height:40px;border-radius:13px 13px 13px 4px}
     .card-icon.mui-tile svg{width:19px;height:19px}
     @media(prefers-reduced-motion:reduce){.quick-tile__icon.mui-tile,.portal-nav button[data-tone] > svg{transition:none}}
+
+    /* Dark mode for the portal: its own palette (not an inversion), scoped to the portal window */
+    .portal-frame{transition:background-color 260ms ease,color 260ms ease}
+    .portal-frame[data-theme="dark"]{
+      --ivory:#18211d;--cream:#1f2a25;--mist:#22362d;--lav:#2b2535;--blush:#382528;--line:#33423a;--sage:#4b5d53;
+      --ink:#e4ebe5;--muted:#aab7af;--forest:#cfe3d4;--deep:#e7eee4;--plum:#cba9ea;--danger:#f2909f;
+      --tone-care-bg:#23382f;--tone-care-fg:#b9dcc5;--tone-msg-bg:#30263f;--tone-msg-fg:#d4b6f0;--tone-med-bg:#3b2629;--tone-med-fg:#f0b3c0;
+      --tone-res-bg:#1f3733;--tone-res-fg:#9fd8cb;--tone-bill-bg:#3a3020;--tone-bill-fg:#ecca7e;
+      color-scheme:dark;background:#141b18;color:var(--ink);border-color:#2b3832}
+    .portal-frame[data-theme="dark"] :is(.portal-card,.quick-tile,.row-item,.wizard-summary,.menu-panel,.notif-bell,.soft-action,.choice-chip,.msg-search,.recipient-chip,input,textarea,select){background-color:#1c2621;color:var(--ink);border-color:var(--line)}
+    .portal-frame[data-theme="dark"] .portal-topbar{background:#141b18!important;border-color:var(--line)}
+    .portal-frame[data-theme="dark"] :is(.action,.signin-submit){color:#10201a}
+    .portal-frame[data-theme="dark"] .action:hover{color:#10201a}
+    .portal-frame[data-theme="dark"] .portal-nav button.is-active[data-tone] > svg{color:#10201a}
+    .portal-frame[data-theme="dark"] .portal-card.is-unread{background:var(--lav)}
+    .portal-frame[data-theme="dark"] a{color:var(--plum)}
+    .portal-frame[data-theme="dark"] :is(h1,h2,h3,.persona-eyebrow,.portal-nav button,.quick-tile,strong){color:var(--forest)}
+    .portal-frame[data-theme="dark"] .nav-badge{color:#fff;background:#c0435a}
+    .portal-frame[data-theme="dark"] img{filter:brightness(.92)}
+    .theme-toggle .theme-toggle__sun{display:none}
+    .portal-frame[data-theme="dark"] .theme-toggle .theme-toggle__sun{display:block}
+    .portal-frame[data-theme="dark"] .theme-toggle .theme-toggle__moon{display:none}
+    .theme-toggle svg{width:18px;height:18px;transition:transform 300ms var(--ease-out)}
+    .theme-toggle:active svg{transform:rotate(-30deg) scale(.9)}
+    @media(prefers-reduced-motion:reduce){.portal-frame,.theme-toggle svg{transition:none}}
+
+    /* Portal visual pass: the same warmth as the public site */
+    .portal-frame{background:var(--ivory)}
+    .portal-main{background:radial-gradient(60rem 30rem at 100% 0,rgba(244,226,225,.55),transparent 60%),var(--ivory)}
+    .sidebar-head{display:grid;grid-template-columns:auto 1fr;column-gap:.65rem;align-items:center}
+    .sidebar-logo{grid-row:span 2;width:2.5rem;height:2.5rem;border-radius:12px 12px 12px 4px;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+    .sidebar-head .brand-name{font-family:var(--font-display);font-weight:400;font-size:1.3rem;line-height:1.1}
+    @media(min-width:800px){.portal-sidebar{position:relative;background:linear-gradient(180deg,var(--cream),#f3ead9)}
+      .portal-sidebar::after{content:"";position:absolute;left:50%;bottom:1rem;width:9rem;aspect-ratio:240/250;transform:translateX(-50%);background:var(--mui-art) no-repeat center/contain;opacity:.28;pointer-events:none}}
+    .dashboard-hero{position:relative;overflow:hidden;isolation:isolate;border-radius:24px 24px 24px 8px!important;padding:1.6rem 1.6rem 1.5rem!important;background:linear-gradient(120deg,#f4e2e1 0%,#f7f0e2 55%,#fffaf1 100%)!important;border-color:#ead6d4!important}
+    .dashboard-hero::after{content:"";position:absolute;z-index:-1;right:-1.5rem;top:-1.25rem;width:11rem;aspect-ratio:240/250;background:var(--mui-art) no-repeat center/contain;opacity:.75}
+    @media(max-width:640px){.dashboard-hero::after{width:7rem;opacity:.35}}
+    .dashboard-hero .persona-greeting{font-family:var(--font-display);font-weight:400;font-size:clamp(1.6rem,1.3rem + 1vw,2.1rem)!important;line-height:1.15;color:var(--forest);max-width:30rem}
+    .hero-today{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin:1rem 0 0;font-size:.875rem;color:var(--ink)}
+    .hero-today__date{font-weight:700;color:var(--forest)}
+    .hero-today__next{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .8rem;border-radius:999px;background:rgba(255,250,241,.85);border:1px solid #ead6d4;font-weight:600;color:var(--forest)}
+    .hero-today__next svg{width:15px;height:15px;color:var(--plum)}
+    .portal-card{border-radius:20px 20px 20px 6px;box-shadow:0 1px 0 rgba(39,72,61,.04),0 16px 32px -26px rgba(39,72,61,.45);transition:transform 240ms var(--ease-out),box-shadow 240ms ease,border-color 200ms ease}
+    @media(hover:hover) and (pointer:fine){.portal-card:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(39,72,61,.04),0 22px 40px -26px rgba(39,72,61,.55);border-color:#c9d2c4}}
+    .portal-card:has(.card-icon.tone-care){background-image:linear-gradient(180deg,rgba(231,238,228,.7),rgba(255,255,255,0) 6rem)}
+    .portal-card:has(.card-icon.tone-msg){background-image:linear-gradient(180deg,rgba(236,229,242,.75),rgba(255,255,255,0) 6rem)}
+    .portal-card:has(.card-icon.tone-med){background-image:linear-gradient(180deg,rgba(244,226,225,.75),rgba(255,255,255,0) 6rem)}
+    .portal-card:has(.card-icon.tone-res){background-image:linear-gradient(180deg,rgba(223,240,236,.8),rgba(255,255,255,0) 6rem)}
+    .portal-card:has(.card-icon.tone-bill){background-image:linear-gradient(180deg,rgba(246,236,212,.8),rgba(255,255,255,0) 6rem)}
+    .portal-frame[data-theme="dark"] .portal-card{background-image:none}
+    .portal-frame[data-theme="dark"] .dashboard-hero{background:linear-gradient(120deg,#33242a,#1f2a25 60%,#18211d)!important;border-color:var(--line)!important}
+    .portal-frame[data-theme="dark"] .hero-today__next{background:rgba(24,33,29,.8);border-color:var(--line)}
+    .portal-frame[data-theme="dark"] .portal-main{background:#141b18}
+    .portal-frame[data-theme="dark"] .portal-sidebar{background:#18211d}
+    .quick-tile:has(.tone-care):hover{background:#f3f7f1}.quick-tile:has(.tone-msg):hover{background:#f7f2fb}.quick-tile:has(.tone-med):hover{background:#fbf2f1}.quick-tile:has(.tone-res):hover{background:#f1f8f6}.quick-tile:has(.tone-bill):hover{background:#fbf6ea}
+    .view-head h2::before,.view-head h3::before{content:"";display:block;width:52px;height:16px;margin-bottom:.5rem;background:var(--mui-sprig) no-repeat left center/contain}
+    /* Cards glide in, one after another, whenever a section opens */
+    .portal-card,.quick-tile,.dashboard-hero{animation:portal-in 420ms var(--ease-out) both}
+    .portal-card:nth-child(2),.quick-tile:nth-child(2){animation-delay:50ms}.portal-card:nth-child(3),.quick-tile:nth-child(3){animation-delay:100ms}
+    .portal-card:nth-child(4),.quick-tile:nth-child(4){animation-delay:150ms}.portal-card:nth-child(n+5),.quick-tile:nth-child(n+5){animation-delay:200ms}
+    @keyframes portal-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    @media(prefers-reduced-motion:reduce){.portal-card,.quick-tile,.dashboard-hero{animation:none;transition:none}}
+
+    /* Settings */
+    .set-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 0}
+    .set-jump a{display:inline-flex;align-items:center;min-height:40px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--ivory);color:var(--forest);font-weight:600;font-size:.875rem;text-decoration:none;transition:background-color 160ms ease,border-color 160ms ease}
+    .set-jump a:hover{background:var(--lav);border-color:var(--plum)}
+    .set-grid{display:grid;gap:1.25rem;margin-top:1.25rem;grid-template-columns:minmax(0,1fr)}
+    @media(min-width:1100px){.set-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+    .set-card{scroll-margin-top:6rem;display:flex;flex-direction:column;gap:1.1rem}
+    .set-card__head{display:flex;gap:.85rem;align-items:center}
+    .set-card__head h3{margin:0;font-size:1.05rem}
+    .set-card__head p{margin:.15rem 0 0;color:var(--muted);font-size:.875rem}
+    .set-field{border:0;margin:0;padding:0;min-width:0}
+    .set-field legend,.set-input>span,.set-subhead{font-weight:700;font-size:.875rem;color:var(--ink);margin:0 0 .45rem;padding:0}
+    .set-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;padding:.3rem;border-radius:14px;background:var(--mist)}
+    .set-seg label{position:relative;display:block}
+    .set-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+    .set-seg span{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.35rem .5rem;border-radius:10px;font-weight:600;font-size:.875rem;color:var(--forest);text-align:center;transition:background-color 180ms ease,box-shadow 180ms ease,color 180ms ease}
+    .set-seg span svg{width:16px;height:16px;flex:none}
+    .set-seg input:checked+span{background:var(--ivory);box-shadow:0 1px 2px rgba(39,72,61,.12),0 6px 14px -8px rgba(39,72,61,.4);color:var(--deep)}
+    .set-seg input:focus-visible+span{outline:3px solid var(--plum);outline-offset:2px}
+    .set-switch{display:flex;align-items:center;justify-content:space-between;gap:1rem;position:relative;cursor:pointer;padding:.75rem 0;border-top:1px solid var(--line)}
+    .set-switch>span:first-child{display:flex;flex-direction:column;min-width:0}
+    .set-switch small,.set-input small{color:var(--muted);font-size:.8125rem;margin-top:.15rem}
+    .set-switch input{position:absolute;opacity:0;width:52px;height:30px;right:0;margin:0;cursor:pointer}
+    .set-switch__track{flex:none;width:48px;height:28px;border-radius:999px;background:var(--sage);position:relative;transition:background-color 200ms ease}
+    .set-switch__track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform 220ms var(--ease-out)}
+    .set-switch input:checked+.set-switch__track{background:var(--forest)}
+    .set-switch input:checked+.set-switch__track::after{transform:translateX(20px)}
+    .set-switch input:focus-visible+.set-switch__track{outline:3px solid var(--plum);outline-offset:2px}
+    .set-table{width:100%;border-collapse:collapse;font-size:.875rem}
+    .set-table th,.set-table td{padding:.55rem .25rem;border-bottom:1px solid var(--line);text-align:center}
+    .set-table th[scope="row"],.set-table thead th:first-child{text-align:left;font-weight:600}
+    .set-table thead th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+    .set-table input,.set-form input[type="checkbox"]{width:20px;height:20px;accent-color:var(--forest);cursor:pointer}
+    .set-form{display:grid;gap:.9rem}
+    .set-input{display:flex;flex-direction:column;min-width:0}
+    .set-input input,.set-input select{min-height:44px;font:inherit;font-size:1rem;border:1px solid var(--sage);border-radius:10px;padding:.5rem .75rem;background:#fff;color:var(--ink)}
+    .set-input input:focus-visible,.set-input select:focus-visible{outline:3px solid var(--plum);outline-offset:1px}
+    .set-input input[aria-invalid="true"]{border-color:var(--danger)}
+    .set-error{color:var(--danger)!important;font-weight:600}
+    .set-save{justify-self:start;align-self:flex-start}
+    .set-people{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+    .set-person{display:flex;align-items:center;gap:.75rem;padding:.6rem .75rem;border:1px solid var(--line);border-radius:12px}
+    .set-person>span:nth-child(2){display:flex;flex-direction:column;min-width:0;flex:1}
+    .set-person small{color:var(--muted);font-size:.8125rem}
+    .set-avatar{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--tone-res-bg);color:var(--tone-res-fg);font-weight:700;flex:none}
+    .set-badge{font-size:.75rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;background:var(--mist);color:var(--forest)}
+    .set-empty{color:var(--muted);font-size:.875rem;padding:.6rem .75rem;border:1px dashed var(--sage);border-radius:12px}
+    .set-note{margin:0;color:var(--muted);font-size:.875rem}
+    .set-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+    .set-actions .soft-action{margin-top:0}
+    .set-reset{align-self:flex-start;background:none;border:0;padding:.4rem 0;color:var(--danger);font-weight:600;font-size:.875rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .set-flash{animation:set-flash 1.4s var(--ease-out)}
+    @keyframes set-flash{0%{box-shadow:0 0 0 0 rgba(131,71,174,.45)}35%{box-shadow:0 0 0 6px rgba(131,71,174,.25)}100%{box-shadow:0 0 0 0 rgba(131,71,174,0)}}
+    .portal-frame[data-theme="dark"] :is(.set-input input,.set-input select){background:#1c2621;color:var(--ink);border-color:var(--line)}
+    .portal-frame[data-theme="dark"] .set-seg{background:#111815}
+    .portal-frame[data-theme="dark"] .set-seg input:checked+span{background:#2a3a32;color:var(--forest)}
+    .portal-frame[data-theme="dark"] .set-jump a{background:#1c2621;border-color:var(--line)}
+    .portal-frame[data-theme="dark"] .set-switch input:checked+.set-switch__track{background:#6fae8a}
+    /* Reduce motion, chosen in Settings */
+    html.mui-calm *,html.mui-calm *::before,html.mui-calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    @media(prefers-reduced-motion:reduce){.set-flash{animation:none}.set-switch__track,.set-switch__track::after,.set-seg span{transition:none}}
   </style>
   <link rel="stylesheet" href="assets/magnolia-ui.css">
 
@@ -414,25 +538,30 @@
     const WITH_DAY = new RegExp("\\b(?:Mon|Tue|Wed|Thu|Fri), (" + KEYS + ")\\b", "g");
     const VISIT = new RegExp("\\b(" + KEYS + ")( visit)", "g");
     const fix = (t) => t.replace(WITH_DAY, (_, k) => fmt(k.replace(/\s/, " "), true)).replace(VISIT, (_, k, v) => fmt(k.replace(/\s/, " "), false) + v);
+    // After the first pass, only the old autumn dates are rewritten, so a new December date shown later is never shifted twice
+    const LATE = Object.keys(OFFSETS).filter((k) => !k.startsWith("Dec")).map((k) => k.replace(" ", "\\s")).join("|");
+    const LATE_DAY = new RegExp("\\b(?:Mon|Tue|Wed|Thu|Fri), (" + LATE + ")\\b", "g"), LATE_VISIT = new RegExp("\\b(" + LATE + ")( visit)", "g");
+    let firstPass = true;
+    const fixAny = (t) => firstPass ? fix(t) : t.replace(LATE_DAY, (_, k) => fmt(k.replace(/\s/, " "), true)).replace(LATE_VISIT, (_, k, v) => fmt(k.replace(/\s/, " "), false) + v);
     const ATTRS = ["value", "aria-label", "title", "data-label", "data-time"];
     // Remember what was already rewritten, so a new date is never mistaken for an old one and shifted again
     const doneText = new WeakMap(), doneAttr = new WeakMap();
     const walk = (root) => {
       if (root.nodeType === 3) {
         if (doneText.get(root) === root.nodeValue) return;
-        const n = fix(root.nodeValue); if (n !== root.nodeValue) { root.nodeValue = n; doneText.set(root, n); } return;
+        const n = fixAny(root.nodeValue); if (n !== root.nodeValue) { root.nodeValue = n; doneText.set(root, n); } return;
       }
       if (root.nodeType !== 1 || root.tagName === "SCRIPT" || root.tagName === "STYLE") return;
       const seen = doneAttr.get(root) || {};
-      ATTRS.forEach((a) => { if (root.hasAttribute(a)) { const v = root.getAttribute(a); if (seen[a] === v) return; const n = fix(v); if (n !== v) { root.setAttribute(a, n); seen[a] = n; } } });
-      if (root.tagName === "INPUT" && root.value && seen.__value !== root.value) { const n = fix(root.value); if (n !== root.value) { root.value = n; seen.__value = n; } }
+      ATTRS.forEach((a) => { if (root.hasAttribute(a)) { const v = root.getAttribute(a); if (seen[a] === v) return; const n = fixAny(v); if (n !== v) { root.setAttribute(a, n); seen[a] = n; } } });
+      if (root.tagName === "INPUT" && root.value && seen.__value !== root.value) { const n = fixAny(root.value); if (n !== root.value) { root.value = n; seen.__value = n; } }
       doneAttr.set(root, seen);
       root.childNodes.forEach(walk);
     };
     new MutationObserver((list) => list.forEach((m) => {
       if (m.type === "characterData") walk(m.target); else m.addedNodes.forEach(walk);
     })).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
-    document.addEventListener("DOMContentLoaded", () => walk(document.body));
+    document.addEventListener("DOMContentLoaded", () => { walk(document.body); firstPass = false; });
   })();
   </script>
 </head>
@@ -442,8 +571,9 @@
 .fx-note p{margin:0 auto;max-width:72rem}
 .fx-note .fx-tag{font-weight:700;font-size:.72rem;letter-spacing:.2em;color:#8347ae;margin-right:.6rem}
 .fx-note .fx-tag::after{content:"\2726";margin-left:.6rem;font-size:.62rem;vertical-align:1px}
+.fx-note .fx-link{color:#8347ae;font-weight:700;text-underline-offset:3px;white-space:nowrap}
 .fx-note b{color:#27483d;font-weight:700}
-</style><p><span class="fx-tag">FICTIONAL</span><b>Magnolia Regional Medical Center is not a real hospital.</b> This is a UX design student project by Ashia Ware. For real medical care, contact your provider or call 911.</p></div>
+</style><p><span class="fx-tag">FICTIONAL</span><b>Magnolia Regional Medical Center is not a real hospital.</b> This is a UX design student project by Ashia Ware. For real medical care, contact your provider or call 911. <a class="fx-link" href="case-study.html">How it was designed</a></p></div>
 
   <a class="skip-link" href="#preview">Skip to the portal preview</a>
   <div class="emergency-bar"><p>Life-threatening emergency? Call <a href="tel:911">911</a>. Our emergency department is open 24/7.</p></div>
@@ -455,7 +585,7 @@
         <input id="header-search" type="search" name="search" placeholder="Search services or doctors" autocomplete="off">
         <button type="submit" aria-label="Search"><i data-lucide="search" class="h-4 w-4" aria-hidden="true"></i></button>
       </form>
-      <a class="header-cta focus-ring" href="index.html#contact">Request support</a>
+      <a class="header-cta focus-ring" href="book.html"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book appointment</a>
     </div>
     <nav class="site-nav" aria-label="Primary navigation">
       <ul>
@@ -551,6 +681,7 @@
           <div class="portal-frame-inner">
             <aside class="portal-sidebar" aria-label="Portal navigation">
               <div class="sidebar-head">
+                <img class="sidebar-logo" src="assets/magnolia-logo.webp" alt="" width="40" height="40">
                 <p class="brand-name">Magnolia Portal</p>
                 <p class="brand-caption">Patient portal</p>
               </div>
@@ -564,6 +695,7 @@
                 <p class="nav-group-label">Account</p>
                 <button data-tone="bill" type="button" data-view="billing"><i data-lucide="wallet" aria-hidden="true"></i>Billing &amp; insurance</button>
                 <button data-tone="care" type="button" data-view="support"><i data-lucide="circle-help" aria-hidden="true"></i>Find care &amp; support</button>
+                <button data-tone="msg" type="button" data-view="settings"><i data-lucide="settings" aria-hidden="true"></i>Settings</button>
                 <button type="button" class="sidebar-exit" id="exit-portal"><i data-lucide="arrow-left" aria-hidden="true"></i>Exit to main site</button>
               </nav>
             </aside>
@@ -579,12 +711,14 @@
                     <i data-lucide="chevron-down" class="h-4 w-4 chevron" aria-hidden="true"></i>
                   </button>
                   <div class="menu-panel account-menu-panel" id="account-menu-panel" role="menu" aria-label="Account menu" hidden>
-                    <button type="button" class="menu-item" role="menuitem" data-stub="Profile settings"><i data-lucide="user" class="h-4 w-4" aria-hidden="true"></i>Profile settings</button>
-                    <button type="button" class="menu-item" role="menuitem" data-stub="Notification settings"><i data-lucide="sliders-horizontal" class="h-4 w-4" aria-hidden="true"></i>Notification settings</button>
+                    <button type="button" class="menu-item" role="menuitem" data-goto-view="settings" data-set-open="profile"><i data-lucide="user" class="h-4 w-4" aria-hidden="true"></i>Profile settings</button>
+                    <button type="button" class="menu-item" role="menuitem" data-goto-view="settings" data-set-open="notifications"><i data-lucide="bell-ring" class="h-4 w-4" aria-hidden="true"></i>Notification settings</button>
+                    <button type="button" class="menu-item" role="menuitem" data-goto-view="settings" data-set-open="appearance"><i data-lucide="settings" class="h-4 w-4" aria-hidden="true"></i>All settings</button>
                     <button type="button" class="menu-item is-danger" role="menuitem" id="signout-button"><i data-lucide="log-out" class="h-4 w-4" aria-hidden="true"></i>Sign out</button>
                   </div>
                 </div>
                 <div class="topbar-actions">
+                  <button type="button" class="notif-bell theme-toggle focus-ring" id="theme-toggle" aria-pressed="false" aria-label="Dark mode"><i data-lucide="moon" class="theme-toggle__moon" aria-hidden="true"></i><i data-lucide="sun" class="theme-toggle__sun" aria-hidden="true"></i></button>
                   <div class="notif-bell-wrap">
                     <button type="button" class="notif-bell focus-ring" id="notif-bell-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="notif-panel" aria-label="Notifications">
                       <i data-lucide="bell" class="h-4 w-4" aria-hidden="true"></i>
@@ -888,6 +1022,82 @@
                       <a class="soft-action focus-ring" href="index.html?reason=General%20question#contact"><i data-lucide="life-buoy" class="h-4 w-4" aria-hidden="true"></i>Contact support</a>
                     </article>
                   </div>
+
+                  <div class="portal-view" data-view="settings" hidden>
+                    <div class="view-head">
+                      <button type="button" class="view-back focus-ring" data-goto-view="dashboard"><i data-lucide="arrow-left" class="h-4 w-4" aria-hidden="true"></i>Back to dashboard</button>
+                      <h2>Settings</h2>
+                      <p>How the portal looks, how we reach you, and who can see Noah's care.</p>
+                    </div>
+                    <nav class="set-jump" aria-label="Settings sections">
+                      <a href="#set-look-parent" data-set-jump>Appearance</a><a href="#set-notify-parent" data-set-jump>Notifications</a><a href="#set-profile-parent" data-set-jump>Profile</a><a href="#set-privacy-parent" data-set-jump>Privacy &amp; security</a>
+                    </nav>
+                    <div class="set-grid">
+                      <article class="portal-card set-card" id="set-look-parent" data-set-section="appearance">
+                        <div class="set-card__head"><span class="card-icon mui-tile tone-msg"><i data-lucide="palette" aria-hidden="true"></i></span><div><h3>Appearance</h3><p>Saved on this device.</p></div></div>
+                        <fieldset class="set-field"><legend>Theme</legend>
+                          <div class="set-seg">
+                            <label><input type="radio" name="set-theme-parent" value="light" data-set-theme><span><i data-lucide="sun" aria-hidden="true"></i>Light</span></label>
+                            <label><input type="radio" name="set-theme-parent" value="dark" data-set-theme><span><i data-lucide="moon" aria-hidden="true"></i>Dark</span></label>
+                            <label><input type="radio" name="set-theme-parent" value="system" data-set-theme><span><i data-lucide="monitor" aria-hidden="true"></i>Match device</span></label>
+                          </div>
+                        </fieldset>
+                        <fieldset class="set-field"><legend>Text size</legend>
+                          <div class="set-seg">
+                            <label><input type="radio" name="set-text-parent" value="0" data-set-text><span style="font-size:.85rem">Default</span></label>
+                            <label><input type="radio" name="set-text-parent" value="1" data-set-text><span style="font-size:1rem">Larger</span></label>
+                            <label><input type="radio" name="set-text-parent" value="2" data-set-text><span style="font-size:1.15rem">Largest</span></label>
+                          </div>
+                        </fieldset>
+                        <label class="set-switch"><span><strong>Reduce motion</strong><small>Turns off fades, slides and the drawing flower.</small></span><input type="checkbox" role="switch" data-set-calm><span class="set-switch__track" aria-hidden="true"></span></label>
+                      </article>
+
+                      <article class="portal-card set-card" id="set-notify-parent" data-set-section="notifications">
+                        <div class="set-card__head"><span class="card-icon mui-tile tone-bill"><i data-lucide="bell-ring" aria-hidden="true"></i></span><div><h3>Notifications</h3><p>Choose what we send and where.</p></div></div>
+                        <table class="set-table">
+                          <thead><tr><th scope="col">Alert</th><th scope="col">Email</th><th scope="col">Text</th></tr></thead>
+                          <tbody>
+                            <tr><th scope="row">Appointment reminders</th><td><input type="checkbox" data-pref="appt-email" aria-label="Appointment reminders by email" checked></td><td><input type="checkbox" data-pref="appt-text" aria-label="Appointment reminders by text" checked></td></tr>
+                            <tr><th scope="row">New secure messages</th><td><input type="checkbox" data-pref="msg-email" aria-label="New messages by email" checked></td><td><input type="checkbox" data-pref="msg-text" aria-label="New messages by text"></td></tr>
+                            <tr><th scope="row">Test results ready</th><td><input type="checkbox" data-pref="res-email" aria-label="Test results by email" checked></td><td><input type="checkbox" data-pref="res-text" aria-label="Test results by text"></td></tr>
+                            <tr><th scope="row">Bills and statements</th><td><input type="checkbox" data-pref="bill-email" aria-label="Bills by email" checked></td><td><input type="checkbox" data-pref="bill-text" aria-label="Bills by text"></td></tr>
+                          </tbody>
+                        </table>
+                        <label class="set-input"><span>Remind me before a visit</span>
+                          <select data-pref="lead"><option value="1">1 day before</option><option value="2" selected>2 days before</option><option value="7">1 week before</option></select>
+                        </label>
+                        <label class="set-switch"><span><strong>Quiet hours</strong><small>No texts between 9 PM and 8 AM.</small></span><input type="checkbox" role="switch" data-pref="quiet" checked><span class="set-switch__track" aria-hidden="true"></span></label>
+                        <button type="button" class="action focus-ring set-save" data-set-save="notifications"><i data-lucide="check" class="h-4 w-4" aria-hidden="true"></i>Save notifications</button>
+                      </article>
+
+                      <article class="portal-card set-card" id="set-profile-parent" data-set-section="profile">
+                        <div class="set-card__head"><span class="card-icon mui-tile tone-care"><i data-lucide="user-round" aria-hidden="true"></i></span><div><h3>Profile &amp; contact</h3><p>Danielle Price</p></div></div>
+                        <form class="set-form" novalidate data-set-form>
+                          <label class="set-input"><span>Preferred name</span><input type="text" name="name" autocomplete="nickname" value="Danielle" data-pref="name"></label>
+                          <label class="set-input"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email" value="danielle.price@example.com" data-pref="email" required><small class="set-error" hidden>Enter an email like name@example.com.</small></label>
+                          <label class="set-input"><span>Mobile phone</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" value="(555) 014-2280" data-pref="phone"></label>
+                          <label class="set-input"><span>Preferred language</span>
+                            <select name="language" data-pref="language"><option>English</option><option>Español</option><option>Kreyòl ayisyen</option><option>Tiếng Việt</option><option>中文</option><option>Français</option></select></label>
+                          <label class="set-input"><span>Preferred pharmacy</span>
+                            <select name="pharmacy" data-pref="pharmacy"><option>Magnolia Regional outpatient pharmacy</option><option>Grove Street Pharmacy</option><option>Mail-order pharmacy</option></select></label>
+                          <button type="submit" class="action focus-ring set-save"><i data-lucide="check" class="h-4 w-4" aria-hidden="true"></i>Save profile</button>
+                        </form>
+                      </article>
+
+                      <article class="portal-card set-card" id="set-privacy-parent" data-set-section="privacy">
+                        <div class="set-card__head"><span class="card-icon mui-tile tone-res"><i data-lucide="shield-check" aria-hidden="true"></i></span><div><h3>Privacy &amp; security</h3><p>Who can see this record and how you sign in.</p></div></div>
+                        <label class="set-switch"><span><strong>Two-step sign-in</strong><small>Ask for a code by text when signing in on a new device.</small></span><input type="checkbox" role="switch" data-pref="twostep" checked><span class="set-switch__track" aria-hidden="true"></span></label>
+                        <h4 class="set-subhead">Shared access</h4>
+                        <ul class="set-people"><li class="set-person"><span class="set-avatar" aria-hidden="true">D</span><span><strong>Danielle Price</strong><small>Parent · full access to Noah's record</small></span><span class="set-badge">You</span></li></ul>
+                        <p class="set-note">As Noah's parent you can see his visits, messages, results and bills until he turns 12, when some parts become private by law.</p>
+                        <div class="set-actions">
+                          <button type="button" class="soft-action focus-ring" data-set-demo="An invite would be emailed to the person you choose. This preview does not send it."><i data-lucide="user-plus" class="h-4 w-4" aria-hidden="true"></i>Give someone access</button>
+                          <button type="button" class="soft-action focus-ring" data-set-demo="Signed out of 2 other devices. (Demo only.)"><i data-lucide="log-out" class="h-4 w-4" aria-hidden="true"></i>Sign out other devices</button>
+                        </div>
+                        <button type="button" class="set-reset focus-ring" data-set-reset>Reset all settings in this demo</button>
+                      </article>
+                    </div>
+                  </div>
                 </section>
 
                 <!-- ============ TEEN ============ -->
@@ -1164,6 +1374,82 @@
                       </ul>
                       <a class="soft-action focus-ring" href="index.html?reason=General%20question#contact"><i data-lucide="life-buoy" class="h-4 w-4" aria-hidden="true"></i>Contact support</a>
                     </article>
+                  </div>
+
+                  <div class="portal-view" data-view="settings" hidden>
+                    <div class="view-head">
+                      <button type="button" class="view-back focus-ring" data-goto-view="dashboard"><i data-lucide="arrow-left" class="h-4 w-4" aria-hidden="true"></i>Back to dashboard</button>
+                      <h2>Settings</h2>
+                      <p>How the portal looks, how we reach you, and who can see your care.</p>
+                    </div>
+                    <nav class="set-jump" aria-label="Settings sections">
+                      <a href="#set-look-teen" data-set-jump>Appearance</a><a href="#set-notify-teen" data-set-jump>Notifications</a><a href="#set-profile-teen" data-set-jump>Profile</a><a href="#set-privacy-teen" data-set-jump>Privacy &amp; security</a>
+                    </nav>
+                    <div class="set-grid">
+                      <article class="portal-card set-card" id="set-look-teen" data-set-section="appearance">
+                        <div class="set-card__head"><span class="card-icon mui-tile tone-msg"><i data-lucide="palette" aria-hidden="true"></i></span><div><h3>Appearance</h3><p>Saved on this device.</p></div></div>
+                        <fieldset class="set-field"><legend>Theme</legend>
+                          <div class="set-seg">
+                            <label><input type="radio" name="set-theme-teen" value="light" data-set-theme><span><i data-lucide="sun" aria-hidden="true"></i>Light</span></label>
+                            <label><input type="radio" name="set-theme-teen" value="dark" data-set-theme><span><i data-lucide="moon" aria-hidden="true"></i>Dark</span></label>
+                            <label><input type="radio" name="set-theme-teen" value="system" data-set-theme><span><i data-lucide="monitor" aria-hidden="true"></i>Match device</span></label>
+                          </div>
+                        </fieldset>
+                        <fieldset class="set-field"><legend>Text size</legend>
+                          <div class="set-seg">
+                            <label><input type="radio" name="set-text-teen" value="0" data-set-text><span style="font-size:.85rem">Default</span></label>
+                            <label><input type="radio" name="set-text-teen" value="1" data-set-text><span style="font-size:1rem">Larger</span></label>
+                            <label><input type="radio" name="set-text-teen" value="2" data-set-text><span style="font-size:1.15rem">Largest</span></label>
+                          </div>
+                        </fieldset>
+                        <label class="set-switch"><span><strong>Reduce motion</strong><small>Turns off fades, slides and the drawing flower.</small></span><input type="checkbox" role="switch" data-set-calm><span class="set-switch__track" aria-hidden="true"></span></label>
+                      </article>
+
+                      <article class="portal-card set-card" id="set-notify-teen" data-set-section="notifications">
+                        <div class="set-card__head"><span class="card-icon mui-tile tone-bill"><i data-lucide="bell-ring" aria-hidden="true"></i></span><div><h3>Notifications</h3><p>Choose what we send and where.</p></div></div>
+                        <table class="set-table">
+                          <thead><tr><th scope="col">Alert</th><th scope="col">Email</th><th scope="col">Text</th></tr></thead>
+                          <tbody>
+                            <tr><th scope="row">Appointment reminders</th><td><input type="checkbox" data-pref="appt-email" aria-label="Appointment reminders by email" checked></td><td><input type="checkbox" data-pref="appt-text" aria-label="Appointment reminders by text" checked></td></tr>
+                            <tr><th scope="row">New secure messages</th><td><input type="checkbox" data-pref="msg-email" aria-label="New messages by email" checked></td><td><input type="checkbox" data-pref="msg-text" aria-label="New messages by text"></td></tr>
+                            <tr><th scope="row">Test results ready</th><td><input type="checkbox" data-pref="res-email" aria-label="Test results by email" checked></td><td><input type="checkbox" data-pref="res-text" aria-label="Test results by text"></td></tr>
+                            <tr><th scope="row">Bills and statements</th><td><input type="checkbox" data-pref="bill-email" aria-label="Bills by email" checked></td><td><input type="checkbox" data-pref="bill-text" aria-label="Bills by text"></td></tr>
+                          </tbody>
+                        </table>
+                        <label class="set-input"><span>Remind me before a visit</span>
+                          <select data-pref="lead"><option value="1">1 day before</option><option value="2" selected>2 days before</option><option value="7">1 week before</option></select>
+                        </label>
+                        <label class="set-switch"><span><strong>Quiet hours</strong><small>No texts between 9 PM and 8 AM.</small></span><input type="checkbox" role="switch" data-pref="quiet" checked><span class="set-switch__track" aria-hidden="true"></span></label>
+                        <button type="button" class="action focus-ring set-save" data-set-save="notifications"><i data-lucide="check" class="h-4 w-4" aria-hidden="true"></i>Save notifications</button>
+                      </article>
+
+                      <article class="portal-card set-card" id="set-profile-teen" data-set-section="profile">
+                        <div class="set-card__head"><span class="card-icon mui-tile tone-care"><i data-lucide="user-round" aria-hidden="true"></i></span><div><h3>Profile &amp; contact</h3><p>Jordan Reyes</p></div></div>
+                        <form class="set-form" novalidate data-set-form>
+                          <label class="set-input"><span>Preferred name</span><input type="text" name="name" autocomplete="nickname" value="Jordan" data-pref="name"></label>
+                          <label class="set-input"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email" value="jordan.reyes@example.com" data-pref="email" required><small class="set-error" hidden>Enter an email like name@example.com.</small></label>
+                          <label class="set-input"><span>Mobile phone</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" value="(555) 017-6634" data-pref="phone"></label>
+                          <label class="set-input"><span>Preferred language</span>
+                            <select name="language" data-pref="language"><option>English</option><option>Español</option><option>Kreyòl ayisyen</option><option>Tiếng Việt</option><option>中文</option><option>Français</option></select></label>
+                          <label class="set-input"><span>Preferred pharmacy</span>
+                            <select name="pharmacy" data-pref="pharmacy"><option>Magnolia Regional outpatient pharmacy</option><option>Grove Street Pharmacy</option><option>Mail-order pharmacy</option></select></label>
+                          <button type="submit" class="action focus-ring set-save"><i data-lucide="check" class="h-4 w-4" aria-hidden="true"></i>Save profile</button>
+                        </form>
+                      </article>
+
+                      <article class="portal-card set-card" id="set-privacy-teen" data-set-section="privacy">
+                        <div class="set-card__head"><span class="card-icon mui-tile tone-res"><i data-lucide="shield-check" aria-hidden="true"></i></span><div><h3>Privacy &amp; security</h3><p>Who can see this record and how you sign in.</p></div></div>
+                        <label class="set-switch"><span><strong>Two-step sign-in</strong><small>Ask for a code by text when signing in on a new device.</small></span><input type="checkbox" role="switch" data-pref="twostep" checked><span class="set-switch__track" aria-hidden="true"></span></label>
+                        <h4 class="set-subhead">Shared access</h4>
+                        <ul class="set-people"><li class="set-person"><span class="set-avatar" aria-hidden="true">E</span><span><strong>Elena Reyes</strong><small>Guardian · visits, billing and lab results</small></span><span class="set-badge">Guardian</span></li></ul>
+                        <p class="set-note">Your guardian can see visits, billing and lab results until you turn 18. Messages to your care team stay private.</p>
+                        <div class="set-actions">
+                          <button type="button" class="soft-action focus-ring" data-set-demo="An invite would be emailed to the person you choose. This preview does not send it."><i data-lucide="user-plus" class="h-4 w-4" aria-hidden="true"></i>Give someone access</button>
+                          <button type="button" class="soft-action focus-ring" data-set-demo="Signed out of 2 other devices. (Demo only.)"><i data-lucide="log-out" class="h-4 w-4" aria-hidden="true"></i>Sign out other devices</button>
+                        </div>
+                        <button type="button" class="set-reset focus-ring" data-set-reset>Reset all settings in this demo</button>
+                      </article>
+                    </div>
                   </div>
                 </section>
 
@@ -1448,6 +1734,82 @@
                       <a class="soft-action focus-ring" href="index.html?reason=General%20question#contact"><i data-lucide="life-buoy" class="h-4 w-4" aria-hidden="true"></i>Contact support</a>
                     </article>
                   </div>
+
+                  <div class="portal-view" data-view="settings" hidden>
+                    <div class="view-head">
+                      <button type="button" class="view-back focus-ring" data-goto-view="dashboard"><i data-lucide="arrow-left" class="h-4 w-4" aria-hidden="true"></i>Back to dashboard</button>
+                      <h2>Settings</h2>
+                      <p>How the portal looks, how we reach you, and who can see your care.</p>
+                    </div>
+                    <nav class="set-jump" aria-label="Settings sections">
+                      <a href="#set-look-adult" data-set-jump>Appearance</a><a href="#set-notify-adult" data-set-jump>Notifications</a><a href="#set-profile-adult" data-set-jump>Profile</a><a href="#set-privacy-adult" data-set-jump>Privacy &amp; security</a>
+                    </nav>
+                    <div class="set-grid">
+                      <article class="portal-card set-card" id="set-look-adult" data-set-section="appearance">
+                        <div class="set-card__head"><span class="card-icon mui-tile tone-msg"><i data-lucide="palette" aria-hidden="true"></i></span><div><h3>Appearance</h3><p>Saved on this device.</p></div></div>
+                        <fieldset class="set-field"><legend>Theme</legend>
+                          <div class="set-seg">
+                            <label><input type="radio" name="set-theme-adult" value="light" data-set-theme><span><i data-lucide="sun" aria-hidden="true"></i>Light</span></label>
+                            <label><input type="radio" name="set-theme-adult" value="dark" data-set-theme><span><i data-lucide="moon" aria-hidden="true"></i>Dark</span></label>
+                            <label><input type="radio" name="set-theme-adult" value="system" data-set-theme><span><i data-lucide="monitor" aria-hidden="true"></i>Match device</span></label>
+                          </div>
+                        </fieldset>
+                        <fieldset class="set-field"><legend>Text size</legend>
+                          <div class="set-seg">
+                            <label><input type="radio" name="set-text-adult" value="0" data-set-text><span style="font-size:.85rem">Default</span></label>
+                            <label><input type="radio" name="set-text-adult" value="1" data-set-text><span style="font-size:1rem">Larger</span></label>
+                            <label><input type="radio" name="set-text-adult" value="2" data-set-text><span style="font-size:1.15rem">Largest</span></label>
+                          </div>
+                        </fieldset>
+                        <label class="set-switch"><span><strong>Reduce motion</strong><small>Turns off fades, slides and the drawing flower.</small></span><input type="checkbox" role="switch" data-set-calm><span class="set-switch__track" aria-hidden="true"></span></label>
+                      </article>
+
+                      <article class="portal-card set-card" id="set-notify-adult" data-set-section="notifications">
+                        <div class="set-card__head"><span class="card-icon mui-tile tone-bill"><i data-lucide="bell-ring" aria-hidden="true"></i></span><div><h3>Notifications</h3><p>Choose what we send and where.</p></div></div>
+                        <table class="set-table">
+                          <thead><tr><th scope="col">Alert</th><th scope="col">Email</th><th scope="col">Text</th></tr></thead>
+                          <tbody>
+                            <tr><th scope="row">Appointment reminders</th><td><input type="checkbox" data-pref="appt-email" aria-label="Appointment reminders by email" checked></td><td><input type="checkbox" data-pref="appt-text" aria-label="Appointment reminders by text" checked></td></tr>
+                            <tr><th scope="row">New secure messages</th><td><input type="checkbox" data-pref="msg-email" aria-label="New messages by email" checked></td><td><input type="checkbox" data-pref="msg-text" aria-label="New messages by text"></td></tr>
+                            <tr><th scope="row">Test results ready</th><td><input type="checkbox" data-pref="res-email" aria-label="Test results by email" checked></td><td><input type="checkbox" data-pref="res-text" aria-label="Test results by text"></td></tr>
+                            <tr><th scope="row">Bills and statements</th><td><input type="checkbox" data-pref="bill-email" aria-label="Bills by email" checked></td><td><input type="checkbox" data-pref="bill-text" aria-label="Bills by text"></td></tr>
+                          </tbody>
+                        </table>
+                        <label class="set-input"><span>Remind me before a visit</span>
+                          <select data-pref="lead"><option value="1">1 day before</option><option value="2" selected>2 days before</option><option value="7">1 week before</option></select>
+                        </label>
+                        <label class="set-switch"><span><strong>Quiet hours</strong><small>No texts between 9 PM and 8 AM.</small></span><input type="checkbox" role="switch" data-pref="quiet" checked><span class="set-switch__track" aria-hidden="true"></span></label>
+                        <button type="button" class="action focus-ring set-save" data-set-save="notifications"><i data-lucide="check" class="h-4 w-4" aria-hidden="true"></i>Save notifications</button>
+                      </article>
+
+                      <article class="portal-card set-card" id="set-profile-adult" data-set-section="profile">
+                        <div class="set-card__head"><span class="card-icon mui-tile tone-care"><i data-lucide="user-round" aria-hidden="true"></i></span><div><h3>Profile &amp; contact</h3><p>Morgan Ellis</p></div></div>
+                        <form class="set-form" novalidate data-set-form>
+                          <label class="set-input"><span>Preferred name</span><input type="text" name="name" autocomplete="nickname" value="Morgan" data-pref="name"></label>
+                          <label class="set-input"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email" value="morgan.ellis@example.com" data-pref="email" required><small class="set-error" hidden>Enter an email like name@example.com.</small></label>
+                          <label class="set-input"><span>Mobile phone</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" value="(555) 012-4471" data-pref="phone"></label>
+                          <label class="set-input"><span>Preferred language</span>
+                            <select name="language" data-pref="language"><option>English</option><option>Español</option><option>Kreyòl ayisyen</option><option>Tiếng Việt</option><option>中文</option><option>Français</option></select></label>
+                          <label class="set-input"><span>Preferred pharmacy</span>
+                            <select name="pharmacy" data-pref="pharmacy"><option>Magnolia Regional outpatient pharmacy</option><option>Grove Street Pharmacy</option><option>Mail-order pharmacy</option></select></label>
+                          <button type="submit" class="action focus-ring set-save"><i data-lucide="check" class="h-4 w-4" aria-hidden="true"></i>Save profile</button>
+                        </form>
+                      </article>
+
+                      <article class="portal-card set-card" id="set-privacy-adult" data-set-section="privacy">
+                        <div class="set-card__head"><span class="card-icon mui-tile tone-res"><i data-lucide="shield-check" aria-hidden="true"></i></span><div><h3>Privacy &amp; security</h3><p>Who can see this record and how you sign in.</p></div></div>
+                        <label class="set-switch"><span><strong>Two-step sign-in</strong><small>Ask for a code by text when signing in on a new device.</small></span><input type="checkbox" role="switch" data-pref="twostep" checked><span class="set-switch__track" aria-hidden="true"></span></label>
+                        <h4 class="set-subhead">Shared access</h4>
+                        <ul class="set-people"><li class="set-empty">No one has access to your record.</li></ul>
+                        <p class="set-note">Nobody else can see your record. You can give a family member or caregiver access at any time.</p>
+                        <div class="set-actions">
+                          <button type="button" class="soft-action focus-ring" data-set-demo="An invite would be emailed to the person you choose. This preview does not send it."><i data-lucide="user-plus" class="h-4 w-4" aria-hidden="true"></i>Give someone access</button>
+                          <button type="button" class="soft-action focus-ring" data-set-demo="Signed out of 2 other devices. (Demo only.)"><i data-lucide="log-out" class="h-4 w-4" aria-hidden="true"></i>Sign out other devices</button>
+                        </div>
+                        <button type="button" class="set-reset focus-ring" data-set-reset>Reset all settings in this demo</button>
+                      </article>
+                    </div>
+                  </div>
                 </section>
 
               </div>
@@ -1463,7 +1825,7 @@
   <a class="notes-pill" href="sources.html"><i data-lucide="notebook-text" class="h-4 w-4" aria-hidden="true"></i>Sources and notes</a>
   <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
   <footer>
-    <p>Magnolia Regional Medical Center concept site · <a href="index.html">Back to the landing page</a> · <a href="emergency-care.html">Emergency care</a> · <a href="doctors.html">Find a doctor</a> · <a href="specialties.html">Specialty care</a> · <a href="primary-care.html">Primary care</a> · <a href="imaging.html">Diagnostic imaging</a> · <a href="sources.html">Sources and notes</a> · <a href="donate.html">Donate</a></p>
+    <p>Magnolia Regional Medical Center concept site · <a href="index.html">Back to the landing page</a> · <a href="emergency-care.html">Emergency care</a> · <a href="doctors.html">Find a doctor</a> · <a href="specialties.html">Specialty care</a> · <a href="primary-care.html">Primary care</a> · <a href="imaging.html">Diagnostic imaging</a> · <a href="sources.html">Sources and notes</a> · <a href="case-study.html">Case study</a> · <a href="donate.html">Donate</a></p>
   </footer>
 
   <script>
@@ -1473,7 +1835,7 @@
       function initHeaderSearch() {
         var DOCTOR_WORDS = ["doctor", "doctors", "dr", "physician", "physicians", "clinician", "clinicians", "provider", "providers"];
         var DOCTOR_NAMES = ["okafor", "halim", "reyes", "haddad", "owusu", "mehta", "marin", "mar\u00edn", "delgado", "silva",
-          "amara", "grace", "daniel", "leila", "samuel", "arjun", "sofia", "rosa", "mateo"];
+          "amara", "grace", "daniel", "leila", "samuel", "arjun", "sofia", "rosa", "mateo", "brooks", "ethan", "tran", "linh", "vargas", "ernesto", "ríos", "rios", "gabriela", "harper", "danielle", "hale", "richard", "siddiqui", "omar", "chen", "mei", "nwosu", "adaeze", "santos", "ryan", "asante", "kwame", "herrera", "lucía", "lucia", "mokoena", "thandiwe", "wallace", "andre", "mansour", "youssef", "carter", "imani", "cruz", "natalia", "lim", "hannah"];
         var FILLER_WORDS = ["a", "an", "the", "find", "search", "show", "see", "me", "my", "for", "all", "near", "best", "good", "who", "speaks"];
         function doctorSearchUrl(query) {
           var words = query.trim().toLowerCase().replace(/\./g, "").split(/\s+/).filter(Boolean);
@@ -1642,6 +2004,7 @@
       // same honest demo approach already used by sign-in and forgot-password.
       // Toasts replace the old plain inline status line: a brief, dismissible
       // confirmation that stacks in the corner, the way a real app would show one.
+      window.portalToast = (t, i) => showToast(t, i);
       function showToast(text, icon) {
         const region = document.getElementById("toast-region");
         if (!region) return;
@@ -2171,6 +2534,124 @@
       }
     });
   </script>
+
+  <script>
+  // Portal theme: light, dark, or match the device; remembered per browser
+  (() => {
+    const frame = document.querySelector(".portal-frame"), btn = document.getElementById("theme-toggle");
+    if (!frame || !btn) return;
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    let mode = "system"; try { mode = localStorage.getItem("magnolia-portal-theme") || "system"; } catch (e) {}
+    const render = () => {
+      const dark = mode === "dark" || (mode === "system" && mq.matches);
+      frame.dataset.theme = dark ? "dark" : "light"; btn.setAttribute("aria-pressed", String(dark));
+      btn.setAttribute("aria-label", dark ? "Light mode" : "Dark mode");
+      document.querySelectorAll("[data-set-theme]").forEach((r) => { r.checked = r.value === mode; });
+    };
+    window.magnoliaTheme = { get mode() { return mode; }, set(m) { mode = m; try { localStorage.setItem("magnolia-portal-theme", m); } catch (e) {} render(); } };
+    mq.addEventListener && mq.addEventListener("change", render);
+    render();
+    btn.addEventListener("click", () => window.magnoliaTheme.set(frame.dataset.theme === "dark" ? "light" : "dark"));
+  })();
+  </script>
+
+  <script>
+  // Welcome banner: today's date and the next visit at a glance
+  document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+      const today = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+      document.querySelectorAll(".dashboard-hero").forEach((hero) => {
+        if (hero.querySelector(".hero-today")) return;
+        const panel = hero.parentElement;
+        const time = panel.querySelector("time[data-rel], .portal-card p");
+        const upcoming = [...panel.querySelectorAll(".portal-card")].find((c) => /upcoming/i.test(c.textContent));
+        let next = "";
+        if (upcoming) { const t = upcoming.querySelector("h3"), p = upcoming.querySelector("p:not(.persona-eyebrow)");
+          const when = p ? (p.textContent.match(/^[A-Z][a-z]{2}, [A-Z][a-z]{2} \d{1,2} · [0-9:]+ [AP]M/) || [""])[0] : "";
+          if (t && when) next = `<span class="hero-today__next"><i data-lucide="calendar-clock" aria-hidden="true"></i>Next: ${t.textContent.trim()}, ${when}</span>`; }
+        hero.insertAdjacentHTML("beforeend", `<p class="hero-today"><span class="hero-today__date">${today}</span>${next}</p>`);
+      });
+      if (window.lucide) lucide.createIcons();
+    }, 50);
+  });
+  </script>
   <script src="assets/magnolia-ui.js" defer></script>
+
+  <script>
+  // Settings: appearance changes apply at once; notification and profile choices save per account in this browser
+  document.addEventListener("DOMContentLoaded", () => {
+    const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+    const toast = (t, i) => window.portalToast ? window.portalToast(t, i) : null;
+    const root = document.documentElement;
+
+    // Appearance: theme
+    document.addEventListener("change", (e) => { if (e.target.matches("[data-set-theme]") && window.magnoliaTheme) window.magnoliaTheme.set(e.target.value); });
+    if (window.magnoliaTheme) window.magnoliaTheme.set(window.magnoliaTheme.mode);
+
+    // Appearance: text size, kept in step with the floating "Aa" control
+    const syncText = () => { let k = 0; try { k = +localStorage.getItem("magnolia-text") || 0; } catch (e) {}
+      document.querySelectorAll("[data-set-text]").forEach((r) => { r.checked = +r.value === k; }); };
+    document.addEventListener("change", (e) => { if (!e.target.matches("[data-set-text]")) return;
+      const b = document.querySelector(`.mui-textsize [data-size="${e.target.value}"]`); if (b) b.click(); syncText(); });
+    document.addEventListener("click", (e) => { if (e.target.closest(".mui-textsize [data-size]")) setTimeout(syncText, 0); });
+    syncText();
+
+    // Appearance: reduce motion
+    const setCalm = (on) => { root.classList.toggle("mui-calm", on); document.querySelectorAll("[data-set-calm]").forEach((c) => { c.checked = on; }); store.set("magnolia-calm", on); };
+    setCalm(!!store.get("magnolia-calm", false));
+    document.addEventListener("change", (e) => { if (e.target.matches("[data-set-calm]")) setCalm(e.target.checked); });
+
+    // Per-account preferences
+    const views = document.querySelectorAll('.portal-view[data-view="settings"]');
+    const keyOf = (v) => "magnolia-settings-" + v.closest("[data-persona-panel]").dataset.personaPanel;
+    const load = (v) => { const saved = store.get(keyOf(v), {});
+      v.querySelectorAll("[data-pref]").forEach((el) => { const k = el.dataset.pref; if (!(k in saved)) return; if (el.type === "checkbox") el.checked = saved[k]; else el.value = saved[k]; }); };
+    const save = (v, scope) => { const data = store.get(keyOf(v), {});
+      (scope || v).querySelectorAll("[data-pref]").forEach((el) => { data[el.dataset.pref] = el.type === "checkbox" ? el.checked : el.value; });
+      store.set(keyOf(v), data); };
+    views.forEach((v) => {
+      load(v);
+      // switches outside a form save straight away
+      v.querySelectorAll('[data-set-section="privacy"] [data-pref]').forEach((el) => el.addEventListener("change", () => {
+        save(v, el.closest(".set-card"));
+        toast(el.dataset.pref === "twostep" ? (el.checked ? "Two-step sign-in is on." : "Two-step sign-in is off. We recommend keeping it on.") : "Saved.", "shield-check");
+      }));
+      v.querySelector('[data-set-save="notifications"]').addEventListener("click", (e) => {
+        save(v, e.currentTarget.closest(".set-card"));
+        const n = e.currentTarget.closest(".set-card").querySelectorAll('.set-table input:checked').length;
+        toast(`Notification choices saved (${n} on). This preview doesn't send real alerts.`, "bell-ring");
+      });
+      const form = v.querySelector("[data-set-form]");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = form.elements.email, err = email.parentElement.querySelector(".set-error");
+        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+        err.hidden = ok; email.setAttribute("aria-invalid", String(!ok));
+        if (!ok) { email.focus(); return; }
+        form.querySelectorAll("input").forEach((i) => { i.value = i.value.trim(); });
+        save(v, form);
+        toast("Profile saved for this demo.", "check");
+      });
+      v.querySelectorAll("[data-set-demo]").forEach((b) => b.addEventListener("click", () => toast(b.dataset.setDemo, "info")));
+      v.querySelector("[data-set-reset]").addEventListener("click", () => {
+        try { ["magnolia-portal-theme", "magnolia-text", "magnolia-calm", "magnolia-settings-parent", "magnolia-settings-teen", "magnolia-settings-adult"].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+        toast("Settings reset. Reloading…", "rotate-ccw"); setTimeout(() => location.reload(), 900);
+      });
+      // jump links scroll inside the page without changing the URL hash
+      v.querySelectorAll("[data-set-jump]").forEach((a) => a.addEventListener("click", (e) => {
+        e.preventDefault(); const t = document.querySelector(a.getAttribute("href"));
+        if (t) { t.scrollIntoView({ behavior: root.classList.contains("mui-calm") || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); t.classList.remove("set-flash"); void t.offsetWidth; t.classList.add("set-flash"); }
+      }));
+    });
+
+    // Account-menu shortcuts open Settings at the right card
+    document.querySelectorAll("[data-set-open]").forEach((b) => b.addEventListener("click", () => {
+      const trig = document.getElementById("account-menu-trigger"), panel = document.getElementById("account-menu-panel");
+      if (panel && !panel.hidden && trig) trig.click();
+      setTimeout(() => { const v = [...views].find((x) => !x.hidden); const card = v && v.querySelector(`[data-set-section="${b.dataset.setOpen}"]`);
+        if (card) { card.scrollIntoView({ block: "start" }); card.classList.add("set-flash"); } }, 350);
+    }));
+  });
+  </script>
 </body>
 </html>

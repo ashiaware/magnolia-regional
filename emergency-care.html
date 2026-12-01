@@ -137,6 +137,7 @@
     @media print{.notes-pill{display:none}}
   </style>
   <link rel="stylesheet" href="assets/magnolia-ui.css">
+  <style>/* No flower art on the emergency page */main > .hero > .mui-bloom,main > .hero::after{display:none!important}</style>
 </head>
 <body>
 <div class="fx-note" role="note" aria-label="Fictional site notice"><style>
@@ -144,8 +145,9 @@
 .fx-note p{margin:0 auto;max-width:72rem}
 .fx-note .fx-tag{font-weight:700;font-size:.72rem;letter-spacing:.2em;color:#8347ae;margin-right:.6rem}
 .fx-note .fx-tag::after{content:"\2726";margin-left:.6rem;font-size:.62rem;vertical-align:1px}
+.fx-note .fx-link{color:#8347ae;font-weight:700;text-underline-offset:3px;white-space:nowrap}
 .fx-note b{color:#27483d;font-weight:700}
-</style><p><span class="fx-tag">FICTIONAL</span><b>Magnolia Regional Medical Center is not a real hospital.</b> This is a UX design student project by Ashia Ware. For real medical care, contact your provider or call 911.</p></div>
+</style><p><span class="fx-tag">FICTIONAL</span><b>Magnolia Regional Medical Center is not a real hospital.</b> This is a UX design student project by Ashia Ware. For real medical care, contact your provider or call 911. <a class="fx-link" href="case-study.html">How it was designed</a></p></div>
 
   <a class="skip-link" href="#care-list">Skip to emergency care</a>
   <div class="emergency-bar"><p>Life-threatening emergency? Call <a href="tel:911">911</a>. Our emergency department is open 24/7.</p></div>
@@ -157,7 +159,7 @@
         <input id="header-search" type="search" name="search" placeholder="Search services or doctors" autocomplete="off">
         <button type="submit" aria-label="Search"><i data-lucide="search" class="h-4 w-4" aria-hidden="true"></i></button>
       </form>
-      <a class="header-cta focus-ring" href="index.html#contact">Request support</a>
+      <a class="header-cta focus-ring" href="book.html"><i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>Book appointment</a>
     </div>
     <nav class="site-nav" aria-label="Primary navigation">
       <ul>
@@ -183,6 +185,16 @@
       </div>
       <div class="note"><i data-lucide="info" class="h-5 w-5" aria-hidden="true" style="flex:none;color:var(--plum);margin-top:.15rem"></i><p>No appointment or referral is ever needed for emergency care. If what you need is not an emergency, <a href="index.html?reason=Finding%20care%20or%20a%20service#contact">send us a request</a> and we will point you to the right place.</p></div>
       <span class="pill"><i data-lucide="siren" class="h-4 w-4" aria-hidden="true"></i>Open 24 hours, every day</span>
+      <section class="erw" data-er-wait="full" aria-labelledby="erw-title">
+        <div class="erw__head">
+          <span class="mui-tile tone-er"><i data-lucide="timer" aria-hidden="true"></i></span>
+          <div><h2 id="erw-title" class="erw__title">Current ER wait</h2>
+          <p class="erw__sub"><span class="mui-live" aria-hidden="true"></span>Estimated time to see a clinician · <span data-er-updated>updated just now</span></p></div>
+        </div>
+        <p class="erw__num" aria-live="polite"><strong data-er-min>--</strong> <span>min</span> <span class="erw__trend" data-er-trend></span></p>
+        <figure class="erw__chart"><svg data-er-spark viewBox="0 0 320 70" preserveAspectRatio="none" role="img" aria-label="Wait times so far today"></svg><figcaption><span>6 AM</span><span>Now</span></figcaption></figure>
+        <p class="erw__note">Demo estimate for this fictional hospital. The most urgent patients are always seen first, so if this could be life-threatening, call 911.</p>
+      </section>
     </section>
 
     <nav class="chips" aria-labelledby="chips-title">
@@ -253,7 +265,7 @@
 
   <a class="notes-pill" href="sources.html"><i data-lucide="notebook-text" class="h-4 w-4" aria-hidden="true"></i>Sources and notes</a>
   <footer>
-    <p>Magnolia Regional Medical Center concept site · <a href="index.html">Back to the landing page</a> · <a href="doctors.html">Find a doctor</a> · <a href="primary-care.html">Primary care</a> · <a href="specialties.html">Specialty care</a> · <a href="imaging.html">Diagnostic imaging</a> · <a href="patient-portal.html">Patient portal</a> · <a href="sources.html">Sources and notes</a> · <a href="donate.html">Donate</a></p>
+    <p>Magnolia Regional Medical Center concept site · <a href="index.html">Back to the landing page</a> · <a href="doctors.html">Find a doctor</a> · <a href="primary-care.html">Primary care</a> · <a href="specialties.html">Specialty care</a> · <a href="imaging.html">Diagnostic imaging</a> · <a href="patient-portal.html">Patient portal</a> · <a href="sources.html">Sources and notes</a> · <a href="case-study.html">Case study</a> · <a href="donate.html">Donate</a></p>
   </footer>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -262,7 +274,7 @@
       function initHeaderSearch() {
         var DOCTOR_WORDS = ["doctor", "doctors", "dr", "physician", "physicians", "clinician", "clinicians", "provider", "providers"];
         var DOCTOR_NAMES = ["okafor", "halim", "reyes", "haddad", "owusu", "mehta", "marin", "marín", "delgado", "silva",
-          "amara", "grace", "daniel", "leila", "samuel", "arjun", "sofia", "rosa", "mateo"];
+          "amara", "grace", "daniel", "leila", "samuel", "arjun", "sofia", "rosa", "mateo", "brooks", "ethan", "tran", "linh", "vargas", "ernesto", "ríos", "rios", "gabriela", "harper", "danielle", "hale", "richard", "siddiqui", "omar", "chen", "mei", "nwosu", "adaeze", "santos", "ryan", "asante", "kwame", "herrera", "lucía", "lucia", "mokoena", "thandiwe", "wallace", "andre", "mansour", "youssef", "carter", "imani", "cruz", "natalia", "lim", "hannah"];
         var FILLER_WORDS = ["a", "an", "the", "find", "search", "show", "see", "me", "my", "for", "all", "near", "best", "good", "who", "speaks"];
         function doctorSearchUrl(query) {
           var words = query.trim().toLowerCase().replace(/\./g, "").split(/\s+/).filter(Boolean);

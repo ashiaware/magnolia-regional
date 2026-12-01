@@ -75,3 +75,72 @@ main > .hero h1::before{content:"";display:block;width:64px;height:20px;margin-b
   .mui-live::after{animation:none}
   .spec-card,.doc-card,.mui-lift,.spec-card__icon{transition:none}
 }
+
+/* ER wait-time widget (demo estimate) */
+.erw{margin-top:1.5rem;max-width:34rem;padding:1.25rem 1.35rem 1.1rem;border:1px solid #e4cbce;border-radius:1.5rem 1.5rem 1.5rem .45rem;background:linear-gradient(180deg,#fff6f5,#fffaf1)}
+.erw__head{display:flex;align-items:center;gap:.8rem}
+.erw__title{margin:0;font-family:var(--font-display,"DM Serif Display",Georgia,serif);font-weight:400;font-size:1.35rem;line-height:1.1;color:#27483d}
+.erw__sub{display:flex;align-items:center;gap:.45rem;margin:.25rem 0 0;font-size:.8125rem;color:#5c675f}
+.erw__sub .mui-live{color:#9b2c3f}
+.erw__num{display:flex;align-items:baseline;gap:.4rem;margin:.9rem 0 0;color:#9b2c3f}
+.erw__num strong{font-family:var(--font-display,"DM Serif Display",Georgia,serif);font-weight:400;font-size:3.25rem;line-height:1;font-variant-numeric:tabular-nums}
+.erw__num span{font-weight:700;color:#5c675f}
+.erw__trend{font-size:.8125rem;padding:.15rem .55rem;border-radius:999px;background:#f4e2e1;color:#9b2c3f!important}
+.erw__trend[data-dir="down"]{background:#e7eee4;color:#27483d!important}
+.erw__chart{margin:.75rem 0 0}
+.erw__chart svg{display:block;width:100%;height:70px;overflow:visible}
+.erw__chart figcaption{display:flex;justify-content:space-between;font-size:.72rem;font-weight:600;color:#5c675f;margin-top:.2rem}
+.erw__note{margin:.8rem 0 0;font-size:.8125rem;line-height:1.5;color:#5c675f}
+.er-wait-line{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;margin:1rem 0 0;padding:.55rem .75rem;border-radius:.8rem;background:#f4e2e1;color:#9b2c3f;font-size:.875rem}
+.er-wait-line strong{font-variant-numeric:tabular-nums}
+.er-wait-line small{margin-left:auto;color:#7f5c63;font-size:.75rem}
+
+/* Demo email note: the address looks real, but clicking explains it is fictional */
+.demo-email-note{position:absolute;z-index:70;width:min(20rem,calc(100vw - 2rem));padding:.9rem 1rem;border-radius:1rem 1rem 1rem .35rem;background:#27483d;color:#fffaf1;font:500 .875rem/1.5 "Work Sans",system-ui,sans-serif;box-shadow:0 18px 40px -16px rgba(24,53,45,.6);transform-origin:top left;animation:mui-pop 180ms cubic-bezier(.23,1,.32,1)}
+.demo-email-note p{margin:0}
+.demo-email-note strong{color:#fff}
+.demo-email-note__actions{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:.6rem}
+.demo-email-note a,.demo-email-note button{font:inherit;font-weight:700;color:#d8c5e8;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@keyframes mui-pop{from{opacity:0;transform:scale(.96) translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.demo-email-note{animation:none}}
+
+:root{--mui-arrow:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 12h14%22/%3E%3Cpath d=%22m12 5 7 7-7 7%22/%3E%3C/svg%3E")}
+/* Line-drawn magnolia: replaces the static drawing once JS is ready, then draws itself in */
+.mui-drawn::after,.find-care.mui-drawn::before{background:none!important}
+.mui-draw{position:absolute;pointer-events:none;z-index:-1}
+.mui-draw path,.mui-draw circle{stroke-dasharray:1;stroke-dashoffset:0}
+.mui-draw .mui-fill{transition:fill-opacity 900ms ease 1.4s}
+.mui-draw.is-pending path,.mui-draw.is-pending circle{stroke-dashoffset:1}
+.mui-draw.is-pending .mui-fill{fill-opacity:0}
+.mui-draw.is-drawing path,.mui-draw.is-drawing circle{transition:stroke-dashoffset 1.8s cubic-bezier(.65,0,.35,1);transition-delay:calc(var(--d,0) * 90ms)}
+main > .hero > .mui-draw{right:max(0px,calc((100% - 72rem)/2));top:1.25rem;width:clamp(9rem,24vw,17rem);aspect-ratio:240/250}
+.find-care > .mui-draw{right:-6rem;top:-3rem;width:26rem;aspect-ratio:240/250;opacity:.45}
+@media(max-width:1023px){.find-care > .mui-draw{width:13rem;right:-5rem;top:-2.5rem;opacity:.2}}
+@media(max-width:720px){main > .hero > .mui-draw{display:none}}
+.find-care.mui-drawn{isolation:isolate}
+.erw__trend:empty{display:none}
+
+/* Text size control */
+.mui-textsize{position:fixed;right:1rem;bottom:1rem;z-index:65;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;font-family:"Work Sans",system-ui,sans-serif}
+.mui-textsize__btn{display:grid;place-items:center;width:3rem;height:3rem;border:1px solid #d8d8ca;border-radius:16px 16px 4px 16px;background:#fffaf1;color:#27483d;font:700 1.05rem/1 "DM Serif Display",Georgia,serif;cursor:pointer;box-shadow:0 10px 24px -12px rgba(24,53,45,.45);transition:transform 200ms cubic-bezier(.23,1,.32,1),background-color 160ms ease}
+.mui-textsize__btn:hover{background:#fff;transform:translateY(-2px)}
+.mui-textsize__btn[aria-expanded="true"]{background:#27483d;color:#fffaf1;border-color:#27483d}
+.mui-textsize__panel{display:flex;gap:.3rem;padding:.4rem;border:1px solid #d8d8ca;border-radius:14px;background:#fffaf1;box-shadow:0 14px 30px -14px rgba(24,53,45,.45);transform-origin:bottom right;animation:mui-pop 180ms cubic-bezier(.23,1,.32,1)}
+.mui-textsize__panel[hidden]{display:none}
+.mui-textsize__panel button{min-width:2.9rem;height:2.75rem;padding:0 .6rem;border:0;border-radius:10px;background:none;color:#27483d;font-weight:700;cursor:pointer}
+.mui-textsize__panel button:hover{background:#e7eee4}
+.mui-textsize__panel button[aria-pressed="true"]{background:#27483d;color:#fff}
+.mui-textsize__label{align-self:center;padding:0 .4rem;font-size:.8125rem;font-weight:600;color:#5c675f}
+.toast-region{bottom:4.75rem!important}
+@media print{.mui-textsize{display:none}}
+
+/* The logo's magnolia as page art: blooms in (scale + turn + fade), multiply blends its cream backdrop into the page */
+.mui-bloom{position:absolute;pointer-events:none;z-index:-1;height:auto;mix-blend-mode:multiply;border-radius:50%;transform-origin:50% 55%}
+.mui-bloom.is-pending{opacity:0;transform:scale(.82) rotate(-10deg)}
+.mui-bloom.is-blooming{transition:opacity 900ms ease,transform 1400ms cubic-bezier(.23,1,.32,1)}
+main > .hero > .mui-bloom{right:max(0px,calc((100% - 72rem)/2));top:.5rem;width:clamp(10rem,24vw,17rem)}
+.find-care > .mui-bloom{right:-5rem;top:-3rem;width:24rem;opacity:.28}
+.find-care > .mui-bloom.is-pending{opacity:0}
+@media(max-width:1023px){.find-care > .mui-bloom{width:12rem;right:-4rem;top:-2rem;opacity:.16}}
+@media(max-width:720px){main > .hero > .mui-bloom{width:6.5rem;top:.25rem;right:.5rem;opacity:.9}}
+@media(prefers-reduced-motion:reduce){.mui-bloom{transition:none!important;opacity:1;transform:none}}
