@@ -44,19 +44,27 @@
     const step = (t) => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   }
-  function spark(svg, now) {
-    const start = new Date(now); start.setHours(6, 0, 0, 0);
-    if (now < start) start.setDate(start.getDate() - 1);
-    const pts = [];
-    for (let t = start.getTime(); t <= now.getTime(); t += 30 * 60000) pts.push(estimate(new Date(t)));
-    pts.push(estimate(now));
-    const max = Math.max(...pts, 40), W = 320, H = 70, n = Math.max(1, pts.length - 1);
-    const xy = pts.map((v, i) => [ (i / n) * W, H - 6 - (v / max) * (H - 14) ]);
-    const line = xy.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
-    const last = xy[xy.length - 1];
-    svg.innerHTML = `<path d="${line} L ${W} ${H} L 0 ${H} Z" fill="#f4e2e1" opacity=".7"/><path d="${line}" fill="none" stroke="#9b2c3f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="${last[0]}" cy="${last[1]}" r="4" fill="#9b2c3f"/>`;
-    const path = svg.querySelector('path[stroke]');
-    if (!reduce && path.getTotalLength) { const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L; path.getBoundingClientRect(); path.style.transition = "stroke-dashoffset 1.2s cubic-bezier(.23,1,.32,1)"; path.style.strokeDashoffset = 0; }
+  // Hourly bars for the last 12 hours: past hours in soft rose, the current hour in deep rose with its value
+  const hourLabel = (h) => (h % 12 || 12) + (h < 12 ? " AM" : " PM");
+  function bars(box, peakEl, now) {
+    const hours = [];
+    for (let i = 11; i >= 0; i--) {
+      const t = new Date(now); t.setMinutes(30, 0, 0); t.setHours(t.getHours() - i);
+      hours.push({ h: t.getHours(), v: i === 0 ? estimate(now) : estimate(t), now: i === 0 });
+    }
+    const past = hours.slice(0, -1), peak = past.reduce((a, b) => (b.v > a.v ? b : a), past[0]), low = past.reduce((a, b) => (b.v < a.v ? b : a), past[0]);
+    const top = Math.max(40, Math.ceil(Math.max(...hours.map((x) => x.v)) / 20) * 20);
+    const grid = [top, top / 2, 0].map((g) => `<div class="erw__grid" style="bottom:${(g / top) * 100}%"><span>${g}${g === top ? " min" : ""}</span></div>`).join("");
+    const cols = hours.map((x, i) => {
+      const label = (i % 3 === 0 && !x.now) ? hourLabel(x.h) : x.now ? "Now" : "";
+      return `<div class="erw__col${x.now ? " is-now" : ""}${x === peak ? " is-peak" : ""}" title="${x.now ? "Now" : hourLabel(x.h)}: about ${x.v} min">
+        <div class="erw__bar" style="height:${(x.v / top) * 100}%;--i:${i}">${x.now ? `<b>${x.v}</b>` : ""}</div>
+        <span class="erw__x">${label}</span></div>`;
+    }).join("");
+    box.innerHTML = `<div class="erw__area">${grid}<div class="erw__cols">${cols}</div></div>`;
+    box.setAttribute("aria-label", `Average ER wait by hour for the last 12 hours. Now about ${hours[11].v} minutes. Busiest was ${hourLabel(peak.h)} at ${peak.v} minutes; quietest was ${hourLabel(low.h)} at ${low.v} minutes.`);
+    if (peakEl) peakEl.innerHTML = `<span><i class="erw__key erw__key--peak"></i>Busiest: ${hourLabel(peak.h)}, ${peak.v} min</span><span>Quietest: ${hourLabel(low.h)}, ${low.v} min</span>`;
+    if (!reduce) { box.classList.add("is-growing"); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove("is-growing"))); }
   }
   function render(first) {
     const now = new Date(), v = estimate(now);
@@ -65,7 +73,7 @@
       const tr = w.querySelector("[data-er-trend]");
       if (tr && last !== null && last !== v) { const up = v > last; tr.dataset.dir = up ? "up" : "down"; tr.textContent = `${up ? "▲" : "▼"} ${Math.abs(v - last)} min`; }
       else if (tr && first) { tr.textContent = ""; }
-      const s = w.querySelector("[data-er-spark]"); if (s && first) spark(s, now);
+      const bx = w.querySelector("[data-er-bars]"); if (bx) bars(bx, w.querySelector("[data-er-peak]"), now);
     });
     last = v; updatedAt = now;
     widgets.forEach((w) => w.querySelectorAll("[data-er-updated]").forEach((u) => { u.textContent = w.dataset.erWait === "compact" ? "just now" : ago(); }));

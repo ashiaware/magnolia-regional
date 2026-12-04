@@ -136,7 +136,7 @@
     .notes-pill:active{transform:scale(.97)}
     @media print{.notes-pill{display:none}}
   </style>
-  <link rel="stylesheet" href="assets/magnolia-ui.css?v=20261201d">
+  <link rel="stylesheet" href="assets/magnolia-ui.css?v=20261203d">
   <style>/* No flower art on the emergency page */main > .hero > .mui-bloom,main > .hero::after{display:none!important}</style>
 </head>
 <body>
@@ -169,6 +169,7 @@
         <li><a href="specialties.html">Specialty care</a></li>
         <li><a href="imaging.html">Diagnostic imaging</a></li>
         <li><a href="doctors.html">Find a doctor</a></li>
+        <li><a href="classes.html">Classes &amp; events</a></li>
         <li><a href="patient-portal.html">Patient portal</a></li>
         <li><a href="sources.html">Sources &amp; notes</a></li>
       </ul>
@@ -192,7 +193,7 @@
           <p class="erw__sub"><span class="mui-live" aria-hidden="true"></span>Estimated time to see a clinician · <span data-er-updated>updated just now</span></p></div>
         </div>
         <p class="erw__num" aria-live="polite"><strong data-er-min>--</strong> <span>min</span> <span class="erw__trend" data-er-trend></span></p>
-        <figure class="erw__chart"><svg data-er-spark viewBox="0 0 320 70" preserveAspectRatio="none" role="img" aria-label="Wait times so far today"></svg><figcaption><span>6 AM</span><span>Now</span></figcaption></figure>
+        <figure class="erw__chart"><figcaption class="erw__cap">Average wait by hour, last 12 hours</figcaption><div class="erw__plot" data-er-bars role="img" aria-label="Average ER wait by hour"></div><p class="erw__peak" data-er-peak></p></figure>
         <p class="erw__note">Demo estimate for this fictional hospital. The most urgent patients are always seen first, so if this could be life-threatening, call 911.</p>
       </section>
     </section>
@@ -296,6 +297,6 @@
       }
     });
   </script>
-  <script src="assets/magnolia-ui.js?v=20261201d" defer></script>
+  <script src="assets/magnolia-ui.js?v=20261203d" defer></script>
 </body>
 </html>

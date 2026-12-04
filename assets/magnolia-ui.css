@@ -164,3 +164,30 @@ main > .hero::after,.find-care::before,.mui-bloom,.mui-draw{display:none!importa
   .notes-pill{width:2.75rem;padding:0!important;justify-content:center;left:.75rem!important;bottom:.75rem!important}
   .notes-pill__text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 }
+
+/* ER wait: hourly bar chart */
+.erw__chart{margin:1rem 0 0}
+.erw__cap{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5c675f}
+.erw__plot{margin-top:.6rem}
+.erw__area{position:relative;height:120px;margin-left:2.4rem}
+.erw__grid{position:absolute;left:0;right:0;height:0;border-top:1px dashed #e4cbce}
+.erw__grid span{position:absolute;right:100%;top:-.5rem;padding-right:.4rem;font-size:.68rem;font-weight:600;line-height:1;color:#5c675f;white-space:nowrap;font-variant-numeric:tabular-nums}
+.erw__grid:last-child,.erw__grid[style*="bottom:0%"]{border-top:1px solid #c9a6ac}
+.erw__cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end}
+.erw__col{position:relative;height:100%;display:flex;align-items:flex-end}
+.erw__bar{position:relative;width:100%;min-height:4px;border-radius:6px 6px 2px 2px;background:#ecc6cc;transform-origin:bottom;transition:transform 700ms cubic-bezier(.23,1,.32,1),background-color 200ms ease;transition-delay:calc(var(--i,0) * 35ms)}
+.erw__col:hover .erw__bar{background:#d99aa6}
+.erw__col.is-now .erw__bar{background:#9b2c3f}
+.erw__bar b{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-4px);padding:.1rem .4rem;border-radius:999px;background:#9b2c3f;color:#fff;font-size:.72rem;font-weight:700;line-height:1.3;white-space:nowrap}
+.erw__x{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:.35rem;font-size:.68rem;font-weight:600;color:#5c675f;white-space:nowrap}
+.erw__col.is-now .erw__x{color:#9b2c3f;font-weight:700}
+.erw__plot.is-growing .erw__bar{transform:scaleY(0);transition:none}
+.erw__peak{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin:1.9rem 0 0;font-size:.8rem;color:#303d37}
+.erw__peak span{display:inline-flex;align-items:center;gap:.4rem}
+.erw__key{display:inline-block;width:.7rem;height:.7rem;border-radius:3px;background:#ecc6cc}
+.erw__key--peak{background:#d99aa6}
+@media(max-width:400px){.erw__cols{gap:3px}.erw__x{font-size:.62rem}}
+@media(prefers-reduced-motion:reduce){.erw__bar{transition:none}}
+.erw__col.is-peak .erw__bar{background:#d99aa6}
+.erw__sub{display:block}
+.erw__sub .mui-live{margin-right:.4rem;vertical-align:1px}
